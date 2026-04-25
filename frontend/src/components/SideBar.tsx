@@ -1,4 +1,24 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 export const SideBar = () => {
+    const [gemTenders, setGemTenders] = useState([]);
+
+    const fetchGemTenders = async () => {
+        try {
+            const res = await axios.get(`${BACKEND_URL}/api/gem-tenders`);
+            setGemTenders(res.data);
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    useEffect(() => {
+        fetchGemTenders();
+    }, []);
+
     return (
         <aside className="w-2xs h-screen shrink-0 border-r-2 border-slate-200 bg-white p-6">
             <div className="mb-6">
@@ -10,7 +30,7 @@ export const SideBar = () => {
                 </p>
             </div>
             <nav className="space-y-2">
-                <button className="flex w-full items-center gap-3 rounded-xl bg-blue-500 px-4 py-3 text-left text-sm font-semibold text-white cursor-pointer shadow-md shadow-slate-400">
+                <button onClick={fetchGemTenders} className="flex w-full items-center gap-3 rounded-xl bg-blue-500 px-4 py-3 text-left text-sm font-semibold text-white cursor-pointer shadow-md shadow-slate-400">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         G
                     </span>
