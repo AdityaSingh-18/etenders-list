@@ -1,4 +1,5 @@
 import { pool } from "../db/pool.js";
+import { scrapeGemTenders } from "../scrapers/gem.scraper.js";
 
 export const insertGemTenders = async (tender) => {
     if (!tender?.bid_number) {
@@ -44,4 +45,34 @@ export const insertGemTenders = async (tender) => {
     );
 
     return res.rowCount > 0;
+};
+
+// get Gem tenders data
+export const getGemTenders = async () => {
+    const res = await pool.query(`
+        SELECT *
+        FROM gem_tenders
+        ORDER BY start_date DESC
+        LIMIT 10
+    `);
+
+    return res.rows;
+};
+
+// scrape and store for cron
+export const scrapeAndStoreGem = async () => {
+    const tenders = await scrapeGemTenders();
+
+    let insertedCount = 0;
+
+    for (const tender of tenders) {
+        try {
+            const inserted = await insertGemTenders(tender);
+            if (inserted)      insertedCount++;
+        } catch (err) {
+            console.error("Insert failed:", err.message);
+        }
+    }
+
+    console.log(`Inserted ${insertedCount} new tenders`);
 };

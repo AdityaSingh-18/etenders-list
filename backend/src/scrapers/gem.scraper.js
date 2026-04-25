@@ -37,19 +37,24 @@ export const scrapeGemTenders = async () => {
     // change raw api data and return
     return tendersData.map((tender) => {
         return {
-            bid_number: tender.b_bid_number_parent[0],
-            ra_number: tender.b_bid_number?.[0] || "",
+            bid_number: tender.b_bid_number_parent?.[0] || null,
+            ra_number: tender.b_bid_number?.[0] || null,
 
-            title: tender.b_category_name[0],
-            quantity: tender.b_total_quantity[0],
+            title: tender.b_category_name?.[0] || null,
+            quantity: tender.b_total_quantity?.[0] || 0,
 
-            start_date: tender.final_start_date_sort[0],
-            end_date: tender.final_end_date_sort[0],
+            start_date: tender.final_start_date_sort?.[0]
+                ? new Date(tender.final_start_date_sort[0])
+                : null,
 
-            ministry_name: tender.ba_official_details_minName[0],
-            department_name: tender.ba_official_details_deptName[0],
+            end_date: tender.final_end_date_sort?.[0]
+                ? new Date(tender.final_end_date_sort[0])
+                : null,
 
-            bid_pdf: `https://bidplus.gem.gov.in/showbidDocument/${tender.b_id_parent[0]}`,
+            ministry_name: tender.ba_official_details_minName?.[0] || null,
+            department_name: tender.ba_official_details_deptName?.[0] || null,
+
+            bid_pdf: `https://bidplus.gem.gov.in/showbidDocument/${tender.b_id_parent?.[0] || null}`,
             ra_pdf: tender.b_id?.[0]
                 ? `https://bidplus.gem.gov.in/showradocumentPdf/${tender.b_id[0]}`
                 : null

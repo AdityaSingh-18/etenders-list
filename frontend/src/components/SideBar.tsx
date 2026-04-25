@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useGem } from "../context/gemContext";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+console.log(import.meta.env.VITE_BACKEND_URL);
 
 export const SideBar = () => {
     const { setGemTenders } = useGem();
@@ -10,8 +11,9 @@ export const SideBar = () => {
     const fetchGemTenders = async () => {
         try {
             const res = await axios.get(`${BACKEND_URL}/api/gem-tenders`);
-            setGemTenders(res.data);
+            setGemTenders(Array.isArray(res.data) ? res.data : []);
         } catch (err) {
+            setGemTenders([]);
             console.error(err);
         }
     };
