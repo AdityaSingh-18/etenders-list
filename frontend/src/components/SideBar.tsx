@@ -1,10 +1,11 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useGem } from "../context/gemContext";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const SideBar = () => {
-    const [gemTenders, setGemTenders] = useState([]);
+    const { setGemTenders } = useGem();
 
     const fetchGemTenders = async () => {
         try {

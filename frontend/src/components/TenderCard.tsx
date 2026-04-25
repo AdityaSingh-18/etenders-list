@@ -1,6 +1,7 @@
-import { tendersData } from "../data/tendersData"
+import { useGem } from "../context/gemContext";
 
 export const TenderCard = () => {
+    const { gemTenders } = useGem();
     
     const formatDateAndTime = (date: string) => {
         return new Intl.DateTimeFormat("en-IN", {
@@ -14,7 +15,7 @@ export const TenderCard = () => {
 
     return (
         <div className="flex flex-col overflow-y-auto my-3 gap-4">
-            {tendersData.map((tender, i) => {
+            {gemTenders.map((tender, i) => {
                 return(
                     <article key={i} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md">
                         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
