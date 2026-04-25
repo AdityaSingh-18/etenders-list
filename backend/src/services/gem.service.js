@@ -5,6 +5,7 @@ export const insertGemTenders = async (tender) => {
         throw new Error("Invalid tender");
     }
 
+    // insert data in gem table
     const res = await pool.query(
         `INSERT INTO gem_tenders (
             bid_number,

@@ -9,6 +9,7 @@ export const scrapeGemTenders = async () => {
     const context = await browser.newContext();
     const page = await context.newPage();
 
+    // wait for the api call on load 
     const responsePromise = page.waitForResponse((response) =>
         response.url().includes("all-bids-data"),
         { timeout: 20000 }
@@ -19,6 +20,7 @@ export const scrapeGemTenders = async () => {
         timeout: 20000
     });
     
+    // wait for api to load
     const response = await responsePromise;
 
     if (!response.ok()) {
@@ -26,10 +28,13 @@ export const scrapeGemTenders = async () => {
     }
         
     const json = await response.json();
+
+    // store json data from all-bids-data api
     const tendersData = json.response?.response?.docs || [];
 
     await browser.close();
 
+    // change raw api data and return
     return tendersData.map((tender) => {
         return {
             bid_number: tender.b_bid_number_parent[0],
