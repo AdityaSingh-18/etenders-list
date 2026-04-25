@@ -1,6 +1,17 @@
 import { tendersData } from "../data/tendersData"
 
 export const TenderCard = () => {
+    
+    const formatDateAndTime = (date: string) => {
+        return new Intl.DateTimeFormat("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+        }).format(new Date(date));
+    };
+
     return (
         <div className="flex flex-col overflow-y-auto my-3 gap-4">
             {tendersData.map((tender, i) => {
@@ -64,7 +75,7 @@ export const TenderCard = () => {
                                     Start Date
                                 </p>
                                 <p className="font-semibold text-green-600">
-                                    {tender.start_date}
+                                    {formatDateAndTime(tender.start_date)}
                                 </p>
                             </div>
 
@@ -73,7 +84,7 @@ export const TenderCard = () => {
                                     End Date
                                 </p>
                                 <p className="font-semibold text-red-600">
-                                    {tender.end_date}
+                                    {formatDateAndTime(tender.end_date)}
                                 </p>
                             </div>
                         </div>
