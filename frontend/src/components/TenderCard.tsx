@@ -16,17 +16,17 @@ export const TenderCard = () => {
         <div className="flex flex-col overflow-y-auto my-3 gap-4">
             {tendersData.map((tender, i) => {
                 return(
-                    <article key={i} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md">
+                    <article key={i} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md">
                         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                             <div>
                                 <div className="mb-2 flex flex-wrap items-center gap-2">
-                                    <span className="rounded-lg bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
-                                        {tender.bid_number}
+                                    <span className="rounded-lg bg-blue-100 p-2 text-xs font-semibold text-blue-700">
+                                        BID NO: {tender.bid_number}
                                     </span>
 
                                     {tender.ra_number && (
-                                        <span className="rounded-lg bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700">
-                                            RA: {tender.ra_number}
+                                        <span className="rounded-lg bg-purple-100 p-2 text-xs font-semibold text-purple-700">
+                                            RA NO: {tender.ra_number}
                                         </span>
                                     )}
                                 </div>
