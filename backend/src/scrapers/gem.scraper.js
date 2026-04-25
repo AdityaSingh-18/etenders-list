@@ -9,45 +9,42 @@ export const scrapeGemTenders = async () => {
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    let tendersData = null;
+    const responsePromise = page.waitForResponse((response) =>
+        response.url().includes("all-bids-data"),
+        { timeout: 20000 }
+    );
 
-    page.on("response", async (response) => {
-        const url = response.url();
-
-        if (url.includes("all-bids-data")) {
-            try {
-                const json = await response.json();
-                tendersData = json.response?.response?.docs;
-            } 
-            catch (err) {
-                throw new Error("Failed to parse GeM API response");
-            }
-        }
+    await page.goto("https://bidplus.gem.gov.in/all-bids", {
+        waitUntil: "domcontentloaded",
+        timeout: 20000
     });
+    
+    const response = await responsePromise;
 
-    await page.goto("https://bidplus.gem.gov.in/all-bids");
-
-    await page.waitForTimeout(5000);
+    if (!response.ok()) {
+        throw new Error(`GeM API responded with status ${response.status()}`);
+    }
+        
+    const json = await response.json();
+    const tendersData = json.response?.response?.docs || [];
 
     await browser.close();
 
     return tendersData.map((tender) => {
         return {
-            bid_number: tender.b_bid_number_parent?.[0] || "",
+            bid_number: tender.b_bid_number_parent[0],
             ra_number: tender.b_bid_number?.[0] || "",
 
-            title: tender.b_category_name?.[0] || "",
-            quantity: tender.b_total_quantity?.[0] || "0",
+            title: tender.b_category_name[0],
+            quantity: tender.b_total_quantity[0],
 
-            start_date: tender.final_start_date_sort?.[0] || null,
-            end_date: tender.final_end_date_sort?.[0] || null,
+            start_date: tender.final_start_date_sort[0],
+            end_date: tender.final_end_date_sort[0],
 
-            ministry_name: tender.ba_official_details_minName?.[0] || "",
-            department_name: tender.ba_official_details_deptName?.[0] || "",
+            ministry_name: tender.ba_official_details_minName[0],
+            department_name: tender.ba_official_details_deptName[0],
 
-            bid_pdf: tender.b_id_parent?.[0]
-                ? `https://bidplus.gem.gov.in/showradocumentPdf/${tender.b_id_parent[0]}`
-                : null,
+            bid_pdf: `https://bidplus.gem.gov.in/showbidDocument/${tender.b_id_parent[0]}`,
             ra_pdf: tender.b_id?.[0]
                 ? `https://bidplus.gem.gov.in/showradocumentPdf/${tender.b_id[0]}`
                 : null
