@@ -1,6 +1,7 @@
 import cron from "node-cron";
-import { scrapeAndStoreGem } from "../services/gem.service.js";
-import { scrapeAndStoreEproc } from "../services/eproc.service.js";
+import { insertGemTenders } from "../services/gem.service.js";
+import { insertEtendersTenders } from "../services/etenders.service.js";
+import { insertEprocTenders } from "../services/eproc.service.js";
 
 export const runJob = () => {
     // runs every 20 minutes
@@ -8,8 +9,9 @@ export const runJob = () => {
         console.log("Running Scraper job...");
 
         try {
-            await scrapeAndStoreGem();
-            await scrapeAndStoreEproc();
+            await insertGemTenders();
+            await insertEtendersTenders();
+            await insertEprocTenders();
             console.log("Data updated");
         } catch (err) {
             console.error("Cron failed", err);

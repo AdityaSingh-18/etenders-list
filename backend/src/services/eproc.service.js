@@ -1,32 +1,40 @@
 import { pool } from "../db/pool.js";
 import { scrapeEprocTenders } from "../scrapers/eproc.scraper.js";
 
-export const insertEprocTenders = async (tender) => {
-    if (!tender?.title) {
-        throw new Error("Invalid tender");
+// insert new data in eproc table
+export const insertEprocTenders = async () => {
+    const tenders = await scrapeEprocTenders();
+
+    for (const tender of tenders) {
+        if (!tender?.title) {
+            throw new Error("Invalid tender");
+        }
+
+        try{
+            // insert data in eproc table
+            const res = await pool.query(
+                `INSERT INTO eproc_tenders (
+                    title,
+                    reference_number,
+
+                    start_date,
+                    end_date
+                )
+                VALUES ($1,$2,$3,$4)
+                ON CONFLICT (title) DO NOTHING`,
+                [
+                    tender.title,
+                    tender.reference_number,
+
+                    tender.start_date,
+                    tender.end_date
+                ],
+            );
+        }
+        catch(err) {
+            console.error("Insert failed:", err.message);            
+        }
     }
-
-    // insert data in eproc table
-    const res = await pool.query(
-        `INSERT INTO eproc_tenders (
-            title,
-            reference_number,
-
-            start_date,
-            end_date
-        )
-        VALUES ($1,$2,$3,$4)
-        ON CONFLICT (title) DO NOTHING`,
-        [
-            tender.title,
-            tender.reference_number,
-
-            tender.start_date,
-            tender.end_date
-        ],
-    );
-
-    return res.rowCount > 0;
 };
 
 // get Eproc tenders data
@@ -39,26 +47,4 @@ export const getEprocTenders = async () => {
     `);
 
     return res.rows;
-};
-
-// scrape and store for cron
-export const scrapeAndStoreEproc = async () => {
-    const tenders = await scrapeEprocTenders();
-
-    let insertedCount = 0;
-
-    for (const tender of tenders) {
-        if (!tender?.title) {
-            console.warn("Missing title:", tender);
-        }
-        try {
-            const inserted = await insertEprocTenders(tender);
-            if (inserted)      insertedCount++;
-        } 
-        catch (err) {
-            console.error("Insert failed:", err.message);
-        }
-    }
-
-    console.log(`Inserted ${insertedCount} new tenders`);
 };
