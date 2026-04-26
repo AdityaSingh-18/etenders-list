@@ -53,7 +53,7 @@ export const getGemTenders = async () => {
         SELECT *
         FROM gem_tenders
         ORDER BY start_date DESC
-        LIMIT 10
+        LIMIT 100
     `);
 
     return res.rows;
@@ -66,10 +66,14 @@ export const scrapeAndStoreGem = async () => {
     let insertedCount = 0;
 
     for (const tender of tenders) {
+        if (!tender?.bid_number) {
+            console.warn("❌ Missing bid_number:", tender);
+        }
         try {
             const inserted = await insertGemTenders(tender);
             if (inserted)      insertedCount++;
-        } catch (err) {
+        } 
+        catch (err) {
             console.error("Insert failed:", err.message);
         }
     }

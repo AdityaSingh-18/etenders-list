@@ -8,7 +8,7 @@ export const startGemJob = () => {
 
         try {
             await scrapeAndStoreGem();
-            console.log("GEM data updated ✅");
+            console.log("GEM data updated");
         } catch (err) {
             console.error("Cron failed", err);
         }
