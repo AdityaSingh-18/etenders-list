@@ -56,7 +56,7 @@ export const SideBar = () => {
                     E-Tenders Hub
                 </h1>
                 <p className="mt-1 text-sm text-slate-500">
-                    Government tender tracking
+                    Track government tenders in one place
                 </p>
             </div>
             <nav className="space-y-2">
@@ -64,19 +64,19 @@ export const SideBar = () => {
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         G
                     </span>
-                    GeM Tenders
+                    GeM Marketplace
                 </button>
                 <button onClick={fetchEtendersTenders} className={`${currentTender === "etenders" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         E
                     </span>
-                    Etenders Tenders
+                    Central Tenders
                 </button>
                 <button onClick={fetchEprocTenders} className={`${currentTender === "eproc" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         E
                     </span>
-                    Eproc Tenders
+                    Rajasthan Tenders
                 </button>
             </nav>
         </aside>

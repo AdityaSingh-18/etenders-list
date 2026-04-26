@@ -1,7 +1,7 @@
 import { useTender } from "../context/tenderContext";
 
-export const EtendersCard = () => {
-    const { etendersTenders } = useTender(); 
+export const RajasthanTendersCard = () => {
+    const { eprocTenders } = useTender(); 
     
     const formatDateAndTime = (date?: string | null) => {
         if (!date)     return;
@@ -17,14 +17,17 @@ export const EtendersCard = () => {
 
     return (
         <>
-            <h1 className="p-4 text-3xl font-semibold tracking-wide text-blue-500">
-                Central Tenders
+            <h1 className="px-4 text-3xl font-semibold tracking-wide text-blue-500">
+                Rajasthan Government Tenders
             </h1>
-            <h2 className="mt-2 px-4 text-lg font-semibold text-slate-600">
+            <p className="px-4 py-1 italic text-slate-700">
+                Latest tenders from Rajasthan eProcurement
+            </p>
+            <h2 className="mt-4 px-4 text-lg font-semibold text-slate-600">
                 Latest Tenders
             </h2>
             <div className="flex flex-col overflow-y-auto my-3 gap-4">
-                {etendersTenders.map((tender, i) => {
+                {eprocTenders.map((tender, i) => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
                             <div className="w-[90%] flex justify-between">
@@ -72,4 +75,3 @@ export const EtendersCard = () => {
         </>
     )
 }
- 

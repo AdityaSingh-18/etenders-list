@@ -1,7 +1,7 @@
 import { pool } from "../db/pool.js";
 import { scrapeEtendersTenders } from "../scrapers/etenders.scraper.js";
 
-// insert new data in etenders table
+// insert new tenders in table
 export const insertEtendersTenders = async () => {
     const tenders = await scrapeEtendersTenders();
     for (const tender of tenders) {
