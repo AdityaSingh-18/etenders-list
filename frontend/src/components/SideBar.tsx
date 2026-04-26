@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { useGem } from "../context/gemContext";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-console.log(import.meta.env.VITE_BACKEND_URL);
 
 export const SideBar = () => {
     const { setGemTenders } = useGem();
@@ -12,9 +11,9 @@ export const SideBar = () => {
         try {
             const res = await axios.get(`${BACKEND_URL}/api/gem-tenders`);
             setGemTenders(res.data);
-        } catch (err) {
+        } 
+        catch (err) {
             setGemTenders([]);
-            console.error(err);
         }
     };
 
@@ -33,7 +32,7 @@ export const SideBar = () => {
                 </p>
             </div>
             <nav className="space-y-2">
-                <button onClick={fetchGemTenders} className="flex w-full items-center gap-3 rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600">
+                <button onClick={fetchGemTenders} className="flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600">
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         G
                     </span>
