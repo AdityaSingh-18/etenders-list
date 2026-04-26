@@ -1,0 +1,46 @@
+import { chromium } from "playwright";
+import * as cheerio from "cheerio";
+
+export const scrapeEtendersTenders = async () => {
+    // launch headless chromium browser instance
+    const browser = await chromium.launch({
+        headless: true,
+        args: ["--no-sandbox"]
+    });
+
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    // wait for page to render
+    await page.goto("https://etenders.gov.in/eprocure/app", {
+        waitUntil: "domcontentloaded"
+    });
+
+    // get full HTML of page
+    const html = await page.content();
+
+    await browser.close();
+
+    // load HTML into cheerio
+    const $ = cheerio.load(html);
+
+    const tenders = [];
+
+    $("#activeTenders tr").each((_, row) => {
+        const cols = $(row).find("td");
+
+        const title = $(cols[0]).text().trim();
+        const reference_number = $(cols[1]).text().trim();
+        const end_date = $(cols[2]).text().trim();
+        const start_date = $(cols[3]).text().trim();
+
+        tenders.push({
+            title,
+            reference_number,
+            end_date,
+            start_date
+        });
+    });
+
+    return tenders;
+};
