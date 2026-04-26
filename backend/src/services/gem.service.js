@@ -67,7 +67,7 @@ export const scrapeAndStoreGem = async () => {
 
     for (const tender of tenders) {
         if (!tender?.bid_number) {
-            console.warn("❌ Missing bid_number:", tender);
+            console.warn("Missing bid_number:", tender);
         }
         try {
             const inserted = await insertGemTenders(tender);
