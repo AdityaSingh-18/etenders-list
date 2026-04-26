@@ -23,4 +23,17 @@ export const database = async () => {
             ra_pdf TEXT
         )    
     `);
+
+    // Eproc table
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS eproc_tenders (
+            id SERIAL PRIMARY KEY,
+            
+            title TEXT,
+            reference_number TEXT,
+
+            start_date TIMESTAMP,
+            end_date TIMESTAMP,
+        )    
+    `);
 }
