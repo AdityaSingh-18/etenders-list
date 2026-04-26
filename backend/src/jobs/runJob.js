@@ -2,7 +2,7 @@ import cron from "node-cron";
 import { scrapeAndStoreGem } from "../services/gem.service.js";
 import { scrapeAndStoreEproc } from "../services/eproc.service.js";
 
-export const startGemJob = () => {
+export const runJob = () => {
     // runs every 20 minutes
     cron.schedule("*/20 * * * *", async () => {
         console.log("Running Scraper job...");

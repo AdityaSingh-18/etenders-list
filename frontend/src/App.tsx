@@ -1,11 +1,11 @@
-import { GemProvider } from "./context/gemContext"
+import { TenderProvider } from "./context/tenderContext"
 import { Home } from "./pages/Home"
 
 export const App = () => {
 
     return (
-        <GemProvider>
+        <TenderProvider>
             <Home />
-        </GemProvider>
+        </TenderProvider>
     )
 }

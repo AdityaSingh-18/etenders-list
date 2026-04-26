@@ -29,11 +29,11 @@ export const database = async () => {
         CREATE TABLE IF NOT EXISTS eproc_tenders (
             id SERIAL PRIMARY KEY,
             
-            title TEXT,
+            title TEXT UNIQUE,
             reference_number TEXT,
 
             start_date TIMESTAMP,
-            end_date TIMESTAMP,
+            end_date TIMESTAMP
         )    
     `);
 }

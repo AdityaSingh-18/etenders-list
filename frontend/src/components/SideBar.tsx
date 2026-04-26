@@ -1,19 +1,31 @@
 import axios from "axios";
 import { useEffect } from "react";
-import { useGem } from "../context/gemContext";
+import { useTender } from "../context/tenderContext";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const SideBar = () => {
-    const { setGemTenders } = useGem();
+    const { currentTender, setCurrentTender, setGemTenders, setEprocTenders } = useTender();
 
     const fetchGemTenders = async () => {
         try {
+            setCurrentTender("gem");
             const res = await axios.get(`${BACKEND_URL}/api/gem-tenders`);
             setGemTenders(res.data);
         } 
         catch (err) {
             setGemTenders([]);
+        }
+    };
+
+    const fetchEprocTenders = async () => {
+        try {
+            setCurrentTender("eproc");
+            const res = await axios.get(`${BACKEND_URL}/api/eproc-tenders`);
+            setEprocTenders(res.data);
+        } 
+        catch (err) {
+            setEprocTenders([]);
         }
     };
 
@@ -32,11 +44,17 @@ export const SideBar = () => {
                 </p>
             </div>
             <nav className="space-y-2">
-                <button onClick={fetchGemTenders} className="flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600">
+                <button onClick={fetchGemTenders} className={`${currentTender === "gem" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         G
                     </span>
                     GeM Tenders
+                </button>
+                <button onClick={fetchEprocTenders} className={`${currentTender === "eproc" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
+                        E
+                    </span>
+                    Eproc Tenders
                 </button>
             </nav>
         </aside>

@@ -2,27 +2,27 @@ import { pool } from "../db/pool.js";
 import { scrapeEprocTenders } from "../scrapers/eproc.scraper.js";
 
 export const insertEprocTenders = async (tender) => {
-    if (!tender?.refernce_number) {
+    if (!tender?.title) {
         throw new Error("Invalid tender");
     }
 
     // insert data in eproc table
     const res = await pool.query(
-        `INSERT INTO erpoc_tenders (
+        `INSERT INTO eproc_tenders (
             title,
             reference_number,
 
             start_date,
-            end_date,
+            end_date
         )
         VALUES ($1,$2,$3,$4)
-        ON CONFLICT (reference_number) DO NOTHING`,
+        ON CONFLICT (title) DO NOTHING`,
         [
             tender.title,
-            tender.refernce_number,
+            tender.reference_number,
 
             tender.start_date,
-            tender.end_date,
+            tender.end_date
         ],
     );
 
@@ -48,8 +48,8 @@ export const scrapeAndStoreEproc = async () => {
     let insertedCount = 0;
 
     for (const tender of tenders) {
-        if (!tender?.refernce_number) {
-            console.warn("Missing reference_number:", tender);
+        if (!tender?.title) {
+            console.warn("Missing title:", tender);
         }
         try {
             const inserted = await insertEprocTenders(tender);

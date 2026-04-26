@@ -1,10 +1,11 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
-import { startGemJob } from "./jobs/gem.job.js";
-import { gemRoute } from "./routes/gem.route.js";
 import { database } from "./db/database.js";
+import { runJob } from "./jobs/runJob.js";
+import { gemRoute } from "./routes/gem.route.js";
+import { eprocRoute } from "./routes/eproc.route.js";
 import { scrapeAndStoreGem } from "./services/gem.service.js";
-
+import { scrapeAndStoreEproc } from "./services/eproc.service.js";
 
 const fastify = Fastify({ 
     logger: true 
@@ -13,13 +14,16 @@ const fastify = Fastify({
 fastify.register(cors, { origin: ["http://localhost:5173"] });
 
 fastify.register(gemRoute, { prefix: "/api" });
+console.log("Registering eproc route...");
+fastify.register(eprocRoute, { prefix: "/api" });
 
 const start = async () => {
     try {
         await database();
         await scrapeAndStoreGem();
+        await scrapeAndStoreEproc();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        startGemJob();
+        runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

@@ -1,14 +1,18 @@
 import { SideBar } from "../components/SideBar";
-import { TenderCard } from "../components/TenderCard";
+import { GemCard } from "../components/GemCard";
+import { useTender } from "../context/tenderContext";
+import { EprocCard } from "../components/EprocCard";
 
 export const Home = () => {
+    const { currentTender } = useTender();
 
     return (
         <div className="flex min-h-screen overflow-hidden bg-slate-100">
             <SideBar />
             <main className="h-screen flex-1 overflow-y-auto">
                 <div className="mx-6">
-                    <TenderCard />
+                    {currentTender === "gem" && <GemCard />}
+                    {currentTender === "eproc" && <EprocCard />}
                 </div>
             </main>
         </div>
