@@ -45,7 +45,7 @@ export const TenderCard = () => {
                                             href={tender.bid_pdf}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="rounded-lg bg-blue-500 outline-none px-3 py-2 text-sm font-semibold text-white hover:bg-blue-600"
+                                            className="rounded-lg bg-blue-500 outline-none cursor-pointer px-3 py-2 text-sm font-semibold text-white hover:bg-blue-600"
                                         >
                                             Bid PDF
                                         </a>
@@ -54,7 +54,7 @@ export const TenderCard = () => {
                                                 href={tender.ra_pdf}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="rounded-lg bg-purple-500 outline-none px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600"
+                                                className="rounded-lg bg-purple-500 outline-none cursor-pointer px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600"
                                             >
                                                 RA PDF
                                             </a>

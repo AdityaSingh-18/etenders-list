@@ -1,73 +1,69 @@
 import { chromium } from "playwright";
 
 export const scrapeGemTenders = async () => {
-    const browser = await chromium.launch({ headless: true });
+    // launch headless chromium browser instance
+    const browser = await chromium.launch({
+        headless: true,
+        args: ["--no-sandbox"]
+    });
+
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    try {
-        let capturedData = null;
+    // wait for the api call on load 
+    const responsePromise = page.waitForResponse((res) =>
+        res.url().includes("all-bids-data")
+    );
 
-        // 🔥 Intercept API response
-        page.on("response", async (response) => {
-            if (response.url().includes("all-bids-data")) {
-                try {
-                    const text = await response.text();
+    await page.goto("https://bidplus.gem.gov.in/all-bids", {
+        waitUntil: "domcontentloaded"
+    });
+    
+    // wait for api to load
+    const response = await responsePromise;
 
-                    // Sometimes server returns HTML on block → ignore it
-                    if (text.trim().startsWith("<")) return;
+    if (!response.ok()) {
+        throw new Error(`GeM API responded with status ${response.status()}`);
+    }
+        
+    const json = await response.json();
+    // store json data from all-bids-data api
+    const tendersData = json.response?.response?.docs || [];
 
-                    capturedData = JSON.parse(text);
-                } catch (e) {
-                    console.log("Parse skip");
-                }
-            }
-        });
+    await browser.close();
 
-        await page.goto("https://bidplus.gem.gov.in/all-bids", {
-            waitUntil: "networkidle"
-        });
-
-        // 🔥 Trigger real UI action (important)
-        await page.waitForTimeout(3000);
-
-        // If needed, simulate sort change (forces API call)
-        await page.selectOption("select", {
-            label: "Bid-Start-Date-Latest"
-        }).catch(() => {});
-
-        // wait for API to fire
-        await page.waitForTimeout(5000);
-
-        if (!capturedData) {
-            throw new Error("No API data captured (blocked or selector mismatch)");
-        }
-
-        const docs = capturedData?.response?.response?.docs || [];
-
-        console.log("Fetched tenders:", docs.length);
-
-        return docs.map(tender => ({
-            bid_number: tender.b_bid_number?.[0] || null,
+    // change raw api data and return
+    return tendersData.map(tender => {
+        const parent = tender.b_bid_number_parent?.[0];
+        const bid = tender.b_bid_number?.[0];
+        const id = tender.b_id?.[0];
+    
+        return {
+            bid_number: parent || bid || null,
+    
+            ra_number: parent ? bid || null : null,
+    
             title: tender.b_category_name?.[0] || null,
             quantity: tender.b_total_quantity?.[0] || 0,
-
+    
             start_date: tender.final_start_date_sort?.[0]
                 ? new Date(tender.final_start_date_sort[0])
                 : null,
-
+    
             end_date: tender.final_end_date_sort?.[0]
                 ? new Date(tender.final_end_date_sort[0])
                 : null,
-
+    
             ministry_name: tender.ba_official_details_minName?.[0] || null,
-            department_name: tender.ba_official_details_deptName?.[0] || null
-        }));
-
-    } catch (err) {
-        console.error("Scraping error:", err.message);
-        return [];
-    } finally {
-        await browser.close();
-    }
+            department_name: tender.ba_official_details_deptName?.[0] || null,
+    
+            bid_pdf: parent
+                ? `https://bidplus.gem.gov.in/showbidDocument/${parent}`
+                : (id ? `https://bidplus.gem.gov.in/showradocumentPdf/${id}` : null),
+    
+            ra_pdf: parent
+                ? (id ? `https://bidplus.gem.gov.in/showradocumentPdf/${id}` : null)
+                : null
+        };
+    });
 };
