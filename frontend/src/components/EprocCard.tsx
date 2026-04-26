@@ -27,15 +27,16 @@ export const EprocCard = () => {
                 {eprocTenders.map((tender, i) => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
-                            <div className="w-[90%] flex justify-between items-center">
+                            <div className="w-[90%] flex justify-between">
                                 <div className="w-[60%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
-                                        Items
+                                        Title
                                     </p>
                                     <h2 className="text-slate-700 break-words whitespace-normal">
                                         {tender.title}
                                     </h2>
                                 </div>
+
                                 <div className="w-[30%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
                                         Reference Number
@@ -45,7 +46,7 @@ export const EprocCard = () => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="w-[90%] flex justify-between items-center mt-3 pt-3 border-t border-slate-100">
+                            <div className="w-[90%] flex justify-between mt-3 pt-3 border-t border-slate-100">
                                 <div className="w-[60%] space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
                                         Start Date
@@ -54,6 +55,7 @@ export const EprocCard = () => {
                                         {formatDateAndTime(tender.start_date)}
                                     </p>
                                 </div>
+                                
                                 <div className="w-[30%] space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
                                         End Date

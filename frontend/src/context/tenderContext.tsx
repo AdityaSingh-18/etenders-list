@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from "react";
 
-type Tender = "gem" | "eproc";
+type Tender = "gem" | "etenders" | "eproc";
 
 type TenderContextType = {
     currentTender: Tender;
@@ -8,6 +8,9 @@ type TenderContextType = {
 
     gemTenders: any[];
     setGemTenders: React.Dispatch<React.SetStateAction<any[]>>;
+
+    etendersTenders: any[];
+    setEtendersTenders: React.Dispatch<React.SetStateAction<any[]>>;
 
     eprocTenders: any[];
     setEprocTenders: React.Dispatch<React.SetStateAction<any[]>>;
@@ -19,6 +22,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [currentTender, setCurrentTender] = useState<Tender>("gem");
 
     const [gemTenders, setGemTenders] = useState<any[]>([]);
+    const [etendersTenders, setEtendersTenders] = useState<any[]>([]);
     const [eprocTenders, setEprocTenders] = useState<any[]>([]);
 
     return (
@@ -28,6 +32,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setCurrentTender,
                 gemTenders,
                 setGemTenders,
+                etendersTenders,
+                setEtendersTenders,
                 eprocTenders,
                 setEprocTenders
             }}

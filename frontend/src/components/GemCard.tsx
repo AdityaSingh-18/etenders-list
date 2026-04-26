@@ -28,7 +28,7 @@ export const GemCard = () => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
                             <div className="w-[100%] flex justify-between">
-                                <div className="mb-4 flex flex-wrap items-center gap-2">
+                                <div className="mb-4 flex flex-wrap gap-2">
                                     <span className="rounded-lg bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-700">
                                         BID NO: {tender.bid_number}
                                     </span>
@@ -39,7 +39,7 @@ export const GemCard = () => {
                                         </span>
                                     )}
                                 </div>
-                                <div className="mb-4 flex flex-wrap items-center gap-2">
+                                <div className="mb-4 flex flex-wrap gap-2">
                                     <a
                                         href={tender.bid_pdf}
                                         target="_blank"
@@ -48,6 +48,7 @@ export const GemCard = () => {
                                     >
                                         Bid PDF
                                     </a>
+
                                     {tender.ra_pdf && (
                                         <a
                                             href={tender.ra_pdf}
@@ -63,12 +64,13 @@ export const GemCard = () => {
                             <div className="w-[90%] flex justify-between">
                                 <div className="w-[50%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
-                                        Items
+                                        Title
                                     </p>
                                     <h2 className="text-slate-700 break-words whitespace-normal">
                                         {tender.title}
                                     </h2>
                                 </div>
+                                
                                 <div className="w-[35%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
                                         Ministry and Department
