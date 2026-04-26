@@ -1,24 +1,13 @@
 import { useTender } from "../context/tenderContext";
+import { formatDateAndTime } from "../utils/formatDateAndTime";
 
 export const GemTendersCard = () => {
     const { currentTender, tenders } = useTender(); 
-    
-    const formatDateAndTime = (date?: string | null) => {
-        if (!date)     return;
-        return new Date(date).toLocaleString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true,
-        }).toUpperCase();
-    };
 
     return (
         <>
             <h1 className="px-4 text-3xl font-semibold tracking-wide text-blue-500">
-                Goverment-e-Marketplace Tenders
+                Goverment-e-Marketplace
             </h1>
             <p className="px-4 py-1 italic text-slate-700">
                 Live bids from Government e-Marketplace

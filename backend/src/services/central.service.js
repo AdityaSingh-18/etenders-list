@@ -2,7 +2,7 @@ import { pool } from "../db/pool.js";
 import { scrapeCentralTenders } from "../scrapers/central.scraper.js";
 
 // insert new tenders in table
-export const insertCentalTenders = async () => {
+export const insertCentralTenders = async () => {
     const tenders = await scrapeCentralTenders();
     for (const tender of tenders) {
         if (!tender?.title) {

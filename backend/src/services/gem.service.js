@@ -59,7 +59,7 @@ export const insertGemTenders = async () => {
 export const getGemTenders = async () => {
     const res = await pool.query(`
         SELECT *
-        FROM gem_tenders
+        FROM gem_table
         ORDER BY start_date DESC
         LIMIT 10
     `);

@@ -13,7 +13,7 @@ export const insertRajasthanTenders = async () => {
         try{
             // insert data in rajasthan_table
             const res = await pool.query(
-                `INSERT INTO rajasthan_tenders (
+                `INSERT INTO rajasthan_table (
                     title,
                     reference_number,
 
