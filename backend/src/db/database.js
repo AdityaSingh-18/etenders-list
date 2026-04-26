@@ -24,6 +24,19 @@ export const database = async () => {
         )    
     `);
 
+    // Etenders table
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS etenders_tenders (
+            id SERIAL PRIMARY KEY,
+            
+            title TEXT UNIQUE,
+            reference_number TEXT,
+
+            start_date TIMESTAMP,
+            end_date TIMESTAMP
+        )    
+    `);
+            
     // Eproc table
     await pool.query(`
         CREATE TABLE IF NOT EXISTS eproc_tenders (
