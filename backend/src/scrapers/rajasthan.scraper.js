@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import * as cheerio from "cheerio";
 
-export const scrapeEtendersTenders = async () => {
+export const scrapeRajasthanTenders = async () => {
     // launch headless chromium browser instance
     const browser = await chromium.launch({
         headless: true,
@@ -12,7 +12,7 @@ export const scrapeEtendersTenders = async () => {
     const page = await context.newPage();
 
     // wait for page to render
-    await page.goto("https://etenders.gov.in/eprocure/app", {
+    await page.goto("https://eproc.rajasthan.gov.in/nicgep/app", {
         waitUntil: "domcontentloaded"
     });
 

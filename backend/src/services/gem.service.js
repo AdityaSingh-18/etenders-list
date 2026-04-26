@@ -11,9 +11,9 @@ export const insertGemTenders = async () => {
         }
         
         try{
-            // insert data in gem table
+            // insert data in gem_table
             const res = await pool.query(
-                `INSERT INTO gem_tenders (
+                `INSERT INTO gem_table (
                     bid_number,
                     ra_number,
 

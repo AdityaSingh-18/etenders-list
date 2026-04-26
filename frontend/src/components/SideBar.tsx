@@ -27,7 +27,7 @@ export const SideBar = () => {
     const fetchCentralTenders = async () => {
         try {
             setCurrentTender("central");
-            const res = await axios.get(`${BACKEND_URL}/api/etenders-tenders`);
+            const res = await axios.get(`${BACKEND_URL}/api/central-tenders`);
              setTenders(prev => ({
                 ...prev,
                 central: res.data
@@ -44,7 +44,7 @@ export const SideBar = () => {
     const fetchRajasthanTenders = async () => {
         try {
             setCurrentTender("rajasthan");
-            const res = await axios.get(`${BACKEND_URL}/api/eproc-tenders`);
+            const res = await axios.get(`${BACKEND_URL}/api/rajasthan-tenders`);
              setTenders(prev => ({
                 ...prev,
                 rajasthan: res.data

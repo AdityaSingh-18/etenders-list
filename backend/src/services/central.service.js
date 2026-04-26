@@ -1,17 +1,17 @@
 import { pool } from "../db/pool.js";
-import { scrapeEtendersTenders } from "../scrapers/etenders.scraper.js";
+import { scrapeCentralTenders } from "../scrapers/central.scraper.js";
 
 // insert new tenders in table
-export const insertEtendersTenders = async () => {
-    const tenders = await scrapeEtendersTenders();
+export const insertCentalTenders = async () => {
+    const tenders = await scrapeCentralTenders();
     for (const tender of tenders) {
         if (!tender?.title) {
             throw new Error("Invalid tender");
         }
         try{
-            // insert data in etenders table
+            // insert data in central_table
             const res = await pool.query(
-                `INSERT INTO etenders_tenders (
+                `INSERT INTO central_table (
                     title,
                     reference_number,
 
@@ -35,11 +35,11 @@ export const insertEtendersTenders = async () => {
     }
 };
 
-// get Etenders tenders data
-export const getEtendersTenders = async () => {
+// get central tenders data
+export const getCentralTenders = async () => {
     const res = await pool.query(`
         SELECT *
-        FROM etenders_tenders
+        FROM central_table
         ORDER BY start_date DESC
         LIMIT 10
     `);

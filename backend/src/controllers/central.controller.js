@@ -1,8 +1,8 @@
-import { getEtendersTenders } from "../services/etenders.service.js";
+import { getCentralTenders } from "../services/central.service.js";
 
-export const fetchEtendersTenders = async (req, reply) => {
+export const fetchCentralTenders = async (req, reply) => {
     try {
-        const tenders = await getEtendersTenders();
+        const tenders = await getCentralTenders();
         return reply.send(tenders);
     } 
     catch (err) {

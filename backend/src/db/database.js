@@ -4,7 +4,7 @@ export const database = async () => {
     
     // GeM table
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS gem_tenders (
+        CREATE TABLE IF NOT EXISTS gem_table (
             id SERIAL PRIMARY KEY,
             
             bid_number TEXT UNIQUE,
@@ -24,9 +24,9 @@ export const database = async () => {
         )    
     `);
 
-    // Etenders table
+    // Central Government table
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS etenders_tenders (
+        CREATE TABLE IF NOT EXISTS central_table (
             id SERIAL PRIMARY KEY,
             
             title TEXT UNIQUE,
@@ -37,9 +37,9 @@ export const database = async () => {
         )    
     `);
             
-    // Eproc table
+    // Rajasthan tenders table
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS eproc_tenders (
+        CREATE TABLE IF NOT EXISTS rajasthan_table (
             id SERIAL PRIMARY KEY,
             
             title TEXT UNIQUE,

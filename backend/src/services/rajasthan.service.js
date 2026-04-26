@@ -1,9 +1,9 @@
 import { pool } from "../db/pool.js";
-import { scrapeEprocTenders } from "../scrapers/eproc.scraper.js";
+import { scrapeRajasthanTenders } from "../scrapers/rajasthan.scraper.js";
 
 // insert new data in table
-export const insertEprocTenders = async () => {
-    const tenders = await scrapeEprocTenders();
+export const insertRajasthanTenders = async () => {
+    const tenders = await scrapeRajasthanTenders();
 
     for (const tender of tenders) {
         if (!tender?.title) {
@@ -11,9 +11,9 @@ export const insertEprocTenders = async () => {
         }
 
         try{
-            // insert data in eproc table
+            // insert data in rajasthan_table
             const res = await pool.query(
-                `INSERT INTO eproc_tenders (
+                `INSERT INTO rajasthan_tenders (
                     title,
                     reference_number,
 
@@ -32,16 +32,16 @@ export const insertEprocTenders = async () => {
             );
         }
         catch(err) {
-            console.error("Insert failed:", err.message);            
+            throw new Error("Insert failed:", err.message);            
         }
     }
 };
 
-// get Eproc tenders data
-export const getEprocTenders = async () => {
+// get rajasthan tenders data
+export const getRajasthanTenders = async () => {
     const res = await pool.query(`
         SELECT *
-        FROM eproc_tenders
+        FROM rajasthan_table
         ORDER BY start_date DESC
         LIMIT 10
     `);
