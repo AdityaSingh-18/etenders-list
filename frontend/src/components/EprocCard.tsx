@@ -18,7 +18,7 @@ export const EprocCard = () => {
     return (
         <>
             <h1 className="p-4 text-3xl font-semibold tracking-wide text-blue-500">
-                Tenders Rajasthan
+                Rajasthan Tenders
             </h1>
             <h2 className="mt-2 px-4 text-lg font-semibold text-slate-600">
                 Latest Tenders

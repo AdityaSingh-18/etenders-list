@@ -1,8 +1,8 @@
+import { useTender } from "../context/tenderContext";
 import { SideBar } from "../components/SideBar";
 import { GemCard } from "../components/GemCard";
-import { useTender } from "../context/tenderContext";
-import { EprocCard } from "../components/EprocCard";
 import { EtendersCard } from "../components/EtendersCard";
+import { EprocCard } from "../components/EprocCard";
 
 export const Home = () => {
     const { currentTender } = useTender();

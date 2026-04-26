@@ -5,7 +5,10 @@ import { useTender } from "../context/tenderContext";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const SideBar = () => {
-    const { currentTender, setCurrentTender, setGemTenders, setEprocTenders } = useTender();
+    const { 
+        currentTender, setCurrentTender, setGemTenders, 
+        setEtendersTenders, setEprocTenders 
+    } = useTender();
 
     const fetchGemTenders = async () => {
         try {
@@ -15,6 +18,17 @@ export const SideBar = () => {
         } 
         catch (err) {
             setGemTenders([]);
+        }
+    };
+
+    const fetchEtendersTenders = async () => {
+        try {
+            setCurrentTender("etenders");
+            const res = await axios.get(`${BACKEND_URL}/api/etenders-tenders`);
+            setEtendersTenders(res.data);
+        } 
+        catch (err) {
+            setEtendersTenders([]);
         }
     };
 
@@ -30,6 +44,8 @@ export const SideBar = () => {
     };
 
     useEffect(() => {
+        fetchEprocTenders();
+        fetchEtendersTenders();
         fetchGemTenders();
     }, []);
 
@@ -49,6 +65,12 @@ export const SideBar = () => {
                         G
                     </span>
                     GeM Tenders
+                </button>
+                <button onClick={fetchEtendersTenders} className={`${currentTender === "etenders" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
+                        E
+                    </span>
+                    Etenders Tenders
                 </button>
                 <button onClick={fetchEprocTenders} className={`${currentTender === "eproc" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
