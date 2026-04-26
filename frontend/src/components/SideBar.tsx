@@ -5,47 +5,60 @@ import { useTender } from "../context/tenderContext";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const SideBar = () => {
-    const { 
-        currentTender, setCurrentTender, setGemTenders, 
-        setEtendersTenders, setEprocTenders 
-    } = useTender();
+    const { currentTender, setCurrentTender, setTenders } = useTender();
 
     const fetchGemTenders = async () => {
         try {
             setCurrentTender("gem");
             const res = await axios.get(`${BACKEND_URL}/api/gem-tenders`);
-            setGemTenders(res.data);
+            setTenders(prev => ({
+                ...prev,
+                gem: res.data
+            }));
         } 
         catch (err) {
-            setGemTenders([]);
+            setTenders(prev => ({
+                ...prev,
+                gem: []
+            }));
         }
     };
 
-    const fetchEtendersTenders = async () => {
+    const fetchCentralTenders = async () => {
         try {
-            setCurrentTender("etenders");
+            setCurrentTender("central");
             const res = await axios.get(`${BACKEND_URL}/api/etenders-tenders`);
-            setEtendersTenders(res.data);
+             setTenders(prev => ({
+                ...prev,
+                central: res.data
+            }));
         } 
         catch (err) {
-            setEtendersTenders([]);
+             setTenders(prev => ({
+                ...prev,
+                central: []
+            }));
         }
     };
 
-    const fetchEprocTenders = async () => {
+    const fetchRajasthanTenders = async () => {
         try {
-            setCurrentTender("eproc");
+            setCurrentTender("rajasthan");
             const res = await axios.get(`${BACKEND_URL}/api/eproc-tenders`);
-            setEprocTenders(res.data);
+             setTenders(prev => ({
+                ...prev,
+                rajasthan: res.data
+            }));
         } 
         catch (err) {
-            setEprocTenders([]);
+             setTenders(prev => ({
+                ...prev,
+                rajasthan: []
+            }));
         }
     };
 
     useEffect(() => {
-        fetchEprocTenders();
-        fetchEtendersTenders();
         fetchGemTenders();
     }, []);
 
@@ -66,13 +79,13 @@ export const SideBar = () => {
                     </span>
                     GeM Marketplace
                 </button>
-                <button onClick={fetchEtendersTenders} className={`${currentTender === "etenders" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
+                <button onClick={fetchCentralTenders} className={`${currentTender === "central" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         E
                     </span>
                     Central Tenders
                 </button>
-                <button onClick={fetchEprocTenders} className={`${currentTender === "eproc" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
+                <button onClick={fetchRajasthanTenders} className={`${currentTender === "rajasthan" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
                         E
                     </span>

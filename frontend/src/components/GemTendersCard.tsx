@@ -1,7 +1,7 @@
 import { useTender } from "../context/tenderContext";
 
 export const GemTendersCard = () => {
-    const { gemTenders } = useTender(); 
+    const { currentTender, tenders } = useTender(); 
     
     const formatDateAndTime = (date?: string | null) => {
         if (!date)     return;
@@ -27,7 +27,7 @@ export const GemTendersCard = () => {
                 Latest Tenders
             </h2>
             <div className="flex flex-col overflow-y-auto my-3 gap-4">
-                {gemTenders.map((tender, i) => {
+                {tenders[currentTender].map((tender, i) => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
                             <div className="w-[100%] flex justify-between">

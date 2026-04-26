@@ -1,41 +1,35 @@
 import { createContext, useContext, useState } from "react";
 
-type Tender = "gem" | "etenders" | "eproc";
+type Tenders = "gem" | "central" | "rajasthan";
 
 type TenderContextType = {
-    currentTender: Tender;
-    setCurrentTender: React.Dispatch<React.SetStateAction<Tender>>;
+    currentTender: Tenders;
+    setCurrentTender: React.Dispatch<React.SetStateAction<Tenders>>;
 
-    gemTenders: any[];
-    setGemTenders: React.Dispatch<React.SetStateAction<any[]>>;
-
-    etendersTenders: any[];
-    setEtendersTenders: React.Dispatch<React.SetStateAction<any[]>>;
-
-    eprocTenders: any[];
-    setEprocTenders: React.Dispatch<React.SetStateAction<any[]>>;
+    tenders: Record<Tenders, any[]>;
+    setTenders: React.Dispatch<
+        React.SetStateAction<Record<Tenders, any[]>>
+    >;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
 
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
-    const [currentTender, setCurrentTender] = useState<Tender>("gem");
+    const [currentTender, setCurrentTender] = useState<Tenders>("gem");
 
-    const [gemTenders, setGemTenders] = useState<any[]>([]);
-    const [etendersTenders, setEtendersTenders] = useState<any[]>([]);
-    const [eprocTenders, setEprocTenders] = useState<any[]>([]);
+    const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
+        gem: [],
+        central: [],
+        rajasthan: []
+    });
 
     return (
         <TenderContext.Provider
             value={{
                 currentTender,
                 setCurrentTender,
-                gemTenders,
-                setGemTenders,
-                etendersTenders,
-                setEtendersTenders,
-                eprocTenders,
-                setEprocTenders
+                tenders,
+                setTenders
             }}
         >
             {children}

@@ -13,8 +13,8 @@ export const Home = () => {
             <main className="h-screen flex-1 overflow-y-auto">
                 <div className="mx-6 my-4">
                     {currentTender === "gem" && <GemTendersCard />}
-                    {currentTender === "etenders" && <CentralTendersCard />}
-                    {currentTender === "eproc" && <RajasthanTendersCard />}
+                    {currentTender === "central" && <CentralTendersCard />}
+                    {currentTender === "rajasthan" && <RajasthanTendersCard />}
                 </div>
             </main>
         </div>
