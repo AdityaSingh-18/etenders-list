@@ -4,14 +4,15 @@ export const TenderCard = () => {
     const { gemTenders } = useGem(); 
     
     const formatDateAndTime = (date?: string | null) => {
-        if (!date)  return;
-        return new Intl.DateTimeFormat("en-IN", {
+        if (!date)     return;
+        return new Date(date).toLocaleString("en-IN", {
             day: "2-digit",
             month: "short",
             year: "numeric",
             hour: "2-digit",
             minute: "2-digit",
-        }).format(new Date(date));
+            hour12: true,
+        }).toUpperCase();
     };
 
     return (
@@ -27,7 +28,7 @@ export const TenderCard = () => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
                             <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-                                <div className="w-[80%]">
+                                <div className="w-[100%] flex justify-between">
                                     <div className="mb-4 flex flex-wrap items-center gap-2">
                                         <span className="rounded-lg bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-700">
                                             BID NO: {tender.bid_number}
@@ -39,49 +40,51 @@ export const TenderCard = () => {
                                             </span>
                                         )}
                                     </div>
-
-                                    <div className="grid grid-cols-12 gap-10">
-                                        <div className="col-span-7 space-y-1">
-                                            <p className="text-sm font-medium text-slate-600">
-                                                Items
-                                            </p>
-                                            <h2 className="font-medium text-slate-600">
-                                                {tender.title}
-                                            </h2>
-                                        </div>
-                                        <div className="col-span-5 space-y-1">
-                                            <p className="text-sm font-medium text-slate-600">
-                                                Ministry and Department
-                                            </p>
-                                            <p className="text-sm text-slate-600">
-                                                {tender.ministry_name} / {tender.department_name}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="flex gap-2">
-                                    <a
-                                        href={tender.bid_pdf}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="rounded-lg bg-blue-500 outline-none px-3 py-2 text-sm font-semibold text-white hover:bg-blue-600"
-                                    >
-                                        Bid PDF
-                                    </a>
-                                    {tender.ra_pdf && (
+                                    <div className="mb-4 flex flex-wrap items-center gap-2">
                                         <a
-                                            href={tender.ra_pdf}
+                                            href={tender.bid_pdf}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="rounded-lg bg-purple-500 outline-none px-4 py-2 text-sm font-semibold text-white hover:bg-purple-600"
+                                            className="rounded-lg bg-blue-500 outline-none px-3 py-2 text-sm font-semibold text-white hover:bg-blue-600"
                                         >
-                                            RA PDF
+                                            Bid PDF
                                         </a>
-                                    )}
+                                        {tender.ra_pdf && (
+                                            <a
+                                                href={tender.ra_pdf}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="rounded-lg bg-purple-500 outline-none px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600"
+                                            >
+                                                RA PDF
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
-
+                            <div>
+                                <div className="w-[90%] flex justify-between">
+                                    <div className="w-[50%] space-y-1">
+                                        <p className="text-sm font-medium text-slate-500">
+                                            Items
+                                        </p>
+                                        <h2 className="text-slate-700 break-words whitespace-normal">
+                                            {tender.title}
+                                        </h2>
+                                    </div>
+                                    <div className="w-[35%] space-y-1">
+                                        <p className="text-sm font-medium text-slate-500">
+                                            Ministry and Department
+                                        </p>
+                                        <p className="text-sm text-slate-700 break-words whitespace-normal">
+                                            {tender.ministry_name}
+                                        </p>
+                                        <p className="text-sm text-slate-700 break-words whitespace-normal">
+                                            {tender.department_name}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
                             <div className="mt-3 grid gap-4 border-t border-slate-100 pt-3 sm:grid-cols-3">
                                 <div className="space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
