@@ -1,5 +1,5 @@
-import { useTender } from "../context/tenderContext";
-import { formatDateAndTime } from "../utils/formatDateAndTime";
+import { useTender } from "../../context/tenderContext";
+import { formatDateAndTime } from "../../utils/formatDateAndTime";
 
 export const RajasthanTendersCard = () => {
     const { currentTender, tenders } = useTender(); 

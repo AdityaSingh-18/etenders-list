@@ -1,8 +1,8 @@
 import { useTender } from "../context/tenderContext";
-import { SideBar } from "../components/SideBar";
-import { GemTendersCard } from "../components/GemTendersCard";
-import { CentralTendersCard } from "../components/CentralTendersCard";
-import { RajasthanTendersCard } from "../components/RajasthanTendersCard";
+import { SideBar } from "../components/layout/SideBar";
+import { GemTendersCard } from "../components/cards/GemTendersCard";
+import { CentralTendersCard } from "../components/cards/CentralTendersCard";
+import { RajasthanTendersCard } from "../components/cards/RajasthanTendersCard";
 
 export const Home = () => {
     const { currentTender } = useTender();

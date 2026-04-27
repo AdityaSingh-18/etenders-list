@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from "react";
 
-type Tenders = "gem" | "central" | "rajasthan";
+export type Tenders = "gem" | "central" | "rajasthan";
 
 type TenderContextType = {
     currentTender: Tenders;
@@ -10,12 +10,17 @@ type TenderContextType = {
     setTenders: React.Dispatch<
         React.SetStateAction<Record<Tenders, any[]>>
     >;
+
+    loading: boolean;
+    setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
 
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [currentTender, setCurrentTender] = useState<Tenders>("gem");
+
+    const [loading, setLoading] = useState(true);
 
     const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
         gem: [],
@@ -29,7 +34,9 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 currentTender,
                 setCurrentTender,
                 tenders,
-                setTenders
+                setTenders,
+                loading,
+                setLoading
             }}
         >
             {children}
