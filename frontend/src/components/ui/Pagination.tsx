@@ -16,8 +16,8 @@ export const Pagination = () => {
                 )} 
                 className={`px-3 py-1 rounded border border-slate-400 
                     ${currentPage[currentTender] === 1
-                        ? "bg-slate-200 cursor-not-allowed"
-                        : "bg-white hover:bg-slate-100 cursor-pointer"
+                        ? "bg-slate-300 cursor-not-allowed"
+                        : "bg-white hover:bg-slate-200 cursor-pointer"
                     }`
                 }
             >                
@@ -39,7 +39,7 @@ export const Pagination = () => {
                         className={`px-3 py-1 rounded border border-slate-400 cursor-pointer 
                             ${p === currentPage[currentTender] 
                                 ? "bg-blue-500 text-white hover:bg-blue-400" 
-                                : "bg-white hover:bg-slate-100"
+                                : "bg-white hover:bg-slate-200"
                             }`
                         }
                     >
@@ -56,8 +56,8 @@ export const Pagination = () => {
                 }))}
                 className={`px-3 py-1 rounded border border-slate-400
                     ${currentPage[currentTender] === totalPages[currentTender]
-                        ? "bg-slate-200 cursor-not-allowed"
-                        : "bg-white hover:bg-slate-100 cursor-pointer"
+                        ? "bg-slate-300 cursor-not-allowed"
+                        : "bg-white hover:bg-slate-200 cursor-pointer"
                     }`
                 }
             >

@@ -7,68 +7,19 @@ import { RajasthanTendersCard } from "../components/cards/RajasthanTendersCard";
 import { GemSkeleton } from "../components/skeletons/GemSkeleton";
 import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
 import { Pagination } from "../components/ui/Pagination";
-import axios from "axios";
-
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const Home = () => {
     const {
         currentTender,
         tenders,
-        setTenders,
         currentPage,
         setCurrentPage,
-        setTotalPages,
-        setTotalCount,
         loading,
-        setLoading,
-        filterTenders
+        filterTenders,
+        fetchTenders
     } = useTender();
 
     const { sortBy, orderBy } = filterTenders[currentTender];
-
-    const fetchTenders = async () => {
-        try {
-            setLoading(true);
-
-            const [res] = await Promise.all([
-                axios.get(`${BACKEND_URL}/api/${currentTender}-tenders`, {
-                    params: { 
-                        page: currentPage[currentTender],
-                        sortBy,
-                        orderBy
-                    }
-                }),
-                new Promise(resolve => setTimeout(resolve, 800))
-            ]);
-            
-            const limit = 10;
-            
-            setTenders(prev => ({
-                ...prev,
-                [currentTender]: res.data.data
-            }));
-
-            setTotalPages(prev => ({
-                ...prev,
-                [currentTender]: Math.ceil(res.data.totalCount / limit)
-            }));
-
-            setTotalCount(prev => ({
-                ...prev,
-                [currentTender] : res.data.totalCount
-            }));
-        }
-        catch (err) {
-            setTenders(prev => ({
-                ...prev,
-                [currentTender] : []
-            }))
-        } 
-        finally {
-            setLoading(false);
-        }
-    };
 
     const data = tenders[currentTender] ?? [];
 

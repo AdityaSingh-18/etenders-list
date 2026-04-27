@@ -1,4 +1,6 @@
+import axios from "axios";
 import { createContext, useContext, useState } from "react";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export type Tenders = "gem" | "central" | "rajasthan";
 
@@ -38,6 +40,8 @@ type TenderContextType = {
 
     loading: boolean;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
+
+    fetchTenders: () => Promise<void>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
@@ -77,6 +81,50 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
 
     const [loading, setLoading] = useState<boolean>(true);
 
+    const fetchTenders = async () => {
+        try {
+            setLoading(true);
+
+            const { sortBy, orderBy } = filterTenders[currentTender];
+
+            const [res] = await Promise.all([
+                axios.get(`${BACKEND_URL}/api/${currentTender}-tenders`, {
+                    params: { 
+                        page: currentPage[currentTender],
+                        sortBy,
+                        orderBy
+                    }
+                }),
+                new Promise(resolve => setTimeout(resolve, 500))
+            ]);
+
+            const limit = 10;
+
+            setTenders(prev => ({
+                ...prev,
+                [currentTender]: res.data.data
+            }));
+
+            setTotalPages(prev => ({
+                ...prev,
+                [currentTender]: Math.ceil(res.data.totalCount / limit)
+            }));
+
+            setTotalCount(prev => ({
+                ...prev,
+                [currentTender]: res.data.totalCount
+            }));
+
+        } catch {
+            setTenders(prev => ({
+                ...prev,
+                [currentTender]: []
+            }));
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <TenderContext.Provider
             value={{
@@ -93,7 +141,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 totalCount,
                 setTotalCount,
                 loading,
-                setLoading
+                setLoading,
+                fetchTenders
             }}
         >
             {children}

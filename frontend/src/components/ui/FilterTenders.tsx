@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTender } from "../../context/tenderContext";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, RotateCw } from "lucide-react";
 
 type Props = {
     sortBy: "start_date" | "end_date";
@@ -12,7 +12,7 @@ type Props = {
 };
 
 export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
-    const { currentTender, currentPage, totalCount } = useTender();
+    const { currentTender, currentPage, totalCount, loading, fetchTenders } = useTender();
     const [showFilters, setShowFilters] = useState(false);
 
     const start = (currentPage[currentTender] - 1) * 10 + 1;
@@ -39,46 +39,51 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                 tenders
             </p>
 
-            <div
-                onMouseEnter={() => setShowFilters(true)}
-                onMouseLeave={() => setShowFilters(false)}
-                className="relative text-slate-700 text-sm"
-            >
-                <div className="flex justify-center items-center gap-1 px-3 py-2 font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
-                    {getLabel()}
-                    <ChevronDown size={20} className={`transition duration-500 ${showFilters ? "rotate-180" : ""}`}/>
-                </div>
-                {showFilters && (
-                    <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
-                        <button
-                            onClick={() => onChange("start_date", "latest")}
-                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
-                        >
-                            Start Date: Latest
-                        </button>
-
-                        <button
-                            onClick={() => onChange("start_date", "oldest")}
-                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
-                        >
-                            Start Date: Oldest
-                        </button>
-
-                        <button
-                            onClick={() => onChange("end_date", "latest")}
-                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
-                        >
-                            End Date: Latest
-                        </button>
-
-                        <button
-                            onClick={() => onChange("end_date", "oldest")}
-                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
-                        >
-                            End Date: Oldest
-                        </button>
+            <div className="flex gap-2 justify-center items-center">
+                <div
+                    onMouseEnter={() => setShowFilters(true)}
+                    onMouseLeave={() => setShowFilters(false)}
+                    className="relative text-gray-700 text-sm"
+                >
+                    <div className="flex justify-center items-center gap-1 px-3 py-2 font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
+                        {getLabel()}
+                        <ChevronDown size={20} className={`transition duration-500 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>
-                )}
+                    {showFilters && (
+                        <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
+                            <button
+                                onClick={() => onChange("start_date", "latest")}
+                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-200"
+                            >
+                                Start Date: Latest
+                            </button>
+
+                            <button
+                                onClick={() => onChange("start_date", "oldest")}
+                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-200"
+                            >
+                                Start Date: Oldest
+                            </button>
+
+                            <button
+                                onClick={() => onChange("end_date", "latest")}
+                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-200"
+                            >
+                                End Date: Latest
+                            </button>
+
+                            <button
+                                onClick={() => onChange("end_date", "oldest")}
+                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-200"
+                            >
+                                End Date: Oldest
+                            </button>
+                        </div>
+                    )}
+                </div>
+                <RotateCw size={20} onClick={() => fetchTenders()} className={`text-blue-500 cursor-pointer transition-transform duration-300 ${
+                    loading ? "animate-spin" : ""
+                }`}/>
             </div>
         </div>
     );
