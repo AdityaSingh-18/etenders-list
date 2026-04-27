@@ -9,7 +9,7 @@ import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
 export const Home = () => {
     const { currentTender, tenders, loading } = useTender();
     
-    const data = tenders[currentTender];
+    const data = tenders[currentTender] ?? [];
 
     const SkeletonMap = {
         gem: GemSkeleton,

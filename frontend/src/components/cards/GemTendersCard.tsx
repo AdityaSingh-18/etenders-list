@@ -8,13 +8,13 @@ export const GemTendersCard = ({ data }: Props) => {
 
     return (
         <>
-            <h1 className="px-4 text-3xl font-semibold tracking-wide text-blue-500">
+            <h1 className="mx-4 text-3xl font-semibold tracking-wide text-blue-500">
                 Goverment-e-Marketplace
             </h1>
-            <p className="px-4 py-1 italic text-slate-700">
+            <p className="mx-4 my-1 italic text-slate-700">
                 Live bids from Government e-Marketplace
             </p>
-            <h2 className="mt-4 px-4 text-lg font-semibold text-slate-600">
+            <h2 className="mt-4 mx-4 text-lg font-semibold text-slate-600">
                 Latest Tenders
             </h2>
             <div className="flex flex-col overflow-y-auto my-3 gap-4">
@@ -26,7 +26,7 @@ export const GemTendersCard = ({ data }: Props) => {
                                     <span className="rounded-lg bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-700">
                                         BID NO: {tender.bid_number}
                                     </span>
-
+                                    
                                     {tender.ra_number && (
                                         <span className="rounded-lg bg-purple-100 px-3 py-2 text-xs font-semibold text-purple-700">
                                             RA NO: {tender.ra_number}
