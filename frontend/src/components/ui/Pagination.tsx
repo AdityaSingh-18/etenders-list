@@ -14,7 +14,7 @@ export const Pagination = ({
     const pages = getPagination(currentPage, totalPages);
 
     return (
-        <div className="flex justify-center items-center gap-2 mt-6 text-slate-700">
+        <div className="flex justify-center items-center gap-2 mt-3 text-slate-700">
             <button 
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage(currentPage - 1)} 

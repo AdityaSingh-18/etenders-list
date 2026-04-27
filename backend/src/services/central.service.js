@@ -36,15 +36,30 @@ export const insertCentralTenders = async () => {
 };
 
 // get central tenders data
-export const getCentralTenders = async (page = 1) => {
+export const getCentralTenders = async (
+    page = 1,
+    sortBy = "start_date",
+    orderBy = "latest"
+) => {
     const limit = 10;
     const offset = (page - 1) * limit;
+
+    const validSortFilters = ["start_date", "end_date"];
+    const validOrders = ["latest", "oldest"];
+
+    const sortFilter = validSortFilters.includes(sortBy)
+        ? sortBy
+        : "start_date";
+
+    const sortOrder = validOrders.includes(orderBy)
+        ? (orderBy === "latest" ? "DESC" : "ASC")
+        : "DESC";
 
     const res = await pool.query(
         `
         SELECT *
         FROM central_table
-        ORDER BY start_date DESC
+        ORDER BY ${sortFilter} ${sortOrder}
         LIMIT $1 OFFSET $2
         `,
         [limit, offset]

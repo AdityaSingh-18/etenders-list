@@ -56,15 +56,30 @@ export const insertGemTenders = async () => {
 };
 
 // get Gem tenders data
-export const getGemTenders = async (page = 1) => {
+export const getGemTenders = async (
+    page = 1, 
+    sortBy = "start_date", 
+    orderBy = "latest"
+) => {
     const limit = 10;
     const offset = (page - 1) * limit;
+
+    const validSortFilters = ["start_date", "end_date"];
+    const validOrders = ["latest", "oldest"];
+
+    const sortFilter = validSortFilters.includes(sortBy)
+        ? sortBy
+        : "start_date";
+
+    const sortOrder = validOrders.includes(orderBy)
+        ? (orderBy === "latest" ? "DESC" : "ASC")
+        : "DESC";
 
     const res = await pool.query(
         `
         SELECT *
         FROM gem_table
-        ORDER BY start_date DESC
+        ORDER BY ${sortFilter} ${sortOrder}
         LIMIT $1 OFFSET $2
         `,
         [limit, offset]

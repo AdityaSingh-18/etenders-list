@@ -38,15 +38,30 @@ export const insertRajasthanTenders = async () => {
 };
 
 // get rajasthan tenders data
-export const getRajasthanTenders = async (page = 1) => {
+export const getRajasthanTenders = async (
+    page = 1,
+    sortBy = "start_date",
+    orderBy = "latest"
+) => {
     const limit = 10;
     const offset = (page - 1) * limit;
+
+     const validSortFilters = ["start_date", "end_date"];
+    const validOrders = ["asc", "desc"];
+
+    const sortFilter = validSortFilters.includes(sortBy)
+        ? sortBy
+        : "start_date";
+
+    const sortOrder = validOrders.includes(orderBy)
+        ? (orderBy === "latest" ? "DESC" : "ASC")
+        : "DESC";
 
     const res = await pool.query(
         `
         SELECT *
         FROM rajasthan_table
-        ORDER BY start_date DESC
+        ORDER BY ${sortFilter} ${sortOrder}
         LIMIT $1 OFFSET $2
         `,
         [limit, offset]

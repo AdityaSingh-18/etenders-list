@@ -36,14 +36,14 @@ export const scrapeRajasthanTenders = async () => {
         let title = ($(cols[0]).text() || "").trim();
         title = title.replace(/^\d+\.\s*/, "");
         const reference_number = ($(cols[1]).text() || "").trim();
-        const end_date = ($(cols[2]).text() || "").trim();
         const start_date = ($(cols[3]).text() || "").trim();
+        const end_date = ($(cols[2]).text() || "").trim();
 
         tenders.push({
             title,
             reference_number,
-            end_date,
-            start_date
+            start_date,
+            end_date
         });
     });
 

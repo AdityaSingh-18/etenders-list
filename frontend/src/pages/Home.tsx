@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useTender } from "../context/tenderContext";
 import { SideBar } from "../components/layout/SideBar";
 import { GemTendersCard } from "../components/cards/GemTendersCard";
@@ -5,7 +6,6 @@ import { CentralTendersCard } from "../components/cards/CentralTendersCard";
 import { RajasthanTendersCard } from "../components/cards/RajasthanTendersCard";
 import { GemSkeleton } from "../components/skeletons/GemSkeleton";
 import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
-import { useEffect, useState } from "react";
 import { Pagination } from "../components/ui/Pagination";
 import axios from "axios";
 
@@ -17,8 +17,14 @@ export const Home = () => {
         tenders,
         setTenders,
         loading,
-        setLoading
+        setLoading,
+        filterTenders
     } = useTender();
+
+    const { sortBy, orderBy } = filterTenders[currentTender];
+    
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
     const fetchTenders = async () => {
         try {
@@ -27,7 +33,11 @@ export const Home = () => {
             const res = await axios.get(
                 `${BACKEND_URL}/api/${currentTender}-tenders`,
                 {
-                    params: { page }
+                    params: { 
+                        page,
+                        sortBy,
+                        orderBy
+                    }
                 }
             );
 
@@ -52,16 +62,13 @@ export const Home = () => {
 
     const data = tenders[currentTender] ?? [];
 
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
-
     useEffect(() => {
         fetchTenders();
-    }, [currentTender, page]);
+    }, [currentTender, page, sortBy, orderBy]);
 
      useEffect(() => {
         setPage(1);
-    }, [currentTender]);
+    }, [currentTender, sortBy, orderBy]);
 
     const SkeletonMap = {
         gem: GemSkeleton,

@@ -2,6 +2,11 @@ import { createContext, useContext, useState } from "react";
 
 export type Tenders = "gem" | "central" | "rajasthan";
 
+export type FilterTenders = {
+    sortBy: "start_date" | "end_date";
+    orderBy: "latest" | "oldest";
+};
+
 type TenderContextType = {
     currentTender: Tenders;
     setCurrentTender: React.Dispatch<React.SetStateAction<Tenders>>;
@@ -9,6 +14,11 @@ type TenderContextType = {
     tenders: Record<Tenders, any[]>;
     setTenders: React.Dispatch<
         React.SetStateAction<Record<Tenders, any[]>>
+    >;
+
+    filterTenders: Record<Tenders, FilterTenders>;
+    setFilterTenders: React.Dispatch<
+        React.SetStateAction<Record<Tenders, FilterTenders>>
     >;
 
     loading: boolean;
@@ -20,13 +30,19 @@ const TenderContext = createContext<TenderContextType | undefined>(undefined);
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [currentTender, setCurrentTender] = useState<Tenders>("gem");
 
-    const [loading, setLoading] = useState(true);
-
     const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
         gem: [],
         central: [],
         rajasthan: []
     });
+
+    const [filterTenders, setFilterTenders] = useState<Record<Tenders, FilterTenders>>({
+        gem: { sortBy: "start_date", orderBy: "latest" },
+        central: { sortBy: "start_date", orderBy: "latest" },
+        rajasthan: { sortBy: "start_date", orderBy: "latest" }
+    });
+
+    const [loading, setLoading] = useState(true);
 
     return (
         <TenderContext.Provider
@@ -35,6 +51,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setCurrentTender,
                 tenders,
                 setTenders,
+                filterTenders,
+                setFilterTenders,
                 loading,
                 setLoading
             }}

@@ -1,16 +1,33 @@
+import { useTender } from "../../context/tenderContext";
+import { FilterTenders } from "../ui/FilterTenders";
 import { formatDateAndTime } from "../../utils/formatDateAndTime";
 
 export const GemTendersCard = ({ data }: { data: any[] }) => {
+    const { currentTender, filterTenders, setFilterTenders } = useTender();
+    const { sortBy, orderBy } = filterTenders[currentTender];
+
+    const handleFilter = (
+        sortBy: "start_date" | "end_date",
+        orderBy: "latest" | "oldest"
+    ) => {
+        setFilterTenders(prev => ({
+            ...prev,
+            [currentTender]: { sortBy, orderBy }
+        }));
+    };
 
     return (
         <>
             <h1 className="mx-4 my-1 text-3xl font-semibold tracking-wide text-blue-500">
                 Goverment-e-Marketplace
             </h1>
-            <p className="mx-4 mb-8 italic text-slate-700">
+            <p className="mx-4 mb-4 italic text-slate-700">
                 Live bids from Government e-Marketplace
             </p>
-            <div className="flex flex-col gap-4 my-3 overflow-y-auto">
+
+            <FilterTenders sortBy={sortBy} orderBy={orderBy} onChange={handleFilter}/>
+
+            <div className="flex flex-col gap-4 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
                         <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
@@ -41,7 +58,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
                                             href={tender.ra_pdf}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="px-3 py-2 text-sm font-semibold text-whitebg-purple-500 rounded-lg outline-none cursor-pointer hover:bg-purple-600"
+                                            className="px-3 py-2 text-sm font-semibold text-white bg-purple-500 rounded-lg outline-none cursor-pointer hover:bg-purple-600"
                                         >
                                             RA PDF
                                         </a>
