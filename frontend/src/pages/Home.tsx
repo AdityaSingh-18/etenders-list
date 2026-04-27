@@ -5,11 +5,27 @@ import { CentralTendersCard } from "../components/cards/CentralTendersCard";
 import { RajasthanTendersCard } from "../components/cards/RajasthanTendersCard";
 import { GemSkeleton } from "../components/skeletons/GemSkeleton";
 import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
+import { useEffect, useState } from "react";
+import { Pagination } from "../components/ui/Pagination";
+
+const PAGE_SIZE = 10;
 
 export const Home = () => {
     const { currentTender, tenders, loading } = useTender();
-    
+    const [page, setPage] = useState(1);
+
+    useEffect(() => {
+        setPage(1);
+    }, [currentTender]);
+
     const data = tenders[currentTender] ?? [];
+
+    const totalPages = Math.ceil(data.length / PAGE_SIZE);
+
+    const paginatedData = data.slice(
+        (page - 1) * PAGE_SIZE,
+        page * PAGE_SIZE
+    );
 
     const SkeletonMap = {
         gem: GemSkeleton,
@@ -28,9 +44,14 @@ export const Home = () => {
                         <Skeleton />
                     ) : (
                         <>
-                            {currentTender === "gem" && <GemTendersCard data={data}/>}
-                            {currentTender === "central" && <CentralTendersCard data={data}/>}
-                            {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
+                            {currentTender === "gem" && <GemTendersCard data={paginatedData}/>}
+                            {currentTender === "central" && <CentralTendersCard data={paginatedData}/>}
+                            {currentTender === "rajasthan" && <RajasthanTendersCard data={paginatedData}/>}
+                            <Pagination
+                                currentPage={page}
+                                totalPages={totalPages}
+                                onPageChange={setPage}
+                            />
                         </>
                     )}
                 </div>
