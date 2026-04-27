@@ -29,10 +29,12 @@ export const scrapeCentralTenders = async () => {
     $("#activeTenders tr").each((_, row) => {
         const cols = $(row).find("td");
 
-        const title = $(cols[0]).text().trim();
-        const reference_number = $(cols[1]).text().trim();
-        const end_date = $(cols[2]).text().trim();
-        const start_date = $(cols[3]).text().trim();
+        let title = ($(cols[0]).text() || "").trim();
+        // remove 1. 2. ... 10. from tender title 
+        title = title.replace(/^\d+\.\s*/, "");
+        const reference_number = ($(cols[1]).text() || "").trim();
+        const end_date = ($(cols[2]).text() || "").trim();
+        const start_date = ($(cols[3]).text() || "").trim();
 
         tenders.push({
             title,

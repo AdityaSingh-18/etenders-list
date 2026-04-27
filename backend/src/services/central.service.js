@@ -41,7 +41,6 @@ export const getCentralTenders = async () => {
         SELECT *
         FROM central_table
         ORDER BY start_date DESC
-        LIMIT 10
     `);
 
     return res.rows;

@@ -61,7 +61,6 @@ export const getGemTenders = async () => {
         SELECT *
         FROM gem_table
         ORDER BY start_date DESC
-        LIMIT 10
     `);
 
     return res.rows;

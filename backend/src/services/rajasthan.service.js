@@ -43,7 +43,6 @@ export const getRajasthanTenders = async () => {
         SELECT *
         FROM rajasthan_table
         ORDER BY start_date DESC
-        LIMIT 10
     `);
 
     return res.rows;

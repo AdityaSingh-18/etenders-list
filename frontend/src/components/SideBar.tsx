@@ -81,13 +81,13 @@ export const SideBar = () => {
                 </button>
                 <button onClick={fetchCentralTenders} className={`${currentTender === "central" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
-                        E
+                        C
                     </span>
                     Central Tenders
                 </button>
                 <button onClick={fetchRajasthanTenders} className={`${currentTender === "rajasthan" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
-                        E
+                        R
                     </span>
                     Rajasthan Tenders
                 </button>
