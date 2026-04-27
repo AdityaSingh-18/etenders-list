@@ -8,21 +8,18 @@ export const CentralTendersCard = ({ data }: Props) => {
 
     return (
         <>
-            <h1 className="px-4 text-3xl font-semibold tracking-wide text-blue-500">
+            <h1 className="mx-4 my-1 text-3xl font-semibold tracking-wide text-blue-500">
                 Central Government Tenders
             </h1>
-            <p className="px-4 py-1 italic text-slate-700">
+            <p className="mx-4 mb-8 italic text-slate-700">
                 All India public procurement tenders
             </p>
-            <h2 className="mt-4 px-4 text-lg font-semibold text-slate-600">
-                Latest Tenders
-            </h2>
             <div className="flex flex-col overflow-y-auto my-3 gap-4">
                 {data.map((tender, i) => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
-                            <div className="w-[90%] flex justify-between">
-                                <div className="w-[60%] space-y-1">
+                            <div className="flex justify-between">
+                                <div className="w-[50%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
                                         Title
                                     </p>
@@ -31,7 +28,7 @@ export const CentralTendersCard = ({ data }: Props) => {
                                     </h2>
                                 </div>
 
-                                <div className="w-[30%] space-y-1">
+                                <div className="w-[40%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
                                         Reference Number
                                     </p>
@@ -40,8 +37,8 @@ export const CentralTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="w-[90%] flex justify-between mt-3 pt-3 border-t border-slate-100">
-                                <div className="w-[60%] space-y-1 text-sm">
+                            <div className="flex justify-between mt-3 pt-3 border-t border-slate-100">
+                                <div className="w-[50%] space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
                                         Start Date
                                     </p>
@@ -50,7 +47,7 @@ export const CentralTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
                                 
-                                <div className="w-[30%] space-y-1 text-sm">
+                                <div className="w-[40%] space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
                                         End Date
                                     </p>
