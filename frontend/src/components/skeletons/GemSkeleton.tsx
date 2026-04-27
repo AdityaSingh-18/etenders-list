@@ -5,11 +5,7 @@ export const GemSkeleton = () => {
             <div className="h-6 w-75 mx-4 mb-8 bg-slate-200 rounded-md"/>
             <div className="flex flex-col gap-4 my-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                    <div
-                        key={i}
-                        className="animate-pulse rounded-2xl bg-white border border-slate-200 px-8 py-6 shadow-md"
-                        style={{ animationDelay: `${i * 80}ms` }}
-                    >
+                    <div key={i} className="px-8 py-6 bg-white border border-slate-200 rounded-2xl shadow-md animate-pulse">
                         <div className="flex justify-between mb-4">
                             <div className="flex gap-2">
                                 <div className="h-9 w-48 px-3 py-2 bg-slate-200 rounded" />

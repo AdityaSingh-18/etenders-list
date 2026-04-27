@@ -8,16 +8,16 @@ export const RajasthanTendersCard = ({ data }: Props) => {
 
     return (
         <>
-            <h1 className="mx-4 my-1 text-3xl font-semibold tracking-wide text-blue-500">
+            <h1 className="text-3xl font-semibold text-blue-500 mx-4 my-1 tracking-wide">
                 Rajasthan Government Tenders
             </h1>
             <p className="mx-4 mb-8 italic text-slate-700">
                 Latest tenders from Rajasthan eProcurement
             </p>
-            <div className="flex flex-col overflow-y-auto my-3 gap-4">
+            <div className="flex flex-col gap-4 my-3 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
-                        <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
+                        <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
                             <div className="flex justify-between">
                                 <div className="w-[50%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
@@ -47,7 +47,7 @@ export const RajasthanTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
                                 
-                                <div className="w-[40%] space-y-1 text-sm">
+                                <div className="w-[40%] text-sm space-y-1">
                                     <p className="font-medium text-slate-600">
                                         End Date
                                     </p>

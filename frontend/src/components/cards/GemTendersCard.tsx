@@ -14,28 +14,28 @@ export const GemTendersCard = ({ data }: Props) => {
             <p className="mx-4 mb-8 italic text-slate-700">
                 Live bids from Government e-Marketplace
             </p>
-            <div className="flex flex-col overflow-y-auto my-3 gap-4">
+            <div className="flex flex-col gap-4 my-3 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
-                        <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
+                        <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
                             <div className="w-[100%] flex justify-between">
-                                <div className="mb-4 flex flex-wrap gap-2">
-                                    <span className="rounded-lg bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-700">
+                                <div className="flex flex-wrap gap-2 mb-4">
+                                    <span className="px-3 py-2 text-xs font-semibold bg-blue-100 text-blue-700 rounded-lg">
                                         BID NO: {tender.bid_number}
                                     </span>
                                     
                                     {tender.ra_number && (
-                                        <span className="rounded-lg bg-purple-100 px-3 py-2 text-xs font-semibold text-purple-700">
+                                        <span className="px-3 py-2 bg-purple-100 text-xs font-semibold text-purple-700 rounded-lg">
                                             RA NO: {tender.ra_number}
                                         </span>
                                     )}
                                 </div>
-                                <div className="mb-4 flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-2 mb-4">
                                     <a
                                         href={tender.bid_pdf}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="rounded-lg bg-blue-500 outline-none cursor-pointer px-3 py-2 text-sm font-semibold text-white hover:bg-blue-600"
+                                        className="px-3 py-2 text-sm font-semibold text-white bg-blue-500 rounded-lg outline-none cursor-pointer hover:bg-blue-600"
                                     >
                                         Bid PDF
                                     </a>
@@ -45,7 +45,7 @@ export const GemTendersCard = ({ data }: Props) => {
                                             href={tender.ra_pdf}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="rounded-lg bg-purple-500 outline-none cursor-pointer px-3 py-2 text-sm font-semibold text-white hover:bg-purple-600"
+                                            className="px-3 py-2 text-sm font-semibold text-whitebg-purple-500 rounded-lg outline-none cursor-pointer hover:bg-purple-600"
                                         >
                                             RA PDF
                                         </a>
@@ -74,8 +74,8 @@ export const GemTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="mt-3 grid gap-4 border-t border-slate-100 pt-3 sm:grid-cols-3">
-                                <div className="space-y-1 text-sm">
+                            <div className="grid gap-4 border-t border-slate-100 mt-3 pt-3 sm:grid-cols-3">
+                                <div className="text-sm space-y-1">
                                     <p className="font-medium text-slate-600">
                                         Quantity
                                     </p>
@@ -84,7 +84,7 @@ export const GemTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
 
-                                <div className="space-y-1 text-sm">
+                                <div className="text-sm space-y-1">
                                     <p className="font-medium text-slate-600">
                                         Start Date
                                     </p>
@@ -93,7 +93,7 @@ export const GemTendersCard = ({ data }: Props) => {
                                     </p>
                                 </div>
 
-                                <div className="space-y-1 text-sm">
+                                <div className="text-sm space-y-1">
                                     <p className="font-medium text-slate-600">
                                         End Date
                                     </p>

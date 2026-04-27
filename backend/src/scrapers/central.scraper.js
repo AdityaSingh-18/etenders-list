@@ -8,12 +8,16 @@ export const scrapeCentralTenders = async () => {
         args: ["--no-sandbox"]
     });
 
-    const context = await browser.newContext();
+    const context = await browser.newContext({
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+    });
+    
     const page = await context.newPage();
 
     // wait for page to render
     await page.goto("https://etenders.gov.in/eprocure/app", {
-        waitUntil: "domcontentloaded"
+        waitUntil: "networkidle",
+        timeout: 60000
     });
 
     // get full HTML of page

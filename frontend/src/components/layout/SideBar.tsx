@@ -35,7 +35,7 @@ export const SideBar = () => {
     }, []);
 
     return (
-        <aside className="w-xs h-screen shrink-0 border-r-2 border-slate-200 bg-white px-6 py-4">
+        <aside className="w-xs h-screen px-6 py-4 bg-white  shrink-0 border-r-2 border-slate-200">
             <div className="mb-6 mx-2">
                 <h1 className="text-2xl font-bold text-slate-700">
                     E-Tenders Hub
@@ -46,19 +46,19 @@ export const SideBar = () => {
             </div>
             <nav className="space-y-2">
                 <button onClick={() => fetchTenders("gem", "/api/gem-tenders")} className={`${currentTender === "gem" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
+                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
                         G
                     </span>
                     GeM Marketplace
                 </button>
                 <button onClick={() => fetchTenders("central", "/api/central-tenders")} className={`${currentTender === "central" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
+                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
                         C
                     </span>
                     Central Tenders
                 </button>
                 <button onClick={() => fetchTenders("rajasthan", "/api/rajasthan-tenders")} className={`${currentTender === "rajasthan" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/20">
+                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
                         R
                     </span>
                     Rajasthan Tenders
