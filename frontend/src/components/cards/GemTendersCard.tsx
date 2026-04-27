@@ -18,7 +18,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
 
     return (
         <>
-            <h1 className="mx-4 my-1 text-3xl font-semibold tracking-wide text-blue-500">
+            <h1 className="text-3xl font-semibold text-blue-500 mx-4 my-1 tracking-wide">
                 Goverment-e-Marketplace
             </h1>
             <p className="mx-4 mb-4 italic text-slate-700">
@@ -27,7 +27,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
 
             <FilterTenders sortBy={sortBy} orderBy={orderBy} onChange={handleFilter}/>
 
-            <div className="flex flex-col gap-4 overflow-y-auto">
+            <div className="flex flex-col gap-4 pb-4 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
                         <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
@@ -87,7 +87,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="grid gap-4 border-t border-slate-100 mt-3 pt-3 sm:grid-cols-3">
+                            <div className="w-[86%] grid gap-4 border-t border-slate-100 mt-3 pt-3 sm:grid-cols-3">
                                 <div className="text-sm space-y-1">
                                     <p className="font-medium text-slate-600">
                                         Quantity

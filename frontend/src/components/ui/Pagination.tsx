@@ -1,25 +1,21 @@
+import { useTender } from "../../context/tenderContext";
 import { getPagination } from "../../utils/paginate";
 
-type Props = {
-    currentPage: number;
-    totalPages: number;
-    setCurrentPage: (page: number) => void;
-};
-
-export const Pagination = ({
-    currentPage,
-    totalPages,
-    setCurrentPage
-}: Props) => {
-    const pages = getPagination(currentPage, totalPages);
+export const Pagination = () => {
+    const {currentTender, currentPage, setCurrentPage, totalPages} = useTender();
+    const pages = getPagination(currentPage[currentTender], totalPages[currentTender]);
 
     return (
-        <div className="flex justify-center items-center gap-2 mt-3 text-slate-700">
+        <div className="flex justify-center items-center gap-2 text-slate-700">
             <button 
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(currentPage - 1)} 
+                disabled={currentPage[currentTender] === 1}
+                onClick={() => setCurrentPage(prev => ({
+                        ...prev,
+                        [currentTender]: currentPage[currentTender] - 1
+                    })
+                )} 
                 className={`px-3 py-1 rounded border border-slate-400 
-                    ${currentPage === 1
+                    ${currentPage[currentTender] === 1
                         ? "bg-slate-200 cursor-not-allowed"
                         : "bg-white hover:bg-slate-100 cursor-pointer"
                     }`
@@ -36,9 +32,12 @@ export const Pagination = ({
                 ) : (
                     <button
                         key={i}
-                        onClick={() => setCurrentPage(p)}
+                        onClick={() => setCurrentPage(prev => ({
+                            ...prev,
+                            [currentTender]: p
+                        }))}
                         className={`px-3 py-1 rounded border border-slate-400 cursor-pointer 
-                            ${p === currentPage 
+                            ${p === currentPage[currentTender] 
                                 ? "bg-blue-500 text-white hover:bg-blue-400" 
                                 : "bg-white hover:bg-slate-100"
                             }`
@@ -50,10 +49,13 @@ export const Pagination = ({
             )}
 
             <button
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(currentPage + 1)}
+                disabled={currentPage[currentTender] === totalPages[currentTender]}
+                onClick={() => setCurrentPage(prev => ({
+                    ...prev,
+                    [currentTender]: currentPage[currentTender] + 1
+                }))}
                 className={`px-3 py-1 rounded border border-slate-400
-                    ${currentPage === totalPages
+                    ${currentPage[currentTender] === totalPages[currentTender]
                         ? "bg-slate-200 cursor-not-allowed"
                         : "bg-white hover:bg-slate-100 cursor-pointer"
                     }`

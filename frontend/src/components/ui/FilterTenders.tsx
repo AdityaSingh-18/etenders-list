@@ -1,3 +1,5 @@
+import { useTender } from "../../context/tenderContext";
+
 type Props = {
     sortBy: "start_date" | "end_date";
     orderBy: "latest" | "oldest";
@@ -5,6 +7,7 @@ type Props = {
 };
 
 export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
+    const {currentTender, currentPage, totalCount} = useTender();
 
     const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         const [sort, ord] = e.target.value.split("-");
@@ -15,10 +18,13 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
         );
     };
 
+    const start = (currentPage[currentTender] - 1) * 10 + 1;
+    const end = Math.min(currentPage[currentTender] * 10, totalCount[currentTender]);
+
     return (
         <div className="flex justify-between items-center mx-4 mb-2">
-            <h2 className="text-lg font-semibold text-slate-600">
-                Latest Tenders
+            <h2 className="font-semibold text-slate-600">
+                Showing <span className="text-green-600">{start}-{end}</span> tenders of <span className="text-blue-600">{totalCount[currentTender]}</span> tenders
             </h2>
 
             <select

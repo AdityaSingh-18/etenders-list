@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTender } from "../context/tenderContext";
 import { SideBar } from "../components/layout/SideBar";
 import { GemTendersCard } from "../components/cards/GemTendersCard";
@@ -16,15 +16,16 @@ export const Home = () => {
         currentTender,
         tenders,
         setTenders,
+        currentPage,
+        setCurrentPage,
+        setTotalPages,
+        setTotalCount,
         loading,
         setLoading,
         filterTenders
     } = useTender();
 
     const { sortBy, orderBy } = filterTenders[currentTender];
-    
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
 
     const fetchTenders = async () => {
         try {
@@ -34,20 +35,29 @@ export const Home = () => {
                 `${BACKEND_URL}/api/${currentTender}-tenders`,
                 {
                     params: { 
-                        page,
+                        currentPage,
                         sortBy,
                         orderBy
                     }
                 }
             );
-
+            
+            const limit = 10;
+            
             setTenders(prev => ({
                 ...prev,
                 [currentTender]: res.data.data
             }));
 
-            const limit = 10;
-            setTotalPages(Math.ceil(res.data.totalCount / limit));
+            setTotalPages(prev => ({
+                ...prev,
+                [currentTender]: Math.ceil(res.data.totalCount / limit)
+            }));
+
+            setTotalCount(prev => ({
+                ...prev,
+                [currentTender] : res.data.totalCount
+            }));
         }
         catch (err) {
             setTenders(prev => ({
@@ -64,10 +74,13 @@ export const Home = () => {
 
     useEffect(() => {
         fetchTenders();
-    }, [currentTender, page, sortBy, orderBy]);
+    }, [currentTender, currentPage, sortBy, orderBy]);
 
-     useEffect(() => {
-        setPage(1);
+    useEffect(() => {
+        setCurrentPage(prev => ({
+            ...prev,
+            [currentTender]: 1
+        }));
     }, [currentTender, sortBy, orderBy]);
 
     const SkeletonMap = {
@@ -90,11 +103,7 @@ export const Home = () => {
                             {currentTender === "gem" && <GemTendersCard data={data}/>}
                             {currentTender === "central" && <CentralTendersCard data={data}/>}
                             {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
-                            <Pagination
-                                currentPage={page}
-                                totalPages={totalPages}
-                                setCurrentPage={setPage}
-                            />
+                            <Pagination />
                         </>
                     )}
                 </div>

@@ -21,6 +21,21 @@ type TenderContextType = {
         React.SetStateAction<Record<Tenders, FilterTenders>>
     >;
 
+    currentPage: Record<Tenders, number>;
+    setCurrentPage: React.Dispatch<
+        React.SetStateAction<Record<Tenders, number>>
+    >;
+
+    totalPages: Record<Tenders, number>;
+    setTotalPages: React.Dispatch<
+        React.SetStateAction<Record<Tenders, number>>
+    >;
+
+    totalCount: Record<Tenders, number>;
+    setTotalCount: React.Dispatch<
+        React.SetStateAction<Record<Tenders, number>>
+    >;
+
     loading: boolean;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -42,7 +57,25 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
         rajasthan: { sortBy: "start_date", orderBy: "latest" }
     });
 
-    const [loading, setLoading] = useState(true);
+    const [currentPage, setCurrentPage] = useState<Record<Tenders, number>>({
+        gem: 1,
+        central: 1,
+        rajasthan: 1
+    });
+
+    const [totalPages, setTotalPages] = useState<Record<Tenders, number>>({
+        gem: 1,
+        central: 1,
+        rajasthan: 1
+    });
+
+    const [totalCount, setTotalCount] = useState<Record<Tenders, number>>({
+        gem: 0,
+        central: 0,
+        rajasthan: 0
+    });
+
+    const [loading, setLoading] = useState<boolean>(true);
 
     return (
         <TenderContext.Provider
@@ -53,6 +86,12 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setTenders,
                 filterTenders,
                 setFilterTenders,
+                currentPage,
+                setCurrentPage,
+                totalPages,
+                setTotalPages,
+                totalCount,
+                setTotalCount,
                 loading,
                 setLoading
             }}
