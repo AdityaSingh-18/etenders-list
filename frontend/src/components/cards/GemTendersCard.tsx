@@ -1,8 +1,10 @@
-import { useTender } from "../../context/tenderContext";
 import { formatDateAndTime } from "../../utils/formatDateAndTime";
 
-export const GemTendersCard = () => {
-    const { currentTender, tenders } = useTender(); 
+type Props = {
+    data: any[];
+};
+
+export const GemTendersCard = ({ data }: Props) => {
 
     return (
         <>
@@ -16,7 +18,7 @@ export const GemTendersCard = () => {
                 Latest Tenders
             </h2>
             <div className="flex flex-col overflow-y-auto my-3 gap-4">
-                {tenders[currentTender].map((tender, i) => {
+                {data.map((tender, i) => {
                     return(
                         <article key={i} className="rounded-2xl border border-slate-200 bg-white px-8 py-6 shadow-md">
                             <div className="w-[100%] flex justify-between">
