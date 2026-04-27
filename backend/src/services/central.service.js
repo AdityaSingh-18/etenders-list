@@ -36,12 +36,26 @@ export const insertCentralTenders = async () => {
 };
 
 // get central tenders data
-export const getCentralTenders = async () => {
-    const res = await pool.query(`
+export const getCentralTenders = async (page = 1) => {
+    const limit = 10;
+    const offset = (page - 1) * limit;
+
+    const res = await pool.query(
+        `
         SELECT *
         FROM central_table
         ORDER BY start_date DESC
-    `);
+        LIMIT $1 OFFSET $2
+        `,
+        [limit, offset]
+    );
 
-    return res.rows;
+    const countRes = await pool.query(
+        `SELECT COUNT(*) FROM central_table`
+    );
+
+    return {
+        data: res.rows,
+        totalCount: Number(countRes.rows[0].count)
+    };
 };

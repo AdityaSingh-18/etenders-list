@@ -56,12 +56,26 @@ export const insertGemTenders = async () => {
 };
 
 // get Gem tenders data
-export const getGemTenders = async () => {
-    const res = await pool.query(`
+export const getGemTenders = async (page = 1) => {
+    const limit = 10;
+    const offset = (page - 1) * limit;
+
+    const res = await pool.query(
+        `
         SELECT *
         FROM gem_table
         ORDER BY start_date DESC
-    `);
+        LIMIT $1 OFFSET $2
+        `,
+        [limit, offset]
+    );
 
-    return res.rows;
+    const countRes = await pool.query(
+        `SELECT COUNT(*) FROM gem_table`
+    );
+
+    return {
+        data: res.rows,
+        totalCount: Number(countRes.rows[0].count)
+    };
 };

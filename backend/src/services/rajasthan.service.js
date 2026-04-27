@@ -38,12 +38,26 @@ export const insertRajasthanTenders = async () => {
 };
 
 // get rajasthan tenders data
-export const getRajasthanTenders = async () => {
-    const res = await pool.query(`
+export const getRajasthanTenders = async (page = 1) => {
+    const limit = 10;
+    const offset = (page - 1) * limit;
+
+    const res = await pool.query(
+        `
         SELECT *
         FROM rajasthan_table
         ORDER BY start_date DESC
-    `);
+        LIMIT $1 OFFSET $2
+        `,
+        [limit, offset]
+    );
 
-    return res.rows;
+    const countRes = await pool.query(
+        `SELECT COUNT(*) FROM rajasthan_table`
+    );
+
+    return {
+        data: res.rows,
+        totalCount: Number(countRes.rows[0].count)
+    };
 };

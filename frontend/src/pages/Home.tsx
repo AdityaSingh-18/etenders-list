@@ -7,25 +7,61 @@ import { GemSkeleton } from "../components/skeletons/GemSkeleton";
 import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
 import { useEffect, useState } from "react";
 import { Pagination } from "../components/ui/Pagination";
+import axios from "axios";
 
-const PAGE_SIZE = 10;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export const Home = () => {
-    const { currentTender, tenders, loading } = useTender();
-    const [page, setPage] = useState(1);
+    const {
+        currentTender,
+        tenders,
+        setTenders,
+        loading,
+        setLoading
+    } = useTender();
 
-    useEffect(() => {
-        setPage(1);
-    }, [currentTender]);
+    const fetchTenders = async () => {
+        try {
+            setLoading(true);
+
+            const res = await axios.get(
+                `${BACKEND_URL}/api/${currentTender}-tenders`,
+                {
+                    params: { page }
+                }
+            );
+
+            setTenders(prev => ({
+                ...prev,
+                [currentTender]: res.data.data
+            }));
+
+            const limit = 10;
+            setTotalPages(Math.ceil(res.data.totalCount / limit));
+        }
+        catch (err) {
+            setTenders(prev => ({
+                ...prev,
+                [currentTender] : []
+            }))
+        } 
+        finally {
+            setLoading(false);
+        }
+    };
 
     const data = tenders[currentTender] ?? [];
 
-    const totalPages = Math.ceil(data.length / PAGE_SIZE);
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
-    const paginatedData = data.slice(
-        (page - 1) * PAGE_SIZE,
-        page * PAGE_SIZE
-    );
+    useEffect(() => {
+        fetchTenders();
+    }, [currentTender, page]);
+
+     useEffect(() => {
+        setPage(1);
+    }, [currentTender]);
 
     const SkeletonMap = {
         gem: GemSkeleton,
@@ -44,13 +80,13 @@ export const Home = () => {
                         <Skeleton />
                     ) : (
                         <>
-                            {currentTender === "gem" && <GemTendersCard data={paginatedData}/>}
-                            {currentTender === "central" && <CentralTendersCard data={paginatedData}/>}
-                            {currentTender === "rajasthan" && <RajasthanTendersCard data={paginatedData}/>}
+                            {currentTender === "gem" && <GemTendersCard data={data}/>}
+                            {currentTender === "central" && <CentralTendersCard data={data}/>}
+                            {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
                             <Pagination
                                 currentPage={page}
                                 totalPages={totalPages}
-                                onPageChange={setPage}
+                                setCurrentPage={setPage}
                             />
                         </>
                     )}

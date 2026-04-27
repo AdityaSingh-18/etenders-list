@@ -1,10 +1,6 @@
 import { formatDateAndTime } from "../../utils/formatDateAndTime";
 
-type Props = {
-    data: any[];
-};
-
-export const GemTendersCard = ({ data }: Props) => {
+export const GemTendersCard = ({ data }: { data: any[] }) => {
 
     return (
         <>
