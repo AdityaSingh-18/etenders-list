@@ -50,7 +50,7 @@ export const RajasthanTendersCard = ({ data }: { data: any[] }) => {
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex justify-between mt-3 pt-3 border-t border-slate-100">
+                            <div className="flex justify-between mt-6 border-t border-slate-100">
                                 <div className="w-[50%] space-y-1 text-sm">
                                     <p className="font-medium text-slate-600">
                                         Start Date

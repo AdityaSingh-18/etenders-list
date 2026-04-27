@@ -31,16 +31,16 @@ export const Home = () => {
         try {
             setLoading(true);
 
-            const res = await axios.get(
-                `${BACKEND_URL}/api/${currentTender}-tenders`,
-                {
+            const [res] = await Promise.all([
+                axios.get(`${BACKEND_URL}/api/${currentTender}-tenders`, {
                     params: { 
-                        currentPage,
+                        page: currentPage[currentTender],
                         sortBy,
                         orderBy
                     }
-                }
-            );
+                }),
+                new Promise(resolve => setTimeout(resolve, 800))
+            ]);
             
             const limit = 10;
             
@@ -96,16 +96,11 @@ export const Home = () => {
             <SideBar />
             <main className="h-screen flex-1 overflow-y-auto">
                 <div className="mx-6 my-4">
-                    {loading ? (
-                        <Skeleton />
-                    ) : (
-                        <>
-                            {currentTender === "gem" && <GemTendersCard data={data}/>}
-                            {currentTender === "central" && <CentralTendersCard data={data}/>}
-                            {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
-                            <Pagination />
-                        </>
-                    )}
+                    {loading && <Skeleton />}
+                    {currentTender === "gem" && <GemTendersCard data={data} />}
+                    {currentTender === "central" && <CentralTendersCard data={data}/>}
+                    {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
+                    <Pagination />
                 </div>
             </main>
         </div>

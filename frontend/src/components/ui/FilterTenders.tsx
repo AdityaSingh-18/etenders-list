@@ -1,42 +1,85 @@
+import { useState } from "react";
 import { useTender } from "../../context/tenderContext";
+import { ChevronDown } from "lucide-react";
 
 type Props = {
     sortBy: "start_date" | "end_date";
     orderBy: "latest" | "oldest";
-    onChange: (sortBy: "start_date" | "end_date", orderBy: "latest" | "oldest") => void;
+    onChange: (
+        sortBy: "start_date" | "end_date",
+        orderBy: "latest" | "oldest"
+    ) => void;
 };
 
 export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
-    const {currentTender, currentPage, totalCount} = useTender();
-
-    const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const [sort, ord] = e.target.value.split("-");
-
-        onChange(
-            sort as "start_date" | "end_date",
-            ord as "latest" | "oldest"
-        );
-    };
+    const { currentTender, currentPage, totalCount } = useTender();
+    const [showFilters, setShowFilters] = useState(false);
 
     const start = (currentPage[currentTender] - 1) * 10 + 1;
     const end = Math.min(currentPage[currentTender] * 10, totalCount[currentTender]);
 
-    return (
-        <div className="flex justify-between items-center mx-4 mb-2">
-            <h2 className="font-semibold text-slate-600">
-                Showing <span className="text-green-600">{start}-{end}</span> tenders of <span className="text-blue-600">{totalCount[currentTender]}</span> tenders
-            </h2>
+    const getLabel = () => {
+        if (sortBy === "start_date" && orderBy === "latest") return "Start Date: Latest";
+        if (sortBy === "start_date" && orderBy === "oldest") return "Start Date: Oldest";
+        if (sortBy === "end_date" && orderBy === "latest") return "End Date: Latest";
+        if (sortBy === "end_date" && orderBy === "oldest") return "End Date: Oldest";
+    };
 
-            <select
-                value={`${sortBy}-${orderBy}`}
-                onChange={handleFilterChange}
-                className="px-3 py-2 border border-slate-300 rounded-lg bg-white text-sm"
+    return (
+        <div className="flex justify-between items-end mx-4 mb-2">
+            <p className="font-semibold text-slate-600">
+                Showing{" "}
+                <span className="text-green-600">
+                    {start}-{end}
+                </span>{" "}
+                of{" "}
+                <span className="text-blue-600">
+                    {totalCount[currentTender]}
+                </span>{" "}
+                tenders
+            </p>
+
+            <div
+                onMouseEnter={() => setShowFilters(true)}
+                onMouseLeave={() => setShowFilters(false)}
+                className="relative text-slate-700 text-sm"
             >
-                <option value="start_date-latest">Start Date: Latest</option>
-                <option value="start_date-oldest">Start Date: Oldest</option>
-                <option value="end_date-latest">End Date: Latest</option>
-                <option value="end_date-oldest">End Date: Oldest</option>
-            </select>
+                <div className="flex justify-center items-center gap-1 px-3 py-2 font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
+                    {getLabel()}
+                    <ChevronDown size={20} className={`transition duration-500 ${showFilters ? "rotate-180" : ""}`}/>
+                </div>
+                {showFilters && (
+                    <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
+                        <button
+                            onClick={() => onChange("start_date", "latest")}
+                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
+                        >
+                            Start Date: Latest
+                        </button>
+
+                        <button
+                            onClick={() => onChange("start_date", "oldest")}
+                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
+                        >
+                            Start Date: Oldest
+                        </button>
+
+                        <button
+                            onClick={() => onChange("end_date", "latest")}
+                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
+                        >
+                            End Date: Latest
+                        </button>
+
+                        <button
+                            onClick={() => onChange("end_date", "oldest")}
+                            className="w-full text-left p-2 rounded-lg cursor-pointer hover:bg-slate-200"
+                        >
+                            End Date: Oldest
+                        </button>
+                    </div>
+                )}
+            </div>
         </div>
-    )
-}
+    );
+};
