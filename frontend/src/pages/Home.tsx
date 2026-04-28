@@ -24,7 +24,7 @@ export const Home = () => {
     const data = tenders[currentTender] ?? [];
 
     useEffect(() => {
-        fetchTenders();
+        fetchTenders(false);
     }, [currentTender, currentPage, sortBy, orderBy]);
 
     useEffect(() => {

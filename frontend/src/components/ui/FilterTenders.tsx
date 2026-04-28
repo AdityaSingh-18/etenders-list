@@ -12,7 +12,7 @@ type Props = {
 };
 
 export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
-    const { currentTender, currentPage, totalCount, loading, fetchTenders } = useTender();
+    const { currentTender, currentPage, totalCount, refresh, setRefresh, fetchTenders } = useTender();
     const [showFilters, setShowFilters] = useState(false);
 
     const start = (currentPage[currentTender] - 1) * 10 + 1;
@@ -39,7 +39,7 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                 tenders
             </p>
 
-            <div className="flex gap-2 justify-center items-center">
+            <div className="flex justify-center items-center gap-2">
                 <div
                     onMouseEnter={() => setShowFilters(true)}
                     onMouseLeave={() => setShowFilters(false)}
@@ -47,7 +47,7 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                 >
                     <div className="flex justify-center items-center gap-1 px-3 py-2 font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
                         {getLabel()}
-                        <ChevronDown size={20} className={`transition duration-500 ${showFilters ? "rotate-180" : ""}`}/>
+                        <ChevronDown size={20} className={`transition duration-400 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>
                     {showFilters && (
                         <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
@@ -81,8 +81,8 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                         </div>
                     )}
                 </div>
-                <RotateCw size={20} onClick={() => fetchTenders()} className={`text-blue-500 cursor-pointer transition-transform duration-300 ${
-                    loading ? "animate-spin" : ""
+                <RotateCw size={20} onClick={() => {setRefresh(true); fetchTenders(true);}} className={`text-blue-500 cursor-pointer transition-transform ${
+                    refresh ? "animate-spin [animation-duration:0.5s]" : ""
                 }`}/>
             </div>
         </div>

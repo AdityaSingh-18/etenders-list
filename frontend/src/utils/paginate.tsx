@@ -7,15 +7,15 @@ export const getPagination= (current: number, total: number) => {
 
     range.push(1);
 
-    if (left > 2) range.push("...");
+    if (left > 2)   range.push("...");
 
     for (let i = left; i <= right; i++) {
         range.push(i);
     }
 
-    if (right < total - 1) range.push("...");
+    if (right < total - 1)   range.push("...");
 
-    if (total > 1) range.push(total);
+    if (total > 1)   range.push(total);
 
     return range;
 };

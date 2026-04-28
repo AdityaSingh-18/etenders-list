@@ -41,7 +41,10 @@ type TenderContextType = {
     loading: boolean;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
 
-    fetchTenders: () => Promise<void>;
+    refresh: boolean;
+    setRefresh: React.Dispatch<React.SetStateAction<boolean>>;
+
+    fetchTenders: (value: boolean) => Promise<void>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
@@ -81,9 +84,11 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
 
     const [loading, setLoading] = useState<boolean>(true);
 
-    const fetchTenders = async () => {
+    const [refresh, setRefresh] = useState<boolean>(false) 
+
+    const fetchTenders = async (refresh: boolean) => {
         try {
-            setLoading(true);
+            if(!refresh)     setLoading(true);
 
             const { sortBy, orderBy } = filterTenders[currentTender];
 
@@ -121,6 +126,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 [currentTender]: []
             }));
         } finally {
+            setRefresh(false);
             setLoading(false);
         }
     };
@@ -142,6 +148,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setTotalCount,
                 loading,
                 setLoading,
+                refresh,
+                setRefresh,
                 fetchTenders
             }}
         >
