@@ -1,7 +1,23 @@
-import { useTender } from "../../context/tenderContext";
+import { useTender, type Tenders } from "../../context/tenderContext";
+
+type NavItem = {
+    id: Tenders;
+    label: string;
+    abbr: string;
+};
+
+const navItems: NavItem[] = [
+    { id: "gem",       label: "GeM Marketplace",   abbr: "G" },
+    { id: "central",   label: "Central Tenders",   abbr: "C" },
+    { id: "rajasthan", label: "Rajasthan Tenders", abbr: "R" },
+];
 
 export const SideBar = () => {
     const { currentTender, setCurrentTender } = useTender();
+
+    const handleSelect = (id: Tenders) => {
+        setCurrentTender(id);
+    };
 
     return (
         <aside className="w-xs h-screen px-6 py-4 bg-white shrink-0 border-r-2 border-slate-200">
@@ -14,24 +30,30 @@ export const SideBar = () => {
                 </p>
             </div>
             <nav className="space-y-2">
-                <button onClick={() => setCurrentTender("gem")} className={`${currentTender === "gem" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
-                        G
-                    </span>
-                    GeM Marketplace
-                </button>
-                <button onClick={() => setCurrentTender("central")} className={`${currentTender === "central" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
-                        C
-                    </span>
-                    Central Tenders
-                </button>
-                <button onClick={() => setCurrentTender("rajasthan")} className={`${currentTender === "rajasthan" ? "bg-blue-700" : ""} flex w-full items-center gap-3 outline-none rounded-xl bg-blue-500 px-4 py-3 font-semibold text-white cursor-pointer shadow-md shadow-slate-400 hover:bg-blue-600`}>
-                    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/20">
-                        R
-                    </span>
-                    Rajasthan Tenders
-                </button>
+                {navItems.map(({id, label, abbr}) => {
+                    const isActive = currentTender === id;
+                    return(
+                        <button key={id} onClick={() => handleSelect(id)}
+                            className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 font-semibold border border-slate-200 outline-none cursor-pointer transition-all duration-200
+                                ${isActive
+                                    ? "bg-blue-600 text-white hover:bg-blue-600/90 shadow-md shadow-blue-200"
+                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 shadow-md shadow-slate-200"
+                                }
+                            `}
+                        >
+                            <span className={`flex items-center justify-center h-8 w-8 rounded-lg
+                                text-sm font-bold shrink-0 transition-colors duration-200
+                                ${isActive
+                                    ? "bg-white/20 text-white"
+                                    : "bg-blue-50 text-blue-600 group-hover:bg-blue-100"
+                                }`}
+                            >
+                                {abbr}
+                            </span>
+                            {label}
+                        </button>
+                    )}
+                )}
             </nav>
         </aside>
     )

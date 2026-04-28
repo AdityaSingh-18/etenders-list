@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useTender } from "../../context/tenderContext";
 import { ChevronDown, RotateCw } from "lucide-react";
-import { Tooltip } from "react-tooltip";
-
 
 type Props = {
     sortBy: "start_date" | "end_date";
@@ -84,13 +82,15 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                         </div>
                     )}
                 </div>
-                <div>
-                    <RotateCw size={20} onClick={() => {setRefresh(true); fetchTenders(true);}} data-tooltip-id="refresh-tip" 
-                        className={`text-blue-500 cursor-pointer ${refresh 
-                            ? "animate-spin [animation-duration:0.4s]"  : ""
+                <div className="relative group">
+                    <RotateCw size={22} onClick={() => {setRefresh(true); fetchTenders(true);}}
+                        className={`text-blue-500 cursor-pointer ${ refresh 
+                            ? "animate-spin [animation-duration:0.6s]" : ""
                         }`}
                     />
-                    <Tooltip id="refresh-tip" content="Refresh" place="bottom"className="!bg-slate-100 !rounded !text-slate-700 !border !border-slate-300"/>
+                    <span className="absolute top-8 left-1/2 -translate-x-1/2 p-2 bg-slate-100 text-slate-500 border border-slate-300 scale-0 group-hover:scale-100 transition rounded">
+                        Refresh
+                    </span>
                 </div>
             </div>
         </div>
