@@ -49,6 +49,7 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                         {getLabel()}
                         <ChevronDown size={20} className={`transition duration-400 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>
+                    
                     {showFilters && (
                         <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
                             <button
@@ -81,9 +82,22 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                         </div>
                     )}
                 </div>
-                <RotateCw size={20} onClick={() => {setRefresh(true); fetchTenders(true);}} className={`text-blue-500 cursor-pointer transition-transform ${
-                    refresh ? "animate-spin [animation-duration:0.5s]" : ""
-                }`}/>
+                <div className="relative group">
+                    <RotateCw
+                        size={20}
+                        onClick={() => {
+                        setRefresh(true);
+                        fetchTenders(true);
+                        }}
+                        className={`text-blue-500 cursor-pointer ${
+                        refresh ? "animate-spin [animation-duration:0.4s]" : ""
+                        }`}
+                    />
+                    
+                    <span className="absolute top-8 left-1/2 -translate-x-1/2 p-2 bg-slate-100 text-slate-700 border border-slate-300 text-sm scale-0 group-hover:scale-100 transition rounded">
+                        Refresh
+                    </span>
+                </div>
             </div>
         </div>
     );
