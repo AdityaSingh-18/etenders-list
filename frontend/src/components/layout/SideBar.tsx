@@ -4,7 +4,7 @@ export const SideBar = () => {
     const { currentTender, setCurrentTender } = useTender();
 
     return (
-        <aside className="w-xs h-screen px-6 py-4 bg-white  shrink-0 border-r-2 border-slate-200">
+        <aside className="w-xs h-screen px-6 py-4 bg-white shrink-0 border-r-2 border-slate-200">
             <div className="mb-6 mx-2">
                 <h1 className="text-2xl font-bold text-slate-700">
                     E-Tenders Hub
