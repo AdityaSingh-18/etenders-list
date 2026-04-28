@@ -1,14 +1,14 @@
 export const SimpleSkeleton = () => {
     return (
         <>
-           <div className="h-9 w-100 mx-4 my-2 bg-slate-200 rounded-md" />
-            <div className="h-6 w-75 mx-4 mb-5 bg-slate-200 rounded-md"/>
+            <div className="h-9 w-100 mx-4 my-2 bg-slate-200 rounded-md" />
+            <div className="h-6 w-75 mx-4 mb-5 bg-slate-200 rounded-md" />
 
             <div className="flex justify-between items-end mx-4 mb-2">
-                <div className="h-7 w-55 bg-slate-200 rounded-md"/>
+                <div className="h-7 w-55 bg-slate-200 rounded-md" />
                 <div className="flex justify-center items-center gap-2">
-                    <div className="h-8 w-35 bg-slate-200 rounded-md"/>
-                    <div className="h-8 w-6 bg-slate-200 rounded-md"/>
+                    <div className="h-8 w-40 bg-slate-200 rounded-md" />
+                    <div className="h-8 w-6 bg-slate-200 rounded-md" />
                 </div>
             </div>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTender } from "../../context/tenderContext";
-import { ChevronDown, RotateCw } from "lucide-react";
+import { ChevronDown, RefreshCw } from "lucide-react";
 
 type Props = {
     sortBy: "start_date" | "end_date";
@@ -28,15 +28,7 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
     return (
         <div className="flex justify-between items-end mx-4 mb-2">
             <p className="font-semibold text-slate-600">
-                Showing{" "}
-                <span className="text-green-600">
-                    {start}-{end}
-                </span>{" "}
-                of{" "}
-                <span className="text-blue-600">
-                    {totalCount[currentTender]}
-                </span>{" "}
-                tenders
+                Showing <span className="text-green-600">{start} - {end}</span> of <span className="text-blue-600">{totalCount[currentTender]}</span> tenders
             </p>
 
             <div className="flex justify-center items-center gap-2">
@@ -51,7 +43,7 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                     </div>
                     
                     {showFilters && (
-                        <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md z-10">
+                        <div className="absolute right-0 w-40 px-3 py-2 bg-white border border-slate-200 rounded-lg shadow-md shadow-slate-200 z-10">
                             <button
                                 onClick={() => onChange("start_date", "latest")}
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-200"
@@ -83,9 +75,9 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                     )}
                 </div>
                 <div className="relative group">
-                    <RotateCw size={22} onClick={() => {setRefresh(true); fetchTenders(true);}}
+                    <RefreshCw size={22} onClick={() => {setRefresh(true); fetchTenders(true);}}
                         className={`text-blue-500 cursor-pointer ${ refresh 
-                            ? "animate-spin [animation-duration:0.6s]" : ""
+                            ? "animate-spin [animation-duration:0.8s]" : ""
                         }`}
                     />
                     <span className="absolute top-8 left-1/2 -translate-x-1/2 p-2 bg-slate-100 text-slate-500 border border-slate-300 scale-0 group-hover:scale-100 transition rounded">

@@ -6,7 +6,6 @@ export const getPagination= (current: number, total: number) => {
     const right = Math.min(total - 1, current + delta);
 
     range.push(1);
-
     if (left > 2)   range.push("...");
 
     for (let i = left; i <= right; i++) {
@@ -14,7 +13,6 @@ export const getPagination= (current: number, total: number) => {
     }
 
     if (right < total - 1)   range.push("...");
-
     if (total > 1)   range.push(total);
 
     return range;

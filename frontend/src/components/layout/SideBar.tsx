@@ -22,13 +22,18 @@ export const SideBar = () => {
     return (
         <aside className="w-xs h-screen px-6 py-4 bg-white shrink-0 border-r-2 border-slate-200">
             <div className="mb-6 mx-2">
-                <h1 className="text-2xl font-bold text-slate-700">
+                <h1 className="text-2xl mb-1 font-bold text-slate-700">
                     E-Tenders Hub
                 </h1>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="text-sm text-slate-500">
                     Track government tenders in one place
                 </p>
             </div>
+            
+            <p className="mb-2 mx-2 font-semibold text-xs text-slate-400 uppercase">
+                Portals
+            </p>
+
             <nav className="space-y-2">
                 {navItems.map(({id, label, abbr}) => {
                     const isActive = currentTender === id;

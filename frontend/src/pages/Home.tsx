@@ -20,7 +20,6 @@ export const Home = () => {
     } = useTender();
 
     const { sortBy, orderBy } = filterTenders[currentTender];
-
     const data = tenders[currentTender] ?? [];
 
     useEffect(() => {
