@@ -9,9 +9,7 @@ import { insertGemTenders } from "./services/gem.service.js";
 import { insertCentralTenders } from "./services/central.service.js";
 import { insertRajasthanTenders } from "./services/rajasthan.service.js";
 
-const fastify = Fastify({ 
-    logger: true 
-});
+const fastify = Fastify();
 
 fastify.register(cors, { origin: ["http://localhost:5173"] });
 
@@ -26,7 +24,7 @@ const start = async () => {
         insertCentralTenders();
         insertRajasthanTenders();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        // runJob();
+        runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

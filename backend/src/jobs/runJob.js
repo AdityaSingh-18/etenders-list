@@ -7,8 +7,8 @@ export const runJob = () => {
     // runs every 20 minutes
     cron.schedule("*/20 * * * *", async () => {
         try {
-            await insertGemTenders();
-            await insertCentralTenders();
+            // await insertGemTenders();
+            // await insertCentralTenders();
             await insertRajasthanTenders();
         } 
         catch (err) {
