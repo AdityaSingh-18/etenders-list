@@ -27,7 +27,7 @@ export const CentralTendersCard = ({ data }: { data: any[] }) => {
 
             <FilterTenders sortBy={sortBy} orderBy={orderBy} onChange={handleFilter}/>
             
-            <div className="flex flex-col gap-4 pb-5 overflow-y-auto">
+            <div className="flex flex-col gap-4 pb-5 mt-2 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
                         <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">

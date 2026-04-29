@@ -86,9 +86,9 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
 
     const [refresh, setRefresh] = useState<boolean>(false) 
 
-    const fetchTenders = async (refresh: boolean) => {
+    const fetchTenders = async (isRefresh: boolean) => {
         try {
-            if(!refresh)     setLoading(true);
+            if(!isRefresh)     setLoading(true);
 
             const { sortBy, orderBy } = filterTenders[currentTender];
 
@@ -119,15 +119,16 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 ...prev,
                 [currentTender]: res.data.totalCount
             }));
-
-        } catch {
+        } 
+        catch {
             setTenders(prev => ({
                 ...prev,
                 [currentTender]: []
             }));
-        } finally {
+        } 
+        finally {
             setRefresh(false);
-            setLoading(false);
+            setLoading(false);   
         }
     };
 

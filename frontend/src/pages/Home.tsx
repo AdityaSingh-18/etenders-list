@@ -15,6 +15,7 @@ export const Home = () => {
         currentPage,
         setCurrentPage,
         loading,
+        refresh,
         filterTenders,
         fetchTenders
     } = useTender();
@@ -23,7 +24,7 @@ export const Home = () => {
     const data = tenders[currentTender] ?? [];
 
     useEffect(() => {
-        fetchTenders(false);
+        fetchTenders(refresh);
     }, [currentTender, currentPage, sortBy, orderBy]);
 
     useEffect(() => {
@@ -50,7 +51,7 @@ export const Home = () => {
                     {currentTender === "gem" && <GemTendersCard data={data} />}
                     {currentTender === "central" && <CentralTendersCard data={data}/>}
                     {currentTender === "rajasthan" && <RajasthanTendersCard data={data}/>}
-                    <Pagination />
+                    {!loading && <Pagination />}
                 </div>
             </main>
         </div>

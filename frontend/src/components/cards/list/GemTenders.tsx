@@ -21,13 +21,13 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
             <h1 className="text-3xl font-semibold text-blue-500 mx-4 my-1 tracking-wide">
                 Goverment-e-Marketplace
             </h1>
-            <p className="mx-4 mb-4 italic text-slate-700">
+            <p className="mx-4 mb-5 italic text-slate-700">
                 Live bids from Government e-Marketplace
             </p>
 
             <FilterTenders sortBy={sortBy} orderBy={orderBy} onChange={handleFilter}/>
 
-            <div className="flex flex-col gap-4 pb-4 overflow-y-auto">
+            <div className="flex flex-col gap-4 pb-4 mt-1 overflow-y-auto">
                 {data.map((tender, i) => {
                     return(
                         <article key={i} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
