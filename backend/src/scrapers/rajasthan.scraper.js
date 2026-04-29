@@ -1,5 +1,7 @@
 import { chromium } from "playwright";
 import * as cheerio from "cheerio";
+import { scrapeTenderDetails } from "./details/tender-details.scraper.js";
+import { insertTenderDetails } from "../services/rajasthan.service.js";
 
 export const scrapeRajasthanTenders = async () => {
     // launch headless chromium browser instance
@@ -23,21 +25,38 @@ export const scrapeRajasthanTenders = async () => {
     // get full HTML of page
     const html = await page.content();
 
-    await browser.close();
-
     // load HTML into cheerio
     const $ = cheerio.load(html);
-
     const tenders = [];
 
-    $("#activeTenders tr").each((_, row) => {
+    const rows = $("#activeTenders tr");
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         const cols = $(row).find("td");
 
         let title = ($(cols[0]).text() || "").trim();
         title = title.replace(/^\d+\.\s*/, "");
+
         const reference_number = ($(cols[1]).text() || "").trim();
         const start_date = ($(cols[3]).text() || "").trim();
         const end_date = ($(cols[2]).text() || "").trim();
+
+        const href = $(cols[0]).find("a").attr("href") || "";
+
+        if (href) {
+            const detail_url = `https://eproc.rajasthan.gov.in${href}`;
+            const tender_details = await scrapeTenderDetails(page, detail_url);
+
+            if (tender_details) {
+                await insertTenderDetails(tender_details);
+            }
+                
+            await page.goto("https://eproc.rajasthan.gov.in/nicgep/app", {
+                waitUntil: "networkidle",
+                timeout: 60000
+            });
+            await page.waitForSelector("#activeTenders");
+        }
 
         tenders.push({
             title,
@@ -45,7 +64,9 @@ export const scrapeRajasthanTenders = async () => {
             start_date,
             end_date
         });
-    });
+    }
+
+    await browser.close();
 
     return tenders;
 };
