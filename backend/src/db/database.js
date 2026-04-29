@@ -1,6 +1,6 @@
 import { pool } from './pool.js';
 
-export const initDB = async () => {
+export const database = async () => {
     
     // GeM tenders table
     await pool.query(`

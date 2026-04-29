@@ -14,7 +14,7 @@ export const parseNumber = (v) => {
     return isNaN(num) ? null : num;
 };
 
-export const parseInt = (v) => {
+export const parseIntSafe = (v) => {
     if (!v)     return null;
     const num = parseInt(v);
     return isNaN(num) ? null : num;
@@ -23,5 +23,5 @@ export const parseInt = (v) => {
 export const parseDate = (v) => {
     if (!v)     return null;
     const date = new Date(v);
-    return isNaN(date.getTime()) ? null : d;
+    return isNaN(date.getTime()) ? null : date;
 };

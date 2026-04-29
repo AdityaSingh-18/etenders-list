@@ -45,7 +45,10 @@ export const scrapeRajasthanTenders = async () => {
 
         if (href) {
             const detail_url = `https://eproc.rajasthan.gov.in${href}`;
-            const tender_details = await scrapeTenderDetails(page, detail_url);
+            const detailPage = await context.newPage();
+
+            const tender_details = await scrapeTenderDetails(detailPage, detail_url);
+            await detailPage.close();
 
             if (tender_details) {
                 await insertTenderDetails(tender_details);

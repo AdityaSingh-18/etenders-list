@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useTender } from "../context/tenderContext";
 import { SideBar } from "../components/layout/SideBar";
-import { GemTendersCard } from "../components/cards/GemTendersCard";
-import { CentralTendersCard } from "../components/cards/CentralTendersCard";
-import { RajasthanTendersCard } from "../components/cards/RajasthanTendersCard";
-import { GemSkeleton } from "../components/skeletons/GemSkeleton";
-import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
+import { GemTendersCard } from "../components/cards/list/GemTenders";
+import { CentralTendersCard } from "../components/cards/list/CentralTenders";
+import { RajasthanTendersCard } from "../components/cards/list/RajasthanTenders";
+import { GemSkeleton } from "../components/skeletons/list/GemSkeleton";
+import { SimpleSkeleton } from "../components/skeletons/list/SimpleSkeleton";
 import { Pagination } from "../components/ui/Pagination";
 
 export const Home = () => {

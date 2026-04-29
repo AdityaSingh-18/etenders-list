@@ -3,7 +3,7 @@ import {
     parseText,
     parseBoolean,
     parseNumber,
-    parseInt,
+    parseIntSafe,
     parseDate
 } from "../../utils/tenderParser.js";
 
@@ -41,7 +41,7 @@ export const scrapeTenderDetails = async (page, detail_url) => {
             tender_type: getValue("Tender Type"),
             form_contract: getValue("Form Of Contract"),
             category: getValue("Tender Category"),
-            covers: parseInt(getValue("No. of Covers")),
+            covers: parseIntSafe(getValue("No. of Covers")),
             general_eval_allowed: parseBoolean(getValue("General Technical Evaluation Allowed")),
             itemwise_eval_allowed: parseBoolean(getValue("ItemWise Technical Evaluation Allowed")),
             payment_mode: getValue("Payment Mode"),
@@ -73,8 +73,8 @@ export const scrapeTenderDetails = async (page, detail_url) => {
             product_category: getValue("Product Category"),
             sub_category: getValue("Sub category"),
             contract_type: getValue("Contract Type"),
-            bid_validity: parseInt(getValue("Bid Validity(Days)")),
-            work_period: parseInt(getValue("Period Of Work(Days)")),
+            bid_validity: parseIntSafe(getValue("Bid Validity(Days)")),
+            work_period: parseIntSafe(getValue("Period Of Work(Days)")),
             location: getValue("Location"),
             pincode: getValue("Pincode"),
             prebid_meeting_place: getValue("Pre Bid Meeting Place"),

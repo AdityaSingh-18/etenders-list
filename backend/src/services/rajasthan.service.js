@@ -17,7 +17,7 @@ export const insertRajasthanTenders = async () => {
 
             try{
                 // insert data in rajasthan_tenders
-                const res = await pool.query(
+                await pool.query(
                     `INSERT INTO rajasthan_tenders (
                         title,
                         reference_number,
@@ -118,13 +118,13 @@ export const insertTenderDetails = async (tender_details) => {
                 $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,
                 $31,$32,$33,$34,$35,$36,$37,$38,$39,$40,
                 $41,$42,$43,$44,$45,$46,$47,$48,$49,$50,
-                $51,$52
+                $51,$52, $53
             )
             `,
             [
                 tender_details.organisation_chain,
                 tender_details.reference_number,
-                tender_details.tender_details_id,
+                tender_details.tender_id,
                 tender_details.withdrawal_allowed,
                 tender_details.tender_type,
                 tender_details.form_contract,
@@ -227,4 +227,22 @@ export const getRajasthanTenders = async (
         data: res.rows,
         totalCount: Number(countRes.rows[0].count)
     };
+};
+
+export const getTenderDetails = async (id) => {
+    try {
+        const res = await pool.query(
+            `
+            SELECT *
+            FROM rajasthan_tender_details
+            WHERE id = $1
+            `,
+            [id]
+        );
+
+        return res.rows[0];
+    } 
+    catch (err) {
+        return res.status(500).json({ error: err.message });
+    }
 };
