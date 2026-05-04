@@ -11,7 +11,7 @@ import { insertRajasthanTenders } from "./services/rajasthan.service.js";
 
 const fastify = Fastify();
 
-fastify.register(cors, { origin: ["http://localhost:5173"] });
+fastify.register(cors, { origin: ["*"] });
 
 fastify.register(gemRoute, { prefix: "/api" });
 fastify.register(centralRoute, { prefix: "/api" });
@@ -20,11 +20,8 @@ fastify.register(rajasthanRoute, { prefix: "/api" });
 const start = async () => {
     try {
         await database();
-        insertGemTenders();
-        insertCentralTenders();
-        insertRajasthanTenders();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        runJob();
+        // runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

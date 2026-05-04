@@ -4,8 +4,8 @@ import { scrapeRajasthanTenders } from "../scrapers/rajasthan.scraper.js";
 // insert new tenders in table
 export const insertRajasthanTenders = async () => {
     try {
-        const tenders = await scrapeRajasthanTenders();
-
+        // const tenders = await scrapeRajasthanTenders();
+        
         if (!Array.isArray(tenders)) {
             throw new Error("Scraper did not return valid array");
         }

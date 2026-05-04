@@ -39,7 +39,8 @@ export const SideBar = () => {
                     const isActive = currentTender === id;
                     return(
                         <button key={id} onClick={() => handleSelect(id)}
-                            className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 font-semibold border border-slate-200 outline-none cursor-pointer transition-all duration-200
+                            className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 font-semibold 
+                                border border-slate-200 outline-none cursor-pointer transition-all duration-200
                                 ${isActive
                                     ? "bg-blue-600 text-white hover:bg-blue-600/90 shadow-md shadow-blue-200"
                                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 shadow-md shadow-slate-200"
@@ -47,7 +48,7 @@ export const SideBar = () => {
                             `}
                         >
                             <span className={`flex items-center justify-center h-8 w-8 rounded-lg
-                                text-sm font-bold shrink-0 transition-colors duration-200
+                                text-sm font-bold shrink-0 transition-colors duration-100
                                 ${isActive
                                     ? "bg-white/20 text-white"
                                     : "bg-blue-50 text-blue-600 group-hover:bg-blue-100"

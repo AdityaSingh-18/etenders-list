@@ -37,9 +37,9 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                     onMouseLeave={() => setShowFilters(false)}
                     className="relative text-gray-700 text-sm"
                 >
-                    <div className="flex justify-center items-center gap-1 px-3 py-2 font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
+                    <div className="flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
                         {getLabel()}
-                        <ChevronDown size={20} className={`transition duration-400 ${showFilters ? "rotate-180" : ""}`}/>
+                        <ChevronDown size={20} className={`transition duration-300 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>
                     
                     {showFilters && (
@@ -75,12 +75,12 @@ export const FilterTenders = ({ sortBy, orderBy, onChange }: Props) => {
                     )}
                 </div>
                 <div className="relative group">
-                    <RefreshCw size={22} onClick={() => {setRefresh(true); fetchTenders(true);}}
-                        className={`text-blue-500 cursor-pointer ${ refresh 
+                    <RefreshCw size={24} onClick={() => {setRefresh(true); fetchTenders(true);}}
+                        className={`text-blue-500 cursor-pointer ${refresh 
                             ? "animate-spin [animation-duration:0.8s]" : ""
                         }`}
                     />
-                    <span className="absolute top-8 left-1/2 -translate-x-1/2 p-2 bg-slate-100 text-slate-500 border border-slate-300 scale-0 group-hover:scale-100 transition rounded">
+                    <span className="absolute top-9 left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-100 text-slate-500 border border-slate-300 scale-0 group-hover:scale-100 transition rounded">
                         Refresh
                     </span>
                 </div>

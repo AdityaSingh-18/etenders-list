@@ -7,7 +7,7 @@ export const RajasthanTendersCard = ({ data }: { data: any[] }) => {
     const { currentTender, filterTenders, setFilterTenders } = useTender();
     const { sortBy, orderBy } = filterTenders[currentTender];
 
-     const navigate = useNavigate();
+    const navigate = useNavigate();
 
     const handleFilter = (
         sortBy: "start_date" | "end_date",
@@ -33,7 +33,8 @@ export const RajasthanTendersCard = ({ data }: { data: any[] }) => {
             <div className="flex flex-col gap-4 pb-4 overflow-y-auto">
                 {data.map((tender) => {
                     return(
-                        <article key={tender.id} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl shadow-md">
+                        <article key={tender.id} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl 
+                            shadow-md">
                             <div className="flex justify-between">
                                 <div className="w-[50%] space-y-1">
                                     <p className="text-sm font-medium text-slate-500">
@@ -74,8 +75,11 @@ export const RajasthanTendersCard = ({ data }: { data: any[] }) => {
                                 </div>
                                 </div>
 
-                                <button onClick={() => navigate(`/rajasthan-tenders/${tender.id}`)} className="p-2 bg-orange-500 text-slate-50 border hover:border-orange-500 hover:bg-slate-50 hover:text-slate-900 cursor-pointer">
-                                    View More Details
+                                <button onClick={() => navigate(`/rajasthan-tenders/${tender.id}`)} 
+                                    className="w-32 py-2 mt-8 gap-2 font-bold text-[13px] border 
+                                        border-orange-600 bg-slate-100 text-orange-600 cursor-pointer rounded-lg
+                                        hover:text-slate-50 hover:border-slate-300 hover:bg-orange-500">
+                                    <span>More Details</span>
                                 </button>
                             </div>
                         </article>

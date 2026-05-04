@@ -1,6 +1,6 @@
 import axios from "axios";
 import { createContext, useContext, useState } from "react";
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+// const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export type Tenders = "gem" | "central" | "rajasthan";
 
@@ -14,29 +14,19 @@ type TenderContextType = {
     setCurrentTender: React.Dispatch<React.SetStateAction<Tenders>>;
 
     tenders: Record<Tenders, any[]>;
-    setTenders: React.Dispatch<
-        React.SetStateAction<Record<Tenders, any[]>>
-    >;
+    setTenders: React.Dispatch<React.SetStateAction<Record<Tenders, any[]>>>;
 
     filterTenders: Record<Tenders, FilterTenders>;
-    setFilterTenders: React.Dispatch<
-        React.SetStateAction<Record<Tenders, FilterTenders>>
-    >;
+    setFilterTenders: React.Dispatch<React.SetStateAction<Record<Tenders, FilterTenders>>>;
 
     currentPage: Record<Tenders, number>;
-    setCurrentPage: React.Dispatch<
-        React.SetStateAction<Record<Tenders, number>>
-    >;
+    setCurrentPage: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
 
     totalPages: Record<Tenders, number>;
-    setTotalPages: React.Dispatch<
-        React.SetStateAction<Record<Tenders, number>>
-    >;
+    setTotalPages: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
 
     totalCount: Record<Tenders, number>;
-    setTotalCount: React.Dispatch<
-        React.SetStateAction<Record<Tenders, number>>
-    >;
+    setTotalCount: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
 
     loading: boolean;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
@@ -50,7 +40,7 @@ type TenderContextType = {
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
 
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
-    const [currentTender, setCurrentTender] = useState<Tenders>("gem");
+    const [currentTender, setCurrentTender] = useState<Tenders>("rajasthan");
 
     const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
         gem: [],
@@ -93,7 +83,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
             const { sortBy, orderBy } = filterTenders[currentTender];
 
             const [res] = await Promise.all([
-                axios.get(`${BACKEND_URL}/api/${currentTender}-tenders`, {
+                axios.get(`http://${window.location.hostname}:3000/api/${currentTender}-tenders`, {
                     params: { 
                         page: currentPage[currentTender],
                         sortBy,
@@ -119,13 +109,14 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 ...prev,
                 [currentTender]: res.data.totalCount
             }));
-
-        } catch {
+        } 
+        catch {
             setTenders(prev => ({
                 ...prev,
                 [currentTender]: []
             }));
-        } finally {
+        } 
+        finally {
             setRefresh(false);
             setLoading(false);
         }
