@@ -1,7 +1,7 @@
 import cron from "node-cron";
-import { insertGemTenders } from "../services/gem.service.js";
-import { insertCentralTenders } from "../services/central.service.js";
-import { insertRajasthanTenders } from "../services/rajasthan.service.js";
+import { insertGemTenders } from "../services/gem-service.js";
+import { insertCentralTenders } from "../services/central-service.js";
+import { insertRajasthanTenders } from "../services/rajasthan-service.js";
 
 export const runJob = () => {
     // runs every 20 minutes

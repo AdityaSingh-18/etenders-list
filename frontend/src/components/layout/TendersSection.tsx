@@ -7,19 +7,17 @@ export const TendersSection = () => {
 
     const navigate = useNavigate();
     return (
-        <section className="min-h-screen bg-gradient-to-b from-blue-50 to-white px-4 py-8 md:px-8 lg:px-20 
-            md:py-12">
+        <section className="min-h-screen bg-gradient-to-b from-blue-50 to-white px-4 md:px-8 lg:px-20 md:py-6">
             <div className="max-w-7xl mx-auto">
                 <div className="mb-6 md:mb-10">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
                         Latest{" "}
-                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
-                            bg-clip-text">
+                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
                             Tenders
                         </span>
                     </h2>
 
-                    <div className="flex justify-between items-center mt-3">
+                    <div className="flex justify-between items-end mt-3">
                         <p className="text-slate-500 max-w-2xl md:text-lg">
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>

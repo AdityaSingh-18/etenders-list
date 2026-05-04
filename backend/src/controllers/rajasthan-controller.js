@@ -1,4 +1,4 @@
-import { getRajasthanTenders } from "../services/rajasthan.service.js";
+import { getRajasthanTenders } from "../services/rajasthan-service.js";
 
 export const fetchRajasthanTenders = async (req, reply) => {
     try {

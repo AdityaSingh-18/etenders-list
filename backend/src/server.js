@@ -2,12 +2,12 @@ import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { database } from "./db/database.js";
 import { runJob } from "./jobs/runJob.js";
-import { gemRoute } from "./routes/gem.route.js";
-import { centralRoute } from "./routes/central.route.js";
-import { rajasthanRoute } from "./routes/rajasthan.route.js";
-import { insertGemTenders } from "./services/gem.service.js";
-import { insertCentralTenders } from "./services/central.service.js";
-import { insertRajasthanTenders } from "./services/rajasthan.service.js";
+import { gemRoute } from "./routes/gem-route.js";
+import { centralRoute } from "./routes/central-route.js";
+import { rajasthanRoute } from "./routes/rajasthan-route.js";
+import { insertGemTenders } from "./services/gem-service.js";
+import { insertCentralTenders } from "./services/central-service.js";
+import { insertRajasthanTenders } from "./services/rajasthan-service.js";
 
 const fastify = Fastify();
 

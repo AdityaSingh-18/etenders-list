@@ -1,4 +1,4 @@
-import { getTenderDetails } from "../services/rajasthan.service.js";
+import { getTenderDetails } from "../services/rajasthan-service.js";
 
 export const fetchTenderDetails = async (req, reply) => {
     try {

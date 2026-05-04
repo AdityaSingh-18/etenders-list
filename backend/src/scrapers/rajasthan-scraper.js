@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import * as cheerio from "cheerio";
-import { scrapeTenderDetails } from "./details/tender-details.scraper.js";
-import { insertTenderDetails } from "../services/rajasthan.service.js";
+import { scrapeTenderDetails } from "./details/tender-details.js";
+import { insertTenderDetails } from "../services/rajasthan-service.js";
 
 export const scrapeRajasthanTenders = async () => {
     // launch headless chromium browser instance

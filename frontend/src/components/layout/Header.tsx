@@ -4,11 +4,10 @@ import { NavBar } from "./NavBar";
 export const Header = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen}) => {
 
     return (
-        <header className="w-full relative top-0 h-[12vh] sticky font-serif tracking-tight z-40 bg-white/95
-            backdrop-blur-md shadow-md shadow-slate-100">
-            <div className="flex justify-between items-center gap-4 py-4">
+        <header className="w-full fixed top-0 font-serif tracking-tight z-40 bg-white/90 backdrop-blur shadow-md shadow-slate-100">
+            <div className="flex justify-between items-center py-4">
                 <div className="flex items-center text-3xl font-bold font-serif tracking-tight px-6 
-                    md:px-10 lg:px-20">
+                    md:px-8 lg:px-16">
                     <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text 
                         text-transparent">
                         Name
@@ -18,7 +17,7 @@ export const Header = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen
                 <NavBar />
 
                 <button aria-label="Open menu" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} 
-                    className="lg:hidden cursor-pointer px-4 md:px-6">
+                    className="lg:hidden cursor-pointer px-6 md:px-8">
                     <Menu size={28} className="text-slate-600 hover:text-blue-700 cursor-pointer"/>  
                 </button>
             </div>

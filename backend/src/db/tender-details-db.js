@@ -2,57 +2,9 @@ import { pool } from './pool.js';
 
 export const database = async () => {
     
-    // GeM tenders table
+    // Tender details table
     await pool.query(`
-        CREATE TABLE IF NOT EXISTS gem_tenders (
-            id SERIAL PRIMARY KEY,
-            
-            bid_number TEXT UNIQUE,
-            ra_number TEXT,
-
-            title TEXT,
-            quantity TEXT,
-
-            start_date TIMESTAMP,
-            end_date TIMESTAMP,
-
-            ministry_name TEXT,
-            department_name TEXT,
-
-            bid_pdf TEXT,
-            ra_pdf TEXT
-        )
-    `);
-    
-    // Central tenders table
-    await pool.query(`
-        CREATE TABLE IF NOT EXISTS central_tenders (
-            id SERIAL PRIMARY KEY,
-            
-            title TEXT UNIQUE,
-            reference_number TEXT,
-
-            start_date TIMESTAMP,
-            end_date TIMESTAMP
-        )
-    `);
-    
-    // Rajasthan tenders table
-    await pool.query(`
-        CREATE TABLE IF NOT EXISTS rajasthan_tenders (
-            id SERIAL PRIMARY KEY,
-            
-            title TEXT UNIQUE,
-            reference_number TEXT,
-
-            start_date TIMESTAMP,
-            end_date TIMESTAMP
-        )
-    `);
-
-    // Rajasthan tender details
-    await pool.query(`
-        CREATE TABLE IF NOT EXISTS rajasthan_tender_details (
+        CREATE TABLE IF NOT EXISTS tender_details (
             id SERIAL PRIMARY KEY,
             
             organisation_chain TEXT,
@@ -102,7 +54,7 @@ export const database = async () => {
             nda_allowed BOOLEAN,
             preferential_allowed BOOLEAN,
 
-            published TIMESTAMP,
+            published_at TIMESTAMP,
             bid_opening TIMESTAMP,
             doc_download_sale_start TIMESTAMP,
             doc_download_sale_end TIMESTAMP,
@@ -112,7 +64,12 @@ export const database = async () => {
             bid_end TIMESTAMP,
             
             name TEXT,
-            address TEXT
+            address TEXT,
+
+            CONSTRAINT fk_reference_number
+            FOREIGN KEY (reference_number)
+            REFERENCES tenders(reference_number)
+            ON DELETE CASCADE
         )
     `);
 }

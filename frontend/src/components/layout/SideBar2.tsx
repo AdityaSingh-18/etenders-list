@@ -16,7 +16,7 @@ export const SideBar2 = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOp
             md:px-4 py-3 border-l-2 border-slate-200 transition-transform ease-in-out duration-300 
             ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center px-2">
                 <div className="text-3xl font-bold px-2 tracking-tight text-blue-600">
                     Name
                 </div>

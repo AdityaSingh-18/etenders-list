@@ -1,13 +1,13 @@
-import { getGemTenders } from "../services/gem.service.js";
+import { getCentralTenders } from "../services/central-service.js";
 
-export const fetchGemTenders = async (req, reply) => {
+export const fetchCentralTenders = async (req, reply) => {
     try {
         const page = Math.max(1, Number(req.query.page || 1));
         const sortBy = req.query.sortBy || "start_date";
         const orderBy = req.query.orderBy || "latest";
-
-        const tenders = await getGemTenders(page, sortBy, orderBy);
-
+        
+        const tenders = await getCentralTenders(page, sortBy, orderBy);
+        
         return reply.send(tenders);
     } 
     catch (err) {

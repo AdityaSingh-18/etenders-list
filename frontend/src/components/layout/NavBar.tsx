@@ -12,7 +12,7 @@ export const NavBar = () => {
 
     return (
         <nav aria-label="Main navigation" className="font-[Poppins] transition-all duration-100">
-            <ul className="hidden text-lg tracking-wide lg:flex justify-center items-center gap-6 
+            <ul className="hidden text-lg tracking-wide lg:flex justify-center items-center gap-8 
                 font-semibold uppercase">
                 {navItems.map((item, i) => {
                     return(

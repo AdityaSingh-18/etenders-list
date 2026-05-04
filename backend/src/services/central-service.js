@@ -1,5 +1,5 @@
 import { pool } from "../db/pool.js";
-import { scrapeCentralTenders } from "../scrapers/central.scraper.js";
+import { scrapeCentralTenders } from "../scrapers/central-scraper.js";
 
 // insert new tenders in table
 export const insertCentralTenders = async () => {
