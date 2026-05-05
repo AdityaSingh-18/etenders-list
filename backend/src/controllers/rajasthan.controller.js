@@ -1,4 +1,4 @@
-import { getRajasthanTenders } from "../services/rajasthan-service.js";
+import { getTenders } from "../services/tenders.service.js";
 
 export const fetchRajasthanTenders = async (req, reply) => {
     try {
@@ -6,7 +6,7 @@ export const fetchRajasthanTenders = async (req, reply) => {
         const sortBy = req.query.sortBy || "start_date";
         const orderBy = req.query.orderBy || "latest";
 
-        const tenders = await getRajasthanTenders(page, sortBy, orderBy);
+        const tenders = await getTenders(page, sortBy, orderBy);
         
         return reply.send(tenders);
     } 

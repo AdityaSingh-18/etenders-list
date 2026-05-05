@@ -1,4 +1,4 @@
-import { getCentralTenders } from "../services/central-service.js";
+import { getTenders } from "../services/tenders.service.js";
 
 export const fetchCentralTenders = async (req, reply) => {
     try {
@@ -6,7 +6,7 @@ export const fetchCentralTenders = async (req, reply) => {
         const sortBy = req.query.sortBy || "start_date";
         const orderBy = req.query.orderBy || "latest";
         
-        const tenders = await getCentralTenders(page, sortBy, orderBy);
+        const tenders = await getTenders(page, sortBy, orderBy);
         
         return reply.send(tenders);
     } 

@@ -1,13 +1,11 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
-import { database } from "./db/database.js";
+import { tenders } from "./db/tenders.db.js";
+import { tenderDetails } from "./db/tender-details.db.js";
 import { runJob } from "./jobs/runJob.js";
-import { gemRoute } from "./routes/gem-route.js";
-import { centralRoute } from "./routes/central-route.js";
-import { rajasthanRoute } from "./routes/rajasthan-route.js";
-import { insertGemTenders } from "./services/gem-service.js";
-import { insertCentralTenders } from "./services/central-service.js";
-import { insertRajasthanTenders } from "./services/rajasthan-service.js";
+import { gemRoute } from "./routes/gem.route.js";
+import { centralRoute } from "./routes/central.route.js";
+import { rajasthanRoute } from "./routes/rajasthan.route.js";
 
 const fastify = Fastify();
 
@@ -19,9 +17,10 @@ fastify.register(rajasthanRoute, { prefix: "/api" });
 
 const start = async () => {
     try {
-        await database();
+        await tenders();
+        await tenderDetails();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        // runJob();
+        runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

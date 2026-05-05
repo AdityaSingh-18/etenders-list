@@ -1,6 +1,6 @@
 import { pool } from './pool.js';
 
-export const database = async () => {
+export const tenderDetails = async () => {
     
     // Tender details table
     await pool.query(`
@@ -66,9 +66,12 @@ export const database = async () => {
             name TEXT,
             address TEXT,
 
-            CONSTRAINT fk_reference_number
-            FOREIGN KEY (reference_number)
-            REFERENCES tenders(reference_number)
+            source TEXT,
+            detail_url TEXT,
+
+            CONSTRAINT fk_tender_id
+            FOREIGN KEY (tender_id)
+            REFERENCES tenders(tender_id)
             ON DELETE CASCADE
         )
     `);

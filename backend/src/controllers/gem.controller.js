@@ -1,4 +1,4 @@
-import { getGemTenders } from "../services/gem-service.js";
+import { getGemTenders } from "../services/gem.service.js";
 
 export const fetchGemTenders = async (req, reply) => {
     try {

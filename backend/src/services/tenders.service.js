@@ -1,55 +1,65 @@
 import { pool } from "../db/pool.js";
-import { scrapeRajasthanTenders } from "../scrapers/rajasthan-scraper.js";
 
 // insert new tenders in table
-export const insertRajasthanTenders = async () => {
-    try {
-        // const tenders = await scrapeRajasthanTenders();
-        
-        if (!Array.isArray(tenders)) {
-            throw new Error("Scraper did not return valid array");
+export const insertTenders = async (tender_details, ) => {
+    try{ 
+        if (!tender_details?.title || !tender_details?.reference_number) {
+            return;
         }
 
-        for (const tender of tenders) {
-            if (!tender?.title || !tender?.reference_number) {
-                continue;
-            }
+        // insert data in tenders table
+        await pool.query(
+            `INSERT INTO tenders (
+                id,
+            
+                tender_type,
+                source,
+            
+                tender_id,
+                title,
+                reference_number,
+            
+                tender_value,
+                start_date,
+                end_date,
+            
+                state,
+                product_category,
+                published_at
+            )
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+            ON CONFLICT (tender_id) DO NOTHING`,
+            [
+                tender.tender_type,
+                tender.source,
 
-            try{
-                // insert data in rajasthan_tenders
-                await pool.query(
-                    `INSERT INTO rajasthan_tenders (
-                        title,
-                        reference_number,
+                tender.tender_id,
+                tender.title,
+                tender.reference_number,
 
-                        start_date,
-                        end_date
-                    )
-                    VALUES ($1,$2,$3,$4)
-                    ON CONFLICT (title) DO NOTHING`,
-                    [
-                        tender.title,
-                        tender.reference_number,
+                tender.tender_value,
+                tender.start_date,
+                tender.end_date,
 
-                        tender.start_date,
-                        tender.end_date
-                    ],
-                );
-            }
-            catch(err) {
-                console.error("Insert failed for tender:", tender.title);
-                console.error(err.message);          
-            }
-        }
+                tender.state,
+                tender.product_category,
+                tender.published_at
+            ],
+        );
     }
-    catch (err) {
-        console.error("All Inserts failed:", err.message);
+    catch(err) {
+        console.error("Insert failed for tender:", tender.title_id);
+        console.error(err.message);          
     }
 };
 
 export const insertTenderDetails = async (tender_details) => {
     try {
-        if(!tender_details?.title)      return;
+        
+        if (!tender_details?.title || !tender_details?.reference_number) {
+            return;
+        }
+        
         await pool.query(
             `
             INSERT INTO rajasthan_tender_details (
@@ -110,7 +120,9 @@ export const insertTenderDetails = async (tender_details) => {
                 bid_end,
 
                 name,
-                address
+                address,
+
+                detail_url
             )
             VALUES (
                 $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
@@ -118,7 +130,7 @@ export const insertTenderDetails = async (tender_details) => {
                 $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,
                 $31,$32,$33,$34,$35,$36,$37,$38,$39,$40,
                 $41,$42,$43,$44,$45,$46,$47,$48,$49,$50,
-                $51,$52, $53
+                $51,$52,$53,$54
             )
             `,
             [
@@ -179,18 +191,20 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.bid_end,
 
                 tender_details.name,
-                tender_details.address
+                tender_details.address,
+                
+                tender.detail_url
             ]
         );
     } 
     catch (err) {
-        console.error("Insert failed for tender details");
+        console.error("Insert failed for tender details for tenderID:", tender_details.tender_id);
         console.error(err.message);
     }
 };
 
-// get rajasthan tenders data
-export const getRajasthanTenders = async (
+// get tenders data
+export const getTenders = async (
     page = 1,
     sortBy = "start_date",
     orderBy = "latest"
@@ -212,7 +226,7 @@ export const getRajasthanTenders = async (
     const res = await pool.query(
         `
         SELECT *
-        FROM rajasthan_tenders
+        FROM tenders
         ORDER BY ${sortFilter} ${sortOrder}
         LIMIT $1 OFFSET $2
         `,
@@ -220,7 +234,7 @@ export const getRajasthanTenders = async (
     );
 
     const countRes = await pool.query(
-        `SELECT COUNT(*) FROM rajasthan_tenders`
+        `SELECT COUNT(*) FROM tenders`
     );
 
     return {
@@ -229,12 +243,13 @@ export const getRajasthanTenders = async (
     };
 };
 
+// get tender details
 export const getTenderDetails = async (id) => {
     try {
         const res = await pool.query(
             `
             SELECT *
-            FROM rajasthan_tender_details
+            FROM tender_details
             WHERE id = $1
             `,
             [id]

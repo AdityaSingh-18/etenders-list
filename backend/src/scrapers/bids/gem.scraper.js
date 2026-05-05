@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 
-export const scrapeGemTenders = async () => {
+export const scrapeGeMBiddings = async () => {
     // launch headless chromium browser instance
     const browser = await chromium.launch({
         headless: true,

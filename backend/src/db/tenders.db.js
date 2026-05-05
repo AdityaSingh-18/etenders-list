@@ -1,6 +1,6 @@
 import { pool } from './pool.js';
 
-export const database = async () => {
+export const tenders = async () => {
     
     // Tenders table
     await pool.query(`
@@ -9,16 +9,15 @@ export const database = async () => {
             
             tender_type TEXT,
             source TEXT,
-
-            tender_id TEXT,
+            
+            tender_id TEXT UNIQUE,
             title TEXT,
-            reference_number TEXT UNIQUE,
+            reference_number TEXT,
             
             tender_value NUMERIC,
             start_date TIMESTAMP,
             end_date TIMESTAMP,
-
-            pincode TEXT,
+            
             product_category TEXT,
             published_at TIMESTAMP
         )

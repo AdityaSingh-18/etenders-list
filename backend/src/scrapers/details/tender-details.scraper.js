@@ -7,7 +7,7 @@ import {
     parseDate
 } from "../../utils/tenderParser.js";
 
-export const scrapeTenderDetails = async (page, detail_url) => {
+export const scrapeTenderDetails = async (page, detail_url, source) => {
     try {
         // open details page
         await page.goto(detail_url, {
@@ -85,7 +85,7 @@ export const scrapeTenderDetails = async (page, detail_url) => {
             preferential_allowed: parseBoolean(getValue("Allow Preferential Bidder")),
 
             // Dates
-            published: parseDate(getValue("Published Date")),
+            published_at: parseDate(getValue("Published Date")),
             bid_opening: parseDate(getValue("Bid Opening Date")),
             doc_download_sale_start: parseDate(getValue("Document Download / Sale Start Date")),
             doc_download_sale_end: parseDate(getValue("Document Download / Sale End Date")),
@@ -96,7 +96,11 @@ export const scrapeTenderDetails = async (page, detail_url) => {
 
             // Inviting Authority
             name: getValue("Name"),
-            address: getValue("Address")
+            address: getValue("Address"),
+
+            // Document URL
+            source: source,
+            detail_url: detail_url
         };
     } 
     catch (err) {

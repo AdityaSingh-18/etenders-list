@@ -1,9 +1,9 @@
 import { pool } from "../db/pool.js";
-import { scrapeGemTenders } from "../scrapers/gem-scraper.js";
+import { scrapeGeMBiddings } from "../scrapers/bids/gem.scraper.js";
 
 // insert new tenders in table
 export const insertGemTenders = async () => {
-    const tenders = await scrapeGemTenders();
+    const tenders = await scrapeGeMBiddings();
 
     for (const tender of tenders) {
         if (!tender?.bid_number) {
