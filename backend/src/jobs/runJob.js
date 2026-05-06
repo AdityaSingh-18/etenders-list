@@ -9,39 +9,56 @@ import { processRajasthan } from "../processors/state/rajasthan.processor.js";
 import { processTamilNadu } from "../processors/state/tamilnadu.processor.js";
 import { processUP } from "../processors/state/up.processor.js";
 
+const executeJobs = async () => {
+    console.log("Job started:", new Date().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+    }).toUpperCase());
+
+    try {
+        const limit = pLimit(1);
+
+        const jobs = [
+            processCentralPublic,
+            processCoal,
+            processDefence,
+            processOil,
+            processMaharashtra,
+            processRajasthan,
+            processTamilNadu,
+            processUP,
+        ];
+
+        const results = await Promise.allSettled(
+            jobs.map(job => limit(() => job()))
+        );
+
+        results.forEach((result) => {
+            if (result.status === "rejected") {
+                console.error("Job failed:", result.reason);
+            }
+        });
+
+        console.log("Job finished:", new Date().toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+    }).toUpperCase());
+    } 
+    catch (err) {
+        console.error("Job crashed", err);
+    }
+};
+
 export const runJob = () => {
-    // runs every 20 minutes
-    cron.schedule("*/3 * * * *", async () => {
-        console.log("Cron started:", new Date().toISOString());
-        try {
-            /* const limit = pLimit(1);
-            const jobs = [
-                processCentralPublic,
-                processCoal,
-                processDefence,
-                processOil,
-                processMaharashtra,
-                processRajasthan,
-                processTamilNadu,
-                processUP,
-            ];
+    // executeJobs();
 
-            const results = await Promise.allSettled(
-                jobs.map(job => limit(() => job()))
-            );
-
-            results.forEach((result, i) => {
-                if (result.status === "rejected") {
-                    console.error(`Job failed:`, result.reason);
-                }
-            }); */
-
-            await processRajasthan();
-
-            console.log("Cron finished:", new Date().toISOString());
-        } 
-        catch (err) {
-            console.error("Cron crashed", err);
-        }
-    });
+    cron.schedule("*/15 * * * *", executeJobs);
 };

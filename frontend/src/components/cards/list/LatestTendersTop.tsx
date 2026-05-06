@@ -21,7 +21,7 @@ export const LatestTendersTop = () => {
                 </button>
             </div>
             <RefreshCcw onClick={() => {setRefresh(true);fetchTenders(false)}} className={`cursor-pointer 
-                text-green-600 sm:hidden size-6 ${refresh ? "animate-spin cursor-not-allowed" : ``}`} />
+                text-green-600 sm:hidden size-5 ${refresh ? "animate-spin cursor-not-allowed" : ``}`} />
         </div>
     )
 }

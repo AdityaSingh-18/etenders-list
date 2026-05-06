@@ -10,6 +10,9 @@ export type FilterTenders = {
 };
 
 type TenderContextType = {
+    sidebarOpen: boolean;
+    setSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
+
     currentTender: Tenders;
     setCurrentTender: React.Dispatch<React.SetStateAction<Tenders>>;
 
@@ -40,6 +43,8 @@ type TenderContextType = {
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
 
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+
     const [currentTender, setCurrentTender] = useState<Tenders>("rajasthan");
 
     const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
@@ -125,6 +130,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     return (
         <TenderContext.Provider
             value={{
+                sidebarOpen,
+                setSidebarOpen,
                 currentTender,
                 setCurrentTender,
                 tenders,

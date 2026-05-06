@@ -6,6 +6,7 @@ import { runJob } from "./jobs/runJob.js";
 import { gemRoute } from "./routes/gem.route.js";
 import { centralRoute } from "./routes/central.route.js";
 import { rajasthanRoute } from "./routes/rajasthan.route.js";
+import { getTenders } from "./services/tenders.service.js";
 
 const fastify = Fastify();
 
@@ -19,8 +20,9 @@ const start = async () => {
     try {
         await tenders();
         await tenderDetails();
+        await getTenders();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        runJob();
+        // runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

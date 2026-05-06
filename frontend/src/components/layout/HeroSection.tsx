@@ -2,8 +2,8 @@ import { SearchBar } from "./SearchBar";
 
 export const HeroSection = () => {
     return (
-        <section className="w-full relative top-0 bg-gradient-to-b from-blue-100/90 via-white to-blue-50">
-            <div className="min-h-screen flex flex-col justify-center max-w-5xl mx-auto text-center px-3 md:pt-3">
+        <section className="w-full relative bg-gradient-to-b from-blue-100/90 via-white to-blue-50">
+            <div className="h-screen flex flex-col justify-center max-w-5xl mx-auto text-center px-3 md:pt-3">
                 <h1 className="text-[30px] md:text-5xl font-bold tracking-tight leading-tight">
                     Discover the Latest{" "}
                     <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">

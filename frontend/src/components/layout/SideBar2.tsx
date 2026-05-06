@@ -1,8 +1,11 @@
 import { X } from "lucide-react"
 import { useNavigate } from "react-router-dom";
+import { useTender } from "../../context/tenderContext";
 
-export const SideBar2 = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen}) => {
+export const SideBar2 = () => {
 
+    const { sidebarOpen, setSidebarOpen } = useTender();
+    
     const navigate = useNavigate();
     const navItems = [
         { name: "Home", path: "/" },

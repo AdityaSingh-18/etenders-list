@@ -17,8 +17,8 @@ export const TendersSection = () => {
                         </span>
                     </h2>
 
-                    <div className="flex justify-between items-end mt-3">
-                        <p className="text-slate-500 max-w-2xl md:text-lg">
+                    <div className="flex justify-between items-end mt-1 md:mt-3">
+                        <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
                         <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 

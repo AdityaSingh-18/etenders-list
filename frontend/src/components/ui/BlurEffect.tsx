@@ -1,4 +1,9 @@
-export const BlurEffect = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen}) => {
+import { useTender } from "../../context/tenderContext";
+
+export const BlurEffect = () => {
+
+    const { sidebarOpen, setSidebarOpen } = useTender();
+
     return (
         <>
             {sidebarOpen && (

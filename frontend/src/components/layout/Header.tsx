@@ -1,7 +1,10 @@
 import { Menu } from "lucide-react";
 import { NavBar } from "./NavBar";
+import { useTender } from "../../context/tenderContext";
 
-export const Header = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen}) => {
+export const Header = () => {
+
+    const { sidebarOpen, setSidebarOpen } = useTender();
 
     return (
         <header className="w-full fixed top-0 font-serif tracking-tight z-40 bg-white/90 backdrop-blur shadow-md shadow-slate-100">
@@ -17,7 +20,7 @@ export const Header = ({sidebarOpen: sidebarOpen, setSidebarOpen: setSidebarOpen
                 <NavBar />
 
                 <button aria-label="Open menu" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(true)} 
-                    className="lg:hidden cursor-pointer px-6 md:px-8">
+                    className="lg:hidden cursor-pointer px-4 md:px-8">
                     <Menu size={28} className="text-slate-600 hover:text-blue-700 cursor-pointer"/>  
                 </button>
             </div>

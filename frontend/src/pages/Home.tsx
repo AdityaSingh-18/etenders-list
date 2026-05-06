@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { Header } from "../components/layout/Header"
 import { SideBar2 } from "../components/layout/SideBar2"
 import { HeroSection } from "../components/layout/HeroSection"
@@ -13,12 +12,10 @@ import { BlurEffect } from "../components/ui/BlurEffect"
 
 export const Home = () => {
     
-    const [sidebarOpen, setSidebarOpen] = useState(false);
-
     return (
         <>
-            <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-            <SideBar2 sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+            <Header />
+            <SideBar2 />
             <HeroSection />
             <TendersSection />
             <ClosingTodaySection />
@@ -27,7 +24,7 @@ export const Home = () => {
             <FAQSection />
             <Footer />
             <WhatsApp />
-            <BlurEffect sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen}/>
+            <BlurEffect />
         </>
     )
 }

@@ -18,9 +18,9 @@ export const ClosingTodaySection = () => {
                             </span>
                         </h2>
 
-                        <div className="flex justify-between items-end mt-3">
-                            <p className="text-slate-500 max-w-2xl md:text-lg">
-                                Stay updated with the most recent tenders from government procurement portals.
+                        <div className="flex justify-between items-end mt-1 md:mt-3">
+                            <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
+                                Don't miss these tenders — submissions close today.
                             </p>
                             <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center items-center gap-1 group 
                                 text-indigo-600 font-semibold text-sm md:text-lg cursor-pointer hover:underline">
