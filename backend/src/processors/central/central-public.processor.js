@@ -1,24 +1,24 @@
 import { scrapeCentralPublicTenders } from "../../scrapers/tenders/central/central-public.scraper.js";
-import { insertTender, insertTenderDetails } from "../../services/tenders.service.js";
+import { insertTenders, insertTenderDetails } from "../../services/tenders.service.js";
 
 export const processCentralPublic = async () => {
     const tenders = await scrapeCentralPublicTenders();
 
     let inserted = 0, skipped = 0, failed = 0;
-    for (const tender of tenders) {
-        if (!tender.title || !tender.reference_number) {
+    for (const tender_details of tenders) {
+        if (!tender_details.title || !tender_details.reference_number) {
             skipped++;
             continue;
         }
 
         try {
-            await insertTender(tender);
-            await insertTenderDetails(tender);
+            await insertTenders(tender_details);
+            await insertTenderDetails(tender_details);
             inserted++;
         } 
         catch (err) {
             failed++;
-            console.error("Insert failed:", tender.tender_id, err.message);
+            console.error("Insert failed:", tender_details.tender_id, err.message);
         }
     }
     console.log("Central Public Tender:");

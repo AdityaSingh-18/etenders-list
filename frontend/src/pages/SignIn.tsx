@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import SignInImage from "../assets/SignInImage.png";
 
 export const SignIn = () => {
 
@@ -7,7 +8,9 @@ export const SignIn = () => {
     return (
         <section className="min-h-screen grid md:grid-cols-2">
             <div className="hidden md:block bg-slate-100">
-                <div className="h-full w-full flex items-center justify-center text-slate-400" />
+                <div className="h-screen w-full flex items-center justify-center text-slate-400">
+                    <img src={SignInImage} alt="SignIn Image" className="h-full w-full object-cover" />
+                </div>
             </div>
 
             <div className="flex items-center justify-center px-6 py-12 bg-white">

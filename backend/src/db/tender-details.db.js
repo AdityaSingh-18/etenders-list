@@ -9,7 +9,7 @@ export const tenderDetails = async () => {
             
             organisation_chain TEXT,
             reference_number TEXT,
-            tender_id TEXT,
+            tender_id TEXT UNIQUE,
             withdrawal_allowed BOOLEAN,
             tender_type TEXT,
             form_contract TEXT,
@@ -60,8 +60,8 @@ export const tenderDetails = async () => {
             doc_download_sale_end TIMESTAMP,
             clarification_start TIMESTAMP,
             clarification_end TIMESTAMP,
-            bid_start TIMESTAMP,
-            bid_end TIMESTAMP,
+            start_date TIMESTAMP,
+            end_date TIMESTAMP,
             
             name TEXT,
             address TEXT,

@@ -1,17 +1,11 @@
 import { pool } from "../db/pool.js";
 
 // insert new tenders in table
-export const insertTenders = async (tender_details, ) => {
+export const insertTenders = async (tender_details) => {
     try{ 
-        if (!tender_details?.title || !tender_details?.reference_number) {
-            return;
-        }
-
         // insert data in tenders table
         await pool.query(
             `INSERT INTO tenders (
-                id,
-            
                 tender_type,
                 source,
             
@@ -23,46 +17,39 @@ export const insertTenders = async (tender_details, ) => {
                 start_date,
                 end_date,
             
-                state,
                 product_category,
                 published_at
             )
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
             ON CONFLICT (tender_id) DO NOTHING`,
             [
-                tender.tender_type,
-                tender.source,
+                tender_details.tender_type,
+                tender_details.source,
 
-                tender.tender_id,
-                tender.title,
-                tender.reference_number,
+                tender_details.tender_id,
+                tender_details.title,
+                tender_details.reference_number,
 
-                tender.tender_value,
-                tender.start_date,
-                tender.end_date,
+                tender_details.tender_value,
+                tender_details.start_date,
+                tender_details.end_date,
 
-                tender.state,
-                tender.product_category,
-                tender.published_at
+                tender_details.product_category,
+                tender_details.published_at
             ],
         );
     }
     catch(err) {
-        console.error("Insert failed for tender:", tender.title_id);
+        console.error("Insert failed for tender:", tender_details.tender_id);
         console.error(err.message);          
     }
 };
 
 export const insertTenderDetails = async (tender_details) => {
-    try {
-        
-        if (!tender_details?.title || !tender_details?.reference_number) {
-            return;
-        }
-        
+    try {        
         await pool.query(
             `
-            INSERT INTO rajasthan_tender_details (
+            INSERT INTO tender_details (
                 organisation_chain,
                 reference_number,
                 tender_id,
@@ -110,18 +97,19 @@ export const insertTenderDetails = async (tender_details) => {
                 nda_allowed,
                 preferential_allowed,
 
-                published,
+                published_at,
                 bid_opening,
                 doc_download_sale_start,
                 doc_download_sale_end,
                 clarification_start,
                 clarification_end,
-                bid_start,
-                bid_end,
+                start_date,
+                end_date,
 
                 name,
                 address,
 
+                source,
                 detail_url
             )
             VALUES (
@@ -130,9 +118,9 @@ export const insertTenderDetails = async (tender_details) => {
                 $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,
                 $31,$32,$33,$34,$35,$36,$37,$38,$39,$40,
                 $41,$42,$43,$44,$45,$46,$47,$48,$49,$50,
-                $51,$52,$53,$54
+                $51,$52,$53,$54,$55
             )
-            `,
+            ON CONFLICT (tender_id) DO NOTHING`,
             [
                 tender_details.organisation_chain,
                 tender_details.reference_number,
@@ -181,22 +169,23 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.nda_allowed,
                 tender_details.preferential_allowed,
 
-                tender_details.published,
+                tender_details.published_at,
                 tender_details.bid_opening,
                 tender_details.doc_download_sale_start,
                 tender_details.doc_download_sale_end,
                 tender_details.clarification_start,
                 tender_details.clarification_end,
-                tender_details.bid_start,
-                tender_details.bid_end,
+                tender_details.start_date,
+                tender_details.end_date,
 
                 tender_details.name,
                 tender_details.address,
                 
-                tender.detail_url
+                tender_details.source,
+                tender_details.detail_url
             ]
         );
-    } 
+    }
     catch (err) {
         console.error("Insert failed for tender details for tenderID:", tender_details.tender_id);
         console.error(err.message);

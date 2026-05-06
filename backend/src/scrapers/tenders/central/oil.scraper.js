@@ -28,8 +28,6 @@ export const scrapeOilTenders = async () => {
     const $ = cheerio.load(html);
     
     const tenders = [];
-    const urls = [];
-
     const rows = $("#activeTenders tr");
     for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
@@ -37,26 +35,24 @@ export const scrapeOilTenders = async () => {
         const href = $(cols[0]).find("a").attr("href") || "";
 
         if (href) {
-            urls.push(`https://iocletenders.nic.in${href}`);
-        }
-    }
+            const detail_url = `https://iocletenders.nic.in${href}`;
+            const detailPage = await context.newPage();
 
-    const detailPage = await context.newPage();
+            const tender_details = await scrapeTenderDetails(detailPage, detail_url, "Coal");
+            await detailPage.close();
 
-    for (const detail_url of urls) {
-        const tender_details = await scrapeTenderDetails(
-            detailPage,
-            detail_url,
-            {
-                source: "Indian Oil",
+            if (tender_details) {
+                tenders.push(tender_details);
             }
-        );
-        if (tender_details) {
-            tenders.push(tender_details);
+
+            await page.goto("https://iocletenders.nic.in/nicgep/app", {
+                waitUntil: "networkidle",
+                timeout: 60000
+            });
+
+            await page.waitForSelector("#activeTenders");
         }
     }
-
-    await detailPage.close();
     await browser.close();
 
     return tenders;

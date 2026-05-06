@@ -10,7 +10,7 @@ export const scrapeUPTenders = async () => {
     });
 
     const context = await browser.newContext({
-        userAgent: "Mozilla/5.0 (Windowsa NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
     });
 
     const page = await context.newPage();
@@ -28,8 +28,6 @@ export const scrapeUPTenders = async () => {
     const $ = cheerio.load(html);
     
     const tenders = [];
-    const urls = [];
-
     const rows = $("#activeTenders tr");
     for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
@@ -37,26 +35,24 @@ export const scrapeUPTenders = async () => {
         const href = $(cols[0]).find("a").attr("href") || "";
 
         if (href) {
-            urls.push(`https://etender.up.nic.in${href}`);
-        }
-    }
+            const detail_url = `https://etender.up.nic.in${href}`;
+            const detailPage = await context.newPage();
 
-    const detailPage = await context.newPage();
+            const tender_details = await scrapeTenderDetails(detailPage, detail_url, "UP Gov.");
+            await detailPage.close();
 
-    for (const detail_url of urls) {
-        const tender_details = await scrapeTenderDetails(
-            detailPage,
-            detail_url,
-            {
-                source: "UP Gov.",
+            if (tender_details) {
+                tenders.push(tender_details);
             }
-        );
-        if (tender_details) {
-            tenders.push(tender_details);
+
+            await page.goto("https://etender.up.nic.in/nicgep/app", {
+                waitUntil: "networkidle",
+                timeout: 60000
+            });
+
+            await page.waitForSelector("#activeTenders");
         }
     }
-
-    await detailPage.close();
     await browser.close();
 
     return tenders;
