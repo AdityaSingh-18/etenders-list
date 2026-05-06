@@ -1,5 +1,7 @@
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
+import { SideBar } from "../components/layout/SideBar";
+import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const AboutUs = () => {
 
@@ -25,7 +27,7 @@ export const AboutUs = () => {
     return (
         <>
             <Header />
-            <section className="relative px-4 md:px-8 lg:px-20 pt-24 bg-white">
+            <section className="pt-12 bg-gradient-to-b from-blue-50 to-white">
                 <div className="max-w-5xl mx-auto text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         About{" "}
@@ -41,7 +43,7 @@ export const AboutUs = () => {
                     </p>
                 </div>
 
-                <div className="max-w-4xl mx-auto mt-12 space-y-8 text-slate-600 text-[15px] md:text-lg leading-relaxed">
+                <div className="max-w-4xl mx-auto my-12 space-y-8 text-slate-600 text-[15px] md:text-lg leading-relaxed">
                     <p>
                         We built Name to simplify how businesses and individuals
                         access public procurement opportunities. Instead of
@@ -62,7 +64,7 @@ export const AboutUs = () => {
                     </p>
                 </div>
 
-                <div className="max-w-5xl mx-auto mt-16 grid md:grid-cols-2 gap-6">
+                <div className="max-w-5xl mx-auto my-12 grid md:grid-cols-2 gap-6">
                     {cards.map((item, i) => (
                         <div
                             key={i}
@@ -78,6 +80,8 @@ export const AboutUs = () => {
                     ))}
                 </div>
             </section>
+            <SideBar />
+            <BlurEffect />
             <Footer />
         </>
     );

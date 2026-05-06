@@ -1,66 +1,58 @@
-import { useTender, type Tenders } from "../../context/tenderContext";
-
-type NavItem = {
-    id: Tenders;
-    label: string;
-    abbr: string;
-};
-
-const navItems: NavItem[] = [
-    { id: "gem",       label: "GeM Marketplace",   abbr: "G" },
-    { id: "central",   label: "Central Tenders",   abbr: "C" },
-    { id: "rajasthan", label: "Rajasthan Tenders", abbr: "R" },
-];
+import { X } from "lucide-react"
+import { useNavigate } from "react-router-dom";
+import { useTender } from "../../context/tenderContext";
 
 export const SideBar = () => {
-    const { currentTender, setCurrentTender } = useTender();
 
-    const handleSelect = (id: Tenders) => {
-        setCurrentTender(id);
-    };
+    const { sidebarOpen, setSidebarOpen } = useTender();
+    
+    const navigate = useNavigate();
+    const navItems = [
+        { name: "Home", path: "/" },
+        { name: "Tenders", path: "/tenders" },
+        { name: "About Us", path: "/about" },
+        { name: "Contact Us", path: "/contact" },
+    ];
 
     return (
-        <aside className="w-xs h-screen px-6 py-4 bg-white shrink-0 border-r-2 border-slate-200">
-            <div className="mb-6 mx-2">
-                <h1 className="text-2xl mb-1 font-bold text-slate-700">
-                    E-Tenders Hub
-                </h1>
-                <p className="text-sm text-slate-500">
-                    Track government tenders in one place
-                </p>
+        <aside className={`lg:hidden fixed top-0 right-0 z-200 w-72 md:w-80 h-screen font-serif bg-white px-2 
+            md:px-4 py-3 border-l-2 border-slate-200 transition-transform ease-in-out duration-300 
+            ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}
+        >
+            <div className="flex justify-between items-center px-2">
+                <div className="text-3xl font-bold px-2 tracking-tight text-blue-600">
+                    Name
+                </div>
+                <button aria-label="Close menu" onClick={() => setSidebarOpen(false)}
+                    className="text-slate-500 hover:text-blue-700 cursor-pointer"
+                >
+                    <X size={28} />
+                </button>
             </div>
-            
-            <p className="mb-2 mx-2 font-semibold text-xs text-slate-400 uppercase">
-                Portals
-            </p>
 
-            <nav className="space-y-2">
-                {navItems.map(({id, label, abbr}) => {
-                    const isActive = currentTender === id;
-                    return(
-                        <button key={id} onClick={() => handleSelect(id)}
-                            className={`group flex w-full items-center gap-3 rounded-xl px-4 py-3 font-semibold 
-                                border border-slate-200 outline-none cursor-pointer transition-all duration-200
-                                ${isActive
-                                    ? "bg-blue-600 text-white hover:bg-blue-600/90 shadow-md shadow-blue-200"
-                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 shadow-md shadow-slate-200"
-                                }
-                            `}
-                        >
-                            <span className={`flex items-center justify-center h-8 w-8 rounded-lg
-                                text-sm font-bold shrink-0 transition-colors duration-100
-                                ${isActive
-                                    ? "bg-white/20 text-white"
-                                    : "bg-blue-50 text-blue-600 group-hover:bg-blue-100"
-                                }`}
-                            >
-                                {abbr}
-                            </span>
-                            {label}
-                        </button>
-                    )}
-                )}
+            <div className="border-2 border-blue-100 my-4 mx-2" />
+
+            <nav aria-label="Main navigation" className="px-2 my-4 transition-all duration-100">
+                <ul className="flex flex-col justify-center gap-2 font-bold text-slate-600">
+                    {navItems.map((item, i) => {
+                        return(
+                            <li key={i} onClick={() => navigate(item.path)} className="px-3 py-2 hover:bg-slate-100 
+                                cursor-pointer hover:text-transparent hover:bg-gradient-to-r hover:from-blue-600 
+                                hover:to-indigo-600 hover:bg-clip-text">
+                                {item.name}
+                            </li>
+                        )
+                    })}
+                </ul>
             </nav>
+
+            <div  onClick={() => navigate("/signin")} className="flex p-2 font-semibold">
+                <button className="w-full py-3 text-white cursor-pointer rounded-full bg-gradient-to-r 
+                    from-blue-600 to-indigo-600 hover:to-indigo-500 shadow shadow-blue-100 
+                    hover:shadow-md active:scale-95 transition-all duration-100">
+                    Sign In
+                </button>
+            </div>
         </aside>
     )
 }

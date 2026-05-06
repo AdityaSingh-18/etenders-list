@@ -1,15 +1,18 @@
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
+import { SideBar } from "../components/layout/SideBar";
+import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const ContactUs = () => {
     return (
         <>
             <Header />
-            <section className="px-4 md:px-8 lg:px-20 pt-24 bg-gradient-to-b from-blue-50 to-white">
-                <div className="max-w-4xl mx-auto text-center mb-6">
+            <section className="pt-6 bg-gradient-to-b from-blue-50 to-white">
+                <div className="max-w-4xl mx-auto text-center mb-4">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         Contact{" "}
-                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
+                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
+                            bg-clip-text">
                             Us
                         </span>
                     </h1>
@@ -19,9 +22,9 @@ export const ContactUs = () => {
                     </p>
                 </div>
 
-                <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-md 
-                    px-6 py-4 md:px-8 md:py-6">
-                    <form className="space-y-4">
+                <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-md 
+                    px-4 py-3 md:px-6 md:py-4">
+                    <form className="space-y-3">
                         <div>
                             <label className="text-sm text-slate-600">
                                 Full Name
@@ -46,7 +49,7 @@ export const ContactUs = () => {
                             <label className="text-sm text-slate-600">
                                 Message
                             </label>
-                            <textarea rows={4}
+                            <textarea rows={3}
                                 className="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 outline-none 
                                     focus:ring-2 focus:ring-indigo-400"
                             />
@@ -60,6 +63,8 @@ export const ContactUs = () => {
                     </form>
                 </div>
             </section>
+            <SideBar />
+            <BlurEffect />
             <Footer />
         </>
     );

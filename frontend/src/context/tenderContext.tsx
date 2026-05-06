@@ -1,9 +1,7 @@
 import axios from "axios";
 import { createContext, useContext, useState } from "react";
-// const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export type Tenders = "gem" | "central" | "rajasthan";
-
+export type Filter = "start_date" | "end_date";
 export type FilterTenders = {
     sortBy: "start_date" | "end_date";
     orderBy: "latest" | "oldest";
@@ -13,23 +11,22 @@ type TenderContextType = {
     sidebarOpen: boolean;
     setSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
-    currentTender: Tenders;
-    setCurrentTender: React.Dispatch<React.SetStateAction<Tenders>>;
+    tenders: any[];
+    setTenders: React.Dispatch<React.SetStateAction<any[]>>;
 
-    tenders: Record<Tenders, any[]>;
-    setTenders: React.Dispatch<React.SetStateAction<Record<Tenders, any[]>>>;
+    openDialog: "org" | "state" | "amount" | null;
+    setOpenDialog: React.Dispatch<
+        React.SetStateAction<"org" | "state" | "amount" | null>
+    >;
 
-    filterTenders: Record<Tenders, FilterTenders>;
-    setFilterTenders: React.Dispatch<React.SetStateAction<Record<Tenders, FilterTenders>>>;
+    currentPage: number;
+    setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
 
-    currentPage: Record<Tenders, number>;
-    setCurrentPage: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
+    totalPages: number;
+    setTotalPages: React.Dispatch<React.SetStateAction<number>>;
 
-    totalPages: Record<Tenders, number>;
-    setTotalPages: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
-
-    totalCount: Record<Tenders, number>;
-    setTotalCount: React.Dispatch<React.SetStateAction<Record<Tenders, number>>>;
+    totalCount: number;
+    setTotalCount: React.Dispatch<React.SetStateAction<number>>;
 
     loading: boolean;
     setLoading: React.Dispatch<React.SetStateAction<boolean>>;
@@ -37,7 +34,7 @@ type TenderContextType = {
     refresh: boolean;
     setRefresh: React.Dispatch<React.SetStateAction<boolean>>;
 
-    fetchTenders: (value: boolean) => Promise<void>;
+    fetchTenders: (refresh: boolean) => Promise<void>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
@@ -45,81 +42,36 @@ const TenderContext = createContext<TenderContextType | undefined>(undefined);
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    const [currentTender, setCurrentTender] = useState<Tenders>("rajasthan");
+    const [tenders, setTenders] = useState<any[]>([]);
 
-    const [tenders, setTenders] = useState<Record<Tenders, any[]>>({
-        gem: [],
-        central: [],
-        rajasthan: []
-    });
+    const [openDialog, setOpenDialog] = useState<"org" | "state" | "amount" | null>(null);
 
-    const [filterTenders, setFilterTenders] = useState<Record<Tenders, FilterTenders>>({
-        gem: { sortBy: "start_date", orderBy: "latest" },
-        central: { sortBy: "start_date", orderBy: "latest" },
-        rajasthan: { sortBy: "start_date", orderBy: "latest" }
-    });
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalCount, setTotalCount] = useState(0);
 
-    const [currentPage, setCurrentPage] = useState<Record<Tenders, number>>({
-        gem: 1,
-        central: 1,
-        rajasthan: 1
-    });
-
-    const [totalPages, setTotalPages] = useState<Record<Tenders, number>>({
-        gem: 1,
-        central: 1,
-        rajasthan: 1
-    });
-
-    const [totalCount, setTotalCount] = useState<Record<Tenders, number>>({
-        gem: 0,
-        central: 0,
-        rajasthan: 0
-    });
-
-    const [loading, setLoading] = useState<boolean>(true);
-
-    const [refresh, setRefresh] = useState<boolean>(false) 
+    const [loading, setLoading] = useState(false);
+    const [refresh, setRefresh] = useState(false);
 
     const fetchTenders = async (refresh: boolean) => {
         try {
-            if(!refresh)     setLoading(true);
+            if (!refresh)   setLoading(true);
 
-            const { sortBy, orderBy } = filterTenders[currentTender];
 
             const [res] = await Promise.all([
-                axios.get(`http://${window.location.hostname}:3000/api/${currentTender}-tenders`, {
-                    params: { 
-                        page: currentPage[currentTender],
-                        sortBy,
-                        orderBy
-                    }
+                axios.get(`http://${window.location.hostname}:3000/api/tenders`, {
                 }),
                 new Promise(resolve => setTimeout(resolve, 500))
             ]);
 
             const limit = 10;
 
-            setTenders(prev => ({
-                ...prev,
-                [currentTender]: res.data.data
-            }));
-
-            setTotalPages(prev => ({
-                ...prev,
-                [currentTender]: Math.ceil(res.data.totalCount / limit)
-            }));
-
-            setTotalCount(prev => ({
-                ...prev,
-                [currentTender]: res.data.totalCount
-            }));
+            setTenders(res.data.data);
+            setTotalPages(Math.ceil(res.data.totalCount / limit));
+            setTotalCount(res.data.totalCount);
         } 
         catch {
-            setTenders(prev => ({
-                ...prev,
-                [currentTender]: []
-            }));
+            setTenders([]);
         } 
         finally {
             setRefresh(false);
@@ -132,12 +84,10 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
             value={{
                 sidebarOpen,
                 setSidebarOpen,
-                currentTender,
-                setCurrentTender,
                 tenders,
                 setTenders,
-                filterTenders,
-                setFilterTenders,
+                openDialog,
+                setOpenDialog,
                 currentPage,
                 setCurrentPage,
                 totalPages,
@@ -148,7 +98,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setLoading,
                 refresh,
                 setRefresh,
-                fetchTenders
+                fetchTenders,
             }}
         >
             {children}

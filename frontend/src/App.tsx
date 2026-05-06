@@ -20,7 +20,7 @@ export const App = () => {
                     <Route path="/signin" element={<SignIn />} />
                     <Route path="/signup" element={<SignUp />} />
                     <Route path="/tenders" element={<Tenders />} />
-                    <Route path="/rajasthan-tenders/:id" element={<TenderDetails />} />
+                    <Route path="/tenders/:id" element={<TenderDetails />} />
                 </Routes>
             </BrowserRouter>
         </TenderProvider>

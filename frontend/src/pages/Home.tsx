@@ -1,5 +1,5 @@
 import { Header } from "../components/layout/Header"
-import { SideBar2 } from "../components/layout/SideBar2"
+import { SideBar } from "../components/layout/SideBar"
 import { HeroSection } from "../components/layout/HeroSection"
 import { TendersSection } from "../components/layout/TendersSection"
 import { ClosingTodaySection } from "../components/layout/ClosingTodaySection"
@@ -15,7 +15,7 @@ export const Home = () => {
     return (
         <>
             <Header />
-            <SideBar2 />
+            <SideBar />
             <HeroSection />
             <TendersSection />
             <ClosingTodaySection />

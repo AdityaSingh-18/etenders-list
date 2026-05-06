@@ -8,15 +8,15 @@ export const insertTenders = async (tender_details) => {
             `INSERT INTO tenders (
                 tender_type,
                 source,
-            
+
                 tender_id,
                 title,
                 reference_number,
-            
+
                 tender_value,
                 start_date,
                 end_date,
-            
+
                 product_category,
                 published_at
             )
@@ -33,7 +33,7 @@ export const insertTenders = async (tender_details) => {
                 tender_details.tender_value,
                 tender_details.start_date,
                 tender_details.end_date,
-
+                
                 tender_details.product_category,
                 tender_details.published_at
             ],
@@ -193,33 +193,17 @@ export const insertTenderDetails = async (tender_details) => {
 };
 
 // get tenders data
-export const getTenders = async (
-    page = 1,
-    sortBy = "start_date",
-    orderBy = "latest"
-) => {
+export const getTenders = async () => {
     const limit = 10;
-    const offset = (page - 1) * limit;
-
-    const validSortFilters = ["start_date", "end_date"];
-    const validOrders = ["asc", "desc"];
-
-    const sortFilter = validSortFilters.includes(sortBy)
-        ? sortBy
-        : "start_date";
-
-    const sortOrder = validOrders.includes(orderBy)
-        ? (orderBy === "latest" ? "DESC" : "ASC")
-        : "DESC";
 
     const res = await pool.query(
         `
         SELECT *
         FROM tenders
-        ORDER BY ${sortFilter} ${sortOrder}
-        LIMIT $1 OFFSET $2
+        ORDER BY start_date ASC
+        LIMIT $1
         `,
-        [limit, offset]
+        [limit]
     );
 
     const countRes = await pool.query(
@@ -239,7 +223,7 @@ export const getTenderDetails = async (id) => {
             `
             SELECT *
             FROM tender_details
-            WHERE id = $1
+            WHERE tender_id = $1
             `,
             [id]
         );
@@ -247,6 +231,7 @@ export const getTenderDetails = async (id) => {
         return res.rows[0];
     } 
     catch (err) {
-        return res.status(500).json({ error: err.message });
+        console.error(err.message);
+        throw new Error("Failed to fetch tender details");
     }
 };

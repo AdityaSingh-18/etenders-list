@@ -2,36 +2,22 @@ import { useTender } from "../../../context/tenderContext";
 import { FilterTenders } from "../../ui/FilterTenders";
 import { formatDateAndTime } from "../../../utils/formatDateAndTime";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
-export const RajasthanTendersCard = ({ data }: { data: any[] }) => {
-    const { currentTender, filterTenders, setFilterTenders } = useTender();
-    const { sortBy, orderBy } = filterTenders[currentTender];
-
+export const RajasthanTenders = () => {
+    const { tenders, fetchTenders } = useTender();
     const navigate = useNavigate();
 
-    const handleFilter = (
-        sortBy: "start_date" | "end_date",
-        orderBy: "latest" | "oldest"
-    ) => {
-        setFilterTenders(prev => ({
-            ...prev,
-            [currentTender]: { sortBy, orderBy }
-        }));
-    };
+     useEffect(() => {
+        fetchTenders(false);
+    }, []);
 
     return (
         <>
-            <h1 className="text-3xl font-semibold text-blue-500 mx-4 my-1 tracking-wide">
-                Rajasthan Government Tenders
-            </h1>
-            <p className="mx-4 mb-4 italic text-slate-700">
-                Latest tenders from Rajasthan eProcurement
-            </p>
+            <FilterTenders />
 
-            <FilterTenders sortBy={sortBy} orderBy={orderBy} onChange={handleFilter}/>
-
-            <div className="flex flex-col gap-4 pb-4 overflow-y-auto">
-                {data.map((tender) => {
+            <div className="h-[60vh] flex flex-col gap-4 pb-4 overflow-y-auto">
+                {tenders.map((tender) => {
                     return(
                         <article key={tender.id} className="px-8 py-6 border border-slate-200 bg-white rounded-2xl 
                             shadow-md">

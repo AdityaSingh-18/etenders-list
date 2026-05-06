@@ -6,7 +6,6 @@ import { useTender } from "../../../context/tenderContext";
 
 export const LatestTenders = () => {    
     const { tenders, fetchTenders } = useTender();
-    const data = tenders["rajasthan"] ?? [];
 
     const navigate = useNavigate();
 
@@ -19,8 +18,8 @@ export const LatestTenders = () => {
     };
 
     return (
-        <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols lg:grid-cols-2 gap-4">
-            {data.map((tender, i) => {
+        <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {tenders.map((tender, i) => {
                 const daysLeft = Math.max(
                     0,
                     Math.ceil(

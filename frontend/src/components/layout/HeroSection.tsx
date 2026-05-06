@@ -2,8 +2,8 @@ import { SearchBar } from "./SearchBar";
 
 export const HeroSection = () => {
     return (
-        <section className="w-full relative bg-gradient-to-b from-blue-100/90 via-white to-blue-50">
-            <div className="h-screen flex flex-col justify-center max-w-5xl mx-auto text-center px-3 md:pt-3">
+        <section className="h-screen w-full bg-gradient-to-b from-blue-100/90 via-white to-blue-50">
+            <div className="h-full flex flex-col justify-center max-w-5xl mx-auto text-center px-3 -mt-20">
                 <h1 className="text-[30px] md:text-5xl font-bold tracking-tight leading-tight">
                     Discover the Latest{" "}
                     <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
@@ -12,14 +12,14 @@ export const HeroSection = () => {
                     Across India
                 </h1>
 
-                <p className="mt-2 text-slate-600 max-w-xl md:max-w-3xl mx-auto text-sm md:text-base">
+                <p className="my-3 text-slate-600 max-w-xl md:max-w-3xl mx-auto text-sm md:text-base">
                     Search, filter, and track government and private tenders in
                     one place.
                 </p>
 
                 <SearchBar />
 
-                <div className="flex flex-wrap justify-center gap-3 mt-6 text-sm">
+                <div className="flex flex-wrap justify-center gap-3 mt-3 text-sm">
                     {["Construction", "IT", "Electrical", "Healthcare"].map((tag) => (
                         <button
                             key={tag}
