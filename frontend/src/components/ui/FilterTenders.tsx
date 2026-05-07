@@ -10,7 +10,7 @@ export const FilterTenders = () => {
     const end = Math.min(currentPage * 10, totalCount);
 
     return (
-        <div className="flex justify-between items-end mx-4 mb-2">
+        <div className="flex justify-between items-center px-4 py-2 mb-4 rounded-xl border-2 border-slate-200">
             <p className="font-semibold text-slate-600">
                 Showing <span className="text-green-600">{start} - {end}</span> of <span className="text-blue-600">{totalCount}</span> tenders
             </p>
@@ -19,9 +19,10 @@ export const FilterTenders = () => {
                 <div
                     onMouseEnter={() => setShowFilters(true)}
                     onMouseLeave={() => setShowFilters(false)}
-                    className="relative text-gray-700 text-sm"
+                    className="hover:relative text-gray-700 text-sm"
                 >
-                    <div className="flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
+                    <div className="flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border 
+                        border-slate-300 cursor-pointer rounded-lg bg-white hover:bg-slate-100">
                         Start Date: Latest
                         <ChevronDown size={20} className={`transition duration-300 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>

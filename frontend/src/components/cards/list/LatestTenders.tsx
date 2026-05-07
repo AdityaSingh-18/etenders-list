@@ -122,7 +122,7 @@ export const LatestTenders = () => {
 
                         <button
                             onClick={() => navigate(`/tenders/${tender.id}`)}
-                            className="w-full mt-2 py-2.5 rounded-lg text-sm font-semibold 
+                            className="w-full mt-2 py-2.5 rounded-lg text-sm font-semibold cursor-pointer
                             bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition-all"
                         >
                             View Details

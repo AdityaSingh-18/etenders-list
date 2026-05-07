@@ -65,151 +65,148 @@ export const FilterSection = () => {
         });
     };
 
-    const formatAmount = (num: number) =>
-        num.toLocaleString("en-IN");
-
     return (
-        <section className="ml-4 my-4 hidden md:flex flex-col shrink-0 w-72 sticky top-0 
-            h-[calc(100vh-100px)] overflow-y-auto bg-white rounded-xl border-2 border-slate-200 px-6 py-3">
-            <div>
-                <h2 className="text-xl font-semibold text-slate-800 mb-2">
-                    Filter By
-                </h2>
+        <section className="hidden lg:flex flex-col shrink-0 w-64 gap-3 ml-4 my-4 sticky top-24 self-start 
+            max-h-[calc(100vh-7rem)] overflow-y-auto bg-white rounded-xl border-2 border-slate-200 px-6 py-4">
+            <h2 className="text-xl font-semibold text-slate-800">
+                Filter By
+            </h2>
 
-                {(filters.organization.length > 0 ||
-                filters.state.length > 0 ||
-                filters.dateType ||
-                filters.minAmount > 0 ||
-                filters.maxAmount < 10000000) && (
-                    <div className="mb-2">
-                        <div className="flex justify-between items-center mb-2">
-                            <p className="text-sm font-medium text-slate-600">Active Filters</p>
-                            <button onClick={resetFilters} className="text-xs text-red-500">
-                                Clear All
-                            </button>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                            {filters.organization.map(item => (
-                                <span key={item} className="px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full cursor-pointer"
-                                    onClick={() => removeFilter("organization", item)}>
-                                    {item} ✕
-                                </span>
-                            ))}
-
-                            {filters.state.map(item => (
-                                <span key={item} className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full cursor-pointer"
-                                    onClick={() => removeFilter("state", item)}>
-                                    {item} ✕
-                                </span>
-                            ))}
-
-                            {filters.dateType && (
-                                <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full cursor-pointer"
-                                    onClick={() => removeFilter("dateType")}>
-                                    {filters.dateType} ✕
-                                </span>
-                            )}
-                        </div>
+            {(filters.organization.length > 0 ||
+            filters.state.length > 0 ||
+            filters.dateType ||
+            filters.minAmount > 0 ||
+            filters.maxAmount < 10000000) && (
+                <div>
+                    <div className="flex justify-between items-center mb-2">
+                        <p className="text-sm font-medium text-slate-600">Active Filters</p>
+                        <button onClick={resetFilters} className="cursor-pointer text-xs text-red-500">
+                            Clear All
+                        </button>
                     </div>
-                )}
 
-                <div className="mb-2">
-                    <label className="text-sm font-medium text-slate-600">Organization</label>
-                    <button
-                        onClick={() => {
-                            setTempFilters(filters);
-                            setOpenDialog("org");
-                        }}
-                        className="mt-1 w-full border px-3 py-2 rounded-md text-sm text-left"
-                    >
-                        {filters.organization.length > 0
-                            ? `${filters.organization.length} selected`
-                            : "Select organizations"}
-                    </button>
+                    <div className="flex flex-wrap gap-2">
+                        {filters.organization.map(item => (
+                            <span key={item} className="px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full cursor-pointer"
+                                onClick={() => removeFilter("organization", item)}>
+                                {item} ✕
+                            </span>
+                        ))}
+
+                        {filters.state.map(item => (
+                            <span key={item} className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full cursor-pointer"
+                                onClick={() => removeFilter("state", item)}>
+                                {item} ✕
+                            </span>
+                        ))}
+
+                        {filters.dateType && (
+                            <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full cursor-pointer"
+                                onClick={() => removeFilter("dateType")}>
+                                {filters.dateType} ✕
+                            </span>
+                        )}
+                    </div>
                 </div>
+            )}
 
-                <div className="mb-2">
-                    <label className="text-sm font-medium text-slate-600">State</label>
-                    <button
-                        onClick={() => {
-                            setTempFilters(filters);
-                            setOpenDialog("state");
-                        }}
-                        className="mt-1 w-full border px-3 py-2 rounded-md text-sm text-left"
+            <div>
+                <label className="text-sm font-medium text-slate-600">Organization</label>
+                <button
+                    onClick={() => {
+                        setTempFilters(filters);
+                        setOpenDialog("org");
+                    }}
+                    className="mt-1 cursor-pointer w-full border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                >
+                    {filters.organization.length > 0
+                        ? `${filters.organization.length} selected`
+                        : "Select organizations"}
+                </button>
+            </div>
+
+            <div>
+                <label className="text-sm font-medium text-slate-600">State</label>
+                <button
+                    onClick={() => {
+                        setTempFilters(filters);
+                        setOpenDialog("state");
+                    }}
+                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                >
+                    {filters.state.length > 0
+                        ? `${filters.state.length} selected`
+                        : "Select states"}
+                </button>
+            </div>
+
+            <div>
+                <label className="text-sm font-medium text-slate-600">Amount (₹)</label>
+                <button
+                    onClick={() => {
+                        setTempFilters(filters);
+                        setOpenDialog("amount");
+                    }}
+                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                >
+                    Enter Amount
+                </button>
+            </div>
+
+            <div>
+                <label className="text-sm font-medium text-slate-600 mb-2 block">
+                    Quick Filters
+                </label>
+
+                {["closing", "published", "opened"].map(val => (
+                    <label
+                        key={val}
+                        className="flex items-center cursor-pointer text-slate-700 gap-2 mb-2"
                     >
-                        {filters.state.length > 0
-                            ? `${filters.state.length} selected`
-                            : "Select states"}
-                    </button>
-                </div>
+                        <input
+                            type="checkbox"
+                            checked={filters.dateType === val}
+                            onChange={() =>
+                                setFilters({
+                                    ...filters,
+                                    dateType: filters.dateType === val ? "" : val
+                                })
+                            }
+                            className="w-4 h-4 cursor-pointer"
+                        />
 
-                <div className="mb-3">
-                    <label className="text-sm font-medium text-slate-600">Amount (₹)</label>
-                    <button
-                        onClick={() => {
-                            setTempFilters(filters);
-                            setOpenDialog("amount");
-                        }}
-                        className="mt-1 w-full border px-3 py-2 rounded-md text-sm text-left"
-                    >
-                        ₹{formatAmount(filters.minAmount)} - ₹{formatAmount(filters.maxAmount)}
-                    </button>
-                </div>
-
-                <div className="mb-3">
-                    <label className="text-sm font-medium text-slate-600 mb-2 block">
-                        Quick Filters
+                        <span className="text-sm capitalize">{val} today</span>
                     </label>
+                ))}
+            </div>
 
-                    {["closing", "published", "opened"].map(val => (
-                        <label
-                            key={val}
-                            className="flex items-center gap-2 cursor-pointer mb-2"
-                        >
-                            <input
-                                type="checkbox"
-                                checked={filters.dateType === val}
-                                onChange={() =>
-                                    setFilters({
-                                        ...filters,
-                                        dateType: filters.dateType === val ? "" : val
-                                    })
-                                }
-                                className="w-4 h-4"
-                            />
+            <div className="mt-auto flex gap-2">
+                <button
+                    onClick={() => setFilters(tempFilters)}
+                    className="w-full py-2 bg-blue-600 border-2 border-slate-300 font-semibold text-white cursor-pointer rounded-md text-sm"
+                >
+                    Apply
+                </button>
 
-                            <span className="text-sm capitalize">{val} today</span>
-                        </label>
-                    ))}
-                </div>
+                <button
+                    onClick={resetFilters}
+                    className="w-full py-2 border-2 border-slate-300 font-semibold rounded-md cursor-pointer text-sm"
+                >
+                    Reset
+                </button>
+            </div>
 
-                <div className="mt-auto flex gap-2">
-                    <button
-                        onClick={() => setFilters(tempFilters)}
-                        className="w-full py-2 bg-blue-600 text-white rounded-md text-sm"
-                    >
-                        Apply
-                    </button>
+            {openDialog && (
+                <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+                    <div className="bg-white space-y-3 w-120 rounded-xl py-4 px-8">
 
-                    <button
-                        onClick={resetFilters}
-                        className="w-full py-2 border rounded-md text-sm"
-                    >
-                        Reset
-                    </button>
-                </div>
+                        <h3 className="font-semibold capitalize">
+                            Select {openDialog}
+                        </h3>
 
-                {openDialog && (
-                    <div className="fixed inset-0 bg-black/40 flex z-[999] items-center justify-center">
-                        <div className="bg-white w-80 rounded-xl p-4">
-
-                            <h3 className="font-semibold mb-3 capitalize">
-                                Select {openDialog}
-                            </h3>
-
+                        <div className="h-40 text-slate-700">
                             {(openDialog === "org" || openDialog === "state") && (
-                                <>
+                                <div className="grid grid-cols-3 gap-3">
                                     <label>
                                         <input
                                             type="checkbox"
@@ -226,9 +223,8 @@ export const FilterSection = () => {
                                             }
                                         /> All
                                     </label>
-
                                     {(openDialog === "org" ? orgOptions : stateOptions).map(item => (
-                                        <label key={item} className="block">
+                                        <label key={item}>
                                             <input
                                                 type="checkbox"
                                                 checked={
@@ -245,50 +241,56 @@ export const FilterSection = () => {
                                             /> {item}
                                         </label>
                                     ))}
-                                </>
-                            )}
-
-                            {openDialog === "amount" && (
-                                <div className="flex gap-2">
-                                    <input
-                                        type="number"
-                                        value={tempFilters.minAmount}
-                                        onChange={(e) =>
-                                            setTempFilters({
-                                                ...tempFilters,
-                                                minAmount: Number(e.target.value)
-                                            })
-                                        }
-                                        placeholder="Min"
-                                        className="w-1/2 border px-2 py-1"
-                                    />
-                                    <input
-                                        type="number"
-                                        value={tempFilters.maxAmount}
-                                        onChange={(e) =>
-                                            setTempFilters({
-                                                ...tempFilters,
-                                                maxAmount: Number(e.target.value)
-                                            })
-                                        }
-                                        placeholder="Max"
-                                        className="w-1/2 border px-2 py-1"
-                                    />
                                 </div>
                             )}
 
-                            <div className="flex gap-2 mt-4">
-                                <button onClick={() => setOpenDialog(null)} className="w-full border py-2">
-                                    Cancel
-                                </button>
-                                <button onClick={applyFilters} className="w-full bg-blue-600 text-white py-2">
-                                    Apply
-                                </button>
-                            </div>
+                            {openDialog === "amount" && (
+                                <div className="grid grid-cols-2 gap-3">
+                                    <div className="flex flex-col gap-1">
+                                        <h2>Min Amount</h2>
+                                        <input
+                                            type="number"
+                                            value={tempFilters.minAmount}
+                                            onChange={(e) =>
+                                                setTempFilters({
+                                                    ...tempFilters,
+                                                    minAmount: Number(e.target.value)
+                                                })
+                                            }
+                                            placeholder="Min"
+                                            className="rounded-lg border-2 border-slate-300 px-2 py-1"
+                                        />
+                                    </div>
+                                    <div className="flex flex-col gap-1">
+                                        <h2>Min Amount</h2>
+                                        <input
+                                            type="number"
+                                            value={tempFilters.maxAmount}
+                                            onChange={(e) =>
+                                                setTempFilters({
+                                                    ...tempFilters,
+                                                    maxAmount: Number(e.target.value)
+                                                })
+                                            }
+                                            placeholder="Max"
+                                            className="rounded-lg border-2 border-slate-300 px-2 py-1"
+                                        />
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="flex gap-4 mt-4 font-semibold">
+                            <button onClick={() => setOpenDialog(null)} className="w-full rounded-lg py-1 border-2 cursor-pointer border-slate-300">
+                                Cancel
+                            </button>
+                            <button onClick={applyFilters} className="w-full bg-blue-600 py-1 text-white cursor-pointer rounded-lg">
+                                Apply
+                            </button>
                         </div>
                     </div>
-                )}
-            </div>
+                </div>
+            )}
         </section>
     );
 };

@@ -7,7 +7,7 @@ export const Header = () => {
     const { sidebarOpen, setSidebarOpen } = useTender();
 
     return (
-        <header className="w-full sticky top-0 font-serif tracking-tight z-40 bg-white/95 backdrop-blur shadow-md shadow-slate-100">
+        <header className="w-full sticky top-0 z-13 font-serif tracking-tight bg-white/95 backdrop-blur shadow-md shadow-slate-100">
             <div className="flex justify-between items-center py-4">
                 <div className="flex items-center text-3xl font-bold font-serif tracking-tight px-6 
                     md:px-8 lg:px-16">

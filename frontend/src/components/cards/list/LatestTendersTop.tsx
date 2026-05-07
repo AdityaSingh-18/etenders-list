@@ -12,7 +12,7 @@ export const LatestTendersTop = () => {
             </h2>
 
             <div className="flex justify-between items-center gap-3">
-                <button onClick={() => {setRefresh(true);fetchTenders(false)}} className={`hidden sm:flex justify-center 
+                <button onClick={() => {setRefresh(true); fetchTenders(false)}} className={`hidden sm:flex justify-center 
                     items-center gap-1 group transition-all duration-200 font-semibold text-base cursor-pointer
                     text-green-600 ${refresh ? "cursor-not-allowed opacity-75" : `active:scale-95`}`}>
                     Refresh
@@ -20,7 +20,7 @@ export const LatestTendersTop = () => {
                     />
                 </button>
             </div>
-            <RefreshCcw onClick={() => {setRefresh(true);fetchTenders(false)}} className={`cursor-pointer 
+            <RefreshCcw onClick={() => {setRefresh(true); fetchTenders(false)}} className={`cursor-pointer 
                 text-green-600 sm:hidden size-5 ${refresh ? "animate-spin cursor-not-allowed" : ``}`} />
         </div>
     )

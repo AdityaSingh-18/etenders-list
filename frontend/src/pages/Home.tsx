@@ -1,7 +1,7 @@
 import { Header } from "../components/layout/Header"
 import { SideBar } from "../components/layout/SideBar"
 import { HeroSection } from "../components/layout/HeroSection"
-import { TendersSection } from "../components/layout/TendersSection"
+import { TendersSection } from "../components/layout/LatestTendersSection"
 import { ClosingTodaySection } from "../components/layout/ClosingTodaySection"
 import { WhyUsSection } from "../components/layout/WhyUsSection"
 import { CTASection } from "../components/layout/CTASection"
