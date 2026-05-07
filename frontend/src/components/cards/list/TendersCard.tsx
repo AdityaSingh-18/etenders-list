@@ -122,8 +122,9 @@ export const TendersCard = () => {
 
                         <button
                             onClick={() => navigate(`/tenders/${tender.id}`)}
-                            className="w-full mt-2 py-2.5 rounded-lg text-sm font-semibold cursor-pointer
-                            bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition-all"
+                            className="w-full mt-2 py-2 rounded-lg text-sm font-semibold cursor-pointer
+                            bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
+                            duration-100 text-white active:scale-95 transition-all"
                         >
                             View Details
                         </button>

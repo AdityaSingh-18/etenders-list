@@ -1,33 +1,16 @@
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
 import { SideBar } from "../components/layout/SideBar";
+import { WhyUsCard } from "../components/ui/WhyUsCard";
+import { WhatsApp } from "../components/layout/WhatsApp";
 import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const AboutUs = () => {
 
-    const cards = [
-        {
-            title: "Real-Time Updates",
-            desc: "Get latest tenders instantly as they are published on official government portals in real time.",
-        },
-        {
-            title: "Smart Search",
-            desc: "Search tenders using keywords, categories, and filters to quickly find relevant opportunities.",
-        },
-        {
-            title: "Verified Sources",
-            desc: "All tenders are sourced directly from trusted government portals, ensuring accurate, reliable, and up-to-date information.",
-        },
-        {
-            title: "Easy Tracking",
-            desc: "Track tenders you are interested in and stay updated on deadlines without checking multiple sources repeatedly.",
-        },
-    ];
-
     return (
         <>
             <Header />
-            <section className="pt-12 bg-gradient-to-b from-blue-50 to-white">
+            <section className="pt-12 bg-gradient-to-b from-blue-50 to-white px-4">
                 <div className="max-w-5xl mx-auto text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         About{" "}
@@ -64,25 +47,12 @@ export const AboutUs = () => {
                     </p>
                 </div>
 
-                <div className="max-w-5xl mx-auto my-12 grid md:grid-cols-2 gap-6">
-                    {cards.map((item, i) => (
-                        <div
-                            key={i}
-                            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
-                        >
-                            <h3 className="font-semibold text-lg text-slate-700">
-                                {item.title}
-                            </h3>
-                            <p className="mt-2 text-slate-500 text-sm">
-                                {item.desc}
-                            </p>
-                        </div>
-                    ))}
-                </div>
+                <WhyUsCard />
             </section>
             <SideBar />
-            <BlurEffect />
             <Footer />
+            <WhatsApp />
+            <BlurEffect />
         </>
     );
 };

@@ -1,13 +1,15 @@
+import { FAQSection } from "../components/layout/FaQSection";
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
 import { SideBar } from "../components/layout/SideBar";
+import { WhatsApp } from "../components/layout/WhatsApp";
 import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const ContactUs = () => {
     return (
         <>
             <Header />
-            <section className="pt-6 bg-gradient-to-b from-blue-50 to-white">
+            <section className="pt-6 bg-gradient-to-b from-blue-50 to-white px-4">
                 <div className="max-w-4xl mx-auto text-center mb-4">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         Contact{" "}
@@ -64,8 +66,10 @@ export const ContactUs = () => {
                 </div>
             </section>
             <SideBar />
-            <BlurEffect />
+            <FAQSection />
             <Footer />
+            <WhatsApp />
+            <BlurEffect />
         </>
     );
 };

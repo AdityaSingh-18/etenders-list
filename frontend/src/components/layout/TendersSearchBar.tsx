@@ -24,7 +24,7 @@ export const TendersSearchBar = () => {
             </div>
 
             <button
-                className="sm:hidden w-full px-6 py-2.5 rounded-3xl text-white font-semibold 
+                className="sm:hidden w-full px-6 py-2 rounded-3xl text-white font-semibold 
                     bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
                     duration-100 shadow hover:shadow-md active:scale-95 cursor-pointer"
             >

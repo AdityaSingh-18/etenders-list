@@ -10,12 +10,13 @@ export const FilterTenders = () => {
     const end = Math.min(currentPage * 10, totalCount);
 
     return (
-        <div className="flex justify-between items-center px-4 py-2 mb-4 rounded-xl border-2 border-slate-200">
+        <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-2 
+            px-4 py-2 mb-4 rounded-xl border-2 border-slate-200">
             <p className="font-semibold text-slate-600">
                 Showing <span className="text-green-600">{start} - {end}</span> of <span className="text-blue-600">{totalCount}</span> tenders
             </p>
 
-            <div className="flex justify-center items-center gap-2">
+            <div className="w-full md:w-auto flex justify-between md:justify-center items-center gap-2">
                 <div
                     onMouseEnter={() => setShowFilters(true)}
                     onMouseLeave={() => setShowFilters(false)}
