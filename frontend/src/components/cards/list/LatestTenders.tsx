@@ -1,11 +1,12 @@
-import { Copy } from "lucide-react";
-import { useEffect } from "react";
+import { Copy, CopyCheck } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatDateAndTime } from "../../../utils/formatDateAndTime";
+import { formatDate } from "../../../utils/formatDateAndTime";
 import { useTender } from "../../../context/tenderContext";
 
 export const LatestTenders = () => {    
     const { tenders, fetchTenders } = useTender();
+    const [copy, setCopied] = useState<boolean>(false);
 
     const navigate = useNavigate();
 
@@ -15,6 +16,10 @@ export const LatestTenders = () => {
 
     const handleCopy = async (text: string) => {
         await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => {
+            setCopied(false);
+        }, 1000);
     };
 
     return (
@@ -72,9 +77,12 @@ export const LatestTenders = () => {
                                 </p>
                                 <button
                                     onClick={() => handleCopy(tender.tender_id)}
-                                    className="text-slate-500 hover:text-blue-600 transition"
+                                    className="text-slate-500 hover:text-blue-600 transition cursor-pointer"
                                 >
-                                    <Copy className="size-4" />
+                                    {copy 
+                                        ? <Copy className="size-4" />
+                                        : <CopyCheck className="size-4" />
+                                    }
                                 </button>
                             </div>
 
@@ -84,9 +92,12 @@ export const LatestTenders = () => {
                                 </p>
                                 <button
                                     onClick={() => handleCopy(tender.reference_number)}
-                                    className="text-slate-500 hover:text-blue-600 transition"
+                                    className="text-slate-500 hover:text-blue-600 transition cursor-pointer"
                                 >
-                                    <Copy className="size-4" />
+                                    {copy 
+                                        ? <Copy size={16} />
+                                        : <CopyCheck size={16} />
+                                    }
                                 </button>
                             </div>
                         </div>
@@ -106,7 +117,7 @@ export const LatestTenders = () => {
                                     Start
                                 </p>
                                 <p className="text-xs sm:text-sm font-semibold text-green-700">
-                                    {formatDateAndTime(tender.start_date)}
+                                    {formatDate(tender.start_date)}
                                 </p>
                             </div>
 
@@ -115,7 +126,7 @@ export const LatestTenders = () => {
                                     End
                                 </p>
                                 <p className="text-xs sm:text-sm font-semibold text-red-500">
-                                    {formatDateAndTime(tender.end_date)}
+                                    {formatDate(tender.end_date)}
                                 </p>
                             </div>
                         </div>

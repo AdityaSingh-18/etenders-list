@@ -2,7 +2,7 @@ import { Search } from "lucide-react"
 
 export const TendersSearchBar = () => {
     return (
-        <div className="w-full md:w-3xl mx-auto flex flex-col gap-3 px-4 py-3">
+        <div className="w-full max-w-3xl mx-auto flex flex-col gap-3 p-3">
             <div className="flex bg-white items-center border border-slate-200 rounded-4xl shadow-lg px-3 py-2">
                 <div className="relative flex-1">
                     <input type="text" placeholder="Search Tender ID, organization, category..."

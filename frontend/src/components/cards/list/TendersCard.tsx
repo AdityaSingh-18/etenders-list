@@ -1,11 +1,12 @@
-import { Copy } from "lucide-react";
-import { useEffect } from "react";
+import { Copy, CopyCheck } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatDateAndTime } from "../../../utils/formatDateAndTime";
+import { formatDate, formatTime } from "../../../utils/formatDateAndTime";
 import { useTender } from "../../../context/tenderContext";
 
 export const TendersCard = () => {    
     const { tenders, fetchTenders } = useTender();
+    const [copying, setCopying] = useState<string | null>(null);
 
     const navigate = useNavigate();
 
@@ -13,28 +14,35 @@ export const TendersCard = () => {
         fetchTenders(false);
     }, []);
 
-    const handleCopy = async (text: string) => {
+    const handleCopy = async (text: string, id: string) => {
         await navigator.clipboard.writeText(text);
+        setCopying(id)
+        setTimeout(() => {
+            setCopying(null);
+        }, 1200);
     };
 
+    const getTenderClosingDays = (endDate: string) => {
+        return Math.max(
+            0,
+            Math.ceil(
+                (new Date(endDate).getTime() - Date.now()) / 
+                (1000 * 60 * 60 * 24)
+            )
+        );
+    };
+            
     return (
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article className="grid grid-rows gap-4">
             {tenders.map((tender, i) => {
-                const daysLeft = Math.max(
-                    0,
-                    Math.ceil(
-                        (new Date(tender.end_date).getTime() - Date.now()) /
-                        (1000 * 60 * 60 * 24)
-                    )
-                );
-
-                return (
-                    <article key={i}
-                        className="group bg-white border border-slate-200 rounded-2xl px-4 md:px-6 py-3 md:pb-6
-                        shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 justify-between"
-                    >
-                        <div className="flex justify-between items-center -mb-4 gap-2">
-                            <div className="flex flex-wrap gap-2 text-xs font-medium">
+                
+                const closingInDays = getTenderClosingDays(tender.end_date);
+                
+                return(
+                    <div key={i} className="bg-white rounded-2xl p-4 border border-slate-200 shadow-lg shadow-slate-200">
+                        <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 px-3 pb-2">
+                            
+                            <div className="flex flex-wrap text-xs font-semibold items-center gap-2">
                                 <span className="px-2 py-1 rounded-md bg-orange-100 text-orange-600 border border-orange-200">
                                     {tender.tender_type}
                                 </span>
@@ -43,94 +51,142 @@ export const TendersCard = () => {
                                 </span>
                             </div>
 
-                            <div className="text-right shrink-0">
-                                <p className={`text-2xl sm:text-3xl font-semibold ${
-                                    daysLeft <= 3 ? "text-red-500" : "text-green-600"
-                                }`}>
-                                    {daysLeft}
+                            <div className="flex flex-col items-center shrink-0">
+                                <p className="text-xs text-slate-500 font-medium">
+                                    Closes In
                                 </p>
-                                <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
-                                    Days Left
+                                <p className={`flex items-end gap-1 font-semibold ${closingInDays <= 3 
+                                    ? "text-red-500" 
+                                    : (closingInDays <= 7 
+                                        ? "text-yellow-500" 
+                                        : "text-green-500")}
+                                    `}
+                                >
+                                    <span className="text-3xl">
+                                        {closingInDays}
+                                    </span>
+
+                                    <span className="text-xs mb-1 font-medium">
+                                        days
+                                    </span>
                                 </p>
                             </div>
                         </div>
 
-                        <div>
-                            <p className="text-xs text-slate-500 pb-1">TITLE</p>
-                            <h2 className="h-16 text-sm sm:text-base font-semibold leading-snug text-slate-700 
-                                line-clamp-3 group-hover:text-blue-600 transition-colors"
-                            >
-                                {tender.title}
-                            </h2>
-                        </div>
-
-                        <div className="h-12 lg:h-8 flex flex-col lg:justify-between md:flex-row md:items-center gap-2 md:gap-8 lg:gap-2 text-xs 
-                            md:text-sm">
-                            <div className="flex items-center gap-2 break-all">
-                                <p className="lg:truncate lg:w-30 text-slate-500">
-                                    ID: {tender.tender_id}
-                                </p>
-                                <button
-                                    onClick={() => handleCopy(tender.tender_id)}
-                                    className="text-slate-500 hover:text-blue-600 transition"
+                        <div className="px-3">
+                            <div className="mt-3">
+                                <p className="text-xs text-slate-500 pb-1 uppercase">Title</p>
+                                <h2 className="text-sm sm:text-base font-semibold leading-snug text-slate-700 
+                                    line-clamp-3 group-hover:text-blue-600 transition-colors"
                                 >
-                                    <Copy className="size-4" />
+                                    {tender.title}
+                                </h2>
+                            </div>
+
+                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-3">
+                                <div className="sm:w-1/2 flex flex-col gap-1">
+                                    <p className="text-xs text-slate-600 px-2">
+                                        Tender ID
+                                    </p>
+
+                                    <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-xl p-3 
+                                        border border-slate-100">
+                                        <p className="tracking-wide text-xs text-slate-700 truncate">
+                                            {tender.tender_id}
+                                        </p>
+
+                                        <button onClick={() => handleCopy(tender.tender_id, `id-${i}`)} className="flex 
+                                            text-sm items-center gap-1 text-slate-500 hover:text-indigo-600 
+                                            cursor-pointer transition">
+                                            {copying === `id-${i}`
+                                                ? <>Copied<CopyCheck size={16} /></>  
+                                                : <>Copy<Copy size={16} /></>
+                                            }
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="sm:w-1/2 flex flex-col gap-1">
+                                    <p className="text-xs text-slate-600 px-2">
+                                        Reference Number
+                                    </p>
+
+                                    <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-xl p-3 
+                                        border border-slate-100">
+                                        <p className="tracking-wide text-xs text-slate-700 truncate">
+                                            {tender.reference_number}
+                                        </p>
+
+                                        <button onClick={() => handleCopy(tender.reference_number, `ref-${i}`)} className="flex 
+                                            text-sm items-center gap-1 text-slate-500 hover:text-indigo-600 
+                                            cursor-pointer transition">
+                                            {copying === `ref-${i}`
+                                                ?   <>
+                                                        Copied
+                                                        <CopyCheck size={16} />
+                                                    </>
+                                                :   <>
+                                                        Copy
+                                                        <Copy size={16} />
+                                                    </>
+                                            }
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="mt-3 flex flex-col sm:items-end sm:flex-row  gap-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 items-start gap-3 mt-4 flex-1">
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-center justify-start sm:justify-center">
+                                        <h3 className="text-xs text-slate-600">
+                                            Tender Value
+                                        </h3>
+                                        <div className="font-semibold text-indigo-600">
+                                            ₹{tender.tender_value}
+                                        </div>
+                                    </div>
+
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center justify-start sm:justify-center">
+                                        <h3 className="text-xs text-slate-600">
+                                            Start Date
+                                        </h3>
+                                        <div className="font-semibold flex sm:flex-col gap-1 items-center justify-center text-green-600">
+                                            <span className="text-sm">
+                                                {formatDate(tender.start_date)}
+                                            </span>
+                                            <span className="text-[13px]">
+                                                {formatTime(tender.start_date)}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center justify-start sm:justify-start">
+                                        <h3 className="text-xs text-slate-600">
+                                            End Date
+                                        </h3>
+                                        <div className="font-semibold flex sm:flex-col gap-1 items-center justify-center text-red-600">
+                                            <span className="text-sm">
+                                                {formatDate(tender.end_date)}
+                                            </span>
+                                            <span className="text-[13px]">
+                                                {formatTime(tender.end_date)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => navigate(`/tenders/${tender.id}`)}
+                                    className="w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer
+                                    bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
+                                    duration-100 text-white active:scale-95 transition-all"
+                                >
+                                    View Details
                                 </button>
                             </div>
-
-                            <div className="flex items-center gap-2 break-all">
-                                <p className="lg:truncate lg:w-30 text-slate-500">
-                                    Ref: {tender.reference_number}
-                                </p>
-                                <button
-                                    onClick={() => handleCopy(tender.reference_number)}
-                                    className="text-slate-500 hover:text-blue-600 transition"
-                                >
-                                    <Copy className="size-4" />
-                                </button>
-                            </div>
                         </div>
-
-                        <div className="w-full px-6 lg:px-2 gap-4 flex justify-between text-center border-t border-slate-100">
-                            <div>
-                                <p className="text-[11px] text-slate-500 uppercase">
-                                    Value
-                                </p>
-                                <p className="text-xs sm:text-sm font-semibold text-blue-600">
-                                    {tender.tender_value ? `₹${tender.tender_value}` : "NA"}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-[11px] text-slate-500 uppercase">
-                                    Start
-                                </p>
-                                <p className="text-xs sm:text-sm font-semibold text-green-700">
-                                    {formatDateAndTime(tender.start_date)}
-                                </p>
-                            </div>
-
-                            <div>
-                                <p className="text-[11px] text-slate-500 uppercase">
-                                    End
-                                </p>
-                                <p className="text-xs sm:text-sm font-semibold text-red-500">
-                                    {formatDateAndTime(tender.end_date)}
-                                </p>
-                            </div>
-                        </div>
-
-                        <button
-                            onClick={() => navigate(`/tenders/${tender.id}`)}
-                            className="w-full py-2 rounded-lg text-sm font-semibold cursor-pointer
-                            bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
-                            duration-100 text-white active:scale-95 transition-all"
-                        >
-                            View Details
-                        </button>
-                    </article>
-                );
-            })}
-        </div>
+                    </div>
+                )}
+            )}
+        </article>
     );
 };

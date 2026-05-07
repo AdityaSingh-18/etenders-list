@@ -14,7 +14,7 @@ export const SignIn = () => {
                 </div>
             </div>
 
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center px-8">
                 <div className="bg-white w-full max-w-md">
                     <h1 className="text-3xl font-bold tracking-tight">
                         Sign In to{" "}

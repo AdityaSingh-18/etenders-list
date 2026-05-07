@@ -14,7 +14,7 @@ export const SignUp = () => {
                 </div>
             </div>
 
-            <div className="flex items-center justify-center px-6 py-12 bg-white">
+            <div className="flex items-center justify-center px-8 pt-6 bg-white">
                 <div className="w-full max-w-md">
                     <h1 className="text-3xl font-bold tracking-tight">
                         Create your{" "}
@@ -22,7 +22,7 @@ export const SignUp = () => {
                             Account
                         </span>
                     </h1>
-                    
+
                     <p className="mt-2 text-slate-500 text-sm">
                         Start tracking tenders and opportunities in seconds.
                     </p>

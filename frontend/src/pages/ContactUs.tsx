@@ -25,35 +25,39 @@ export const ContactUs = () => {
                 </div>
 
                 <div className="max-w-xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-md 
-                    px-4 py-3 md:px-6 md:py-4">
+                    px-6 py-4 md:px-8 md:py-6">
                     <form className="space-y-3">
                         <div>
-                            <label className="text-sm text-slate-600">
+                            <label className="font-semibold text-sm text-slate-600 px-2">
                                 Full Name
                             </label>
                             <input
                                 type="text"
+                                placeholder="Enter your fullname"
                                 className="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 outline-none 
-                                    focus:ring-2 focus:ring-indigo-400"
+                                    focus:ring focus:ring-indigo-400"
                             />
                         </div>
 
                         <div>
-                            <label className="text-sm text-slate-600">Email</label>
+                            <label className="font-semibold text-sm text-slate-600 px-2">
+                                Email
+                            </label>
                             <input
                                 type="email"
+                                placeholder="Enter your email"
                                 className="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 outline-none 
-                                    focus:ring-2 focus:ring-indigo-400"
+                                    focus:ring focus:ring-indigo-400"
                             />
                         </div>
 
                         <div>
-                            <label className="text-sm text-slate-600">
+                            <label className="font-semibold ext-sm text-slate-600 px-2">
                                 Message
                             </label>
-                            <textarea rows={3}
-                                className="w-full mt-1 px-4 py-2 rounded-xl border border-slate-200 outline-none 
-                                    focus:ring-2 focus:ring-indigo-400"
+                            <textarea rows={3} placeholder="Type your message here..."
+                                className="w-full resize-none mt-1 px-4 py-2 rounded-xl border border-slate-200 outline-none 
+                                    focus:ring focus:ring-indigo-400"
                             />
                         </div>
 

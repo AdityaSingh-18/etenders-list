@@ -66,9 +66,9 @@ export const FilterSection = () => {
     };
 
     return (
-        <section className="hidden lg:flex flex-col shrink-0 w-64 gap-3 ml-4 my-4 sticky top-24 self-start 
-            max-h-[90vh] overflow-y-auto bg-white rounded-xl border-2 border-slate-200 px-6 py-4">
-            <h2 className="text-xl font-semibold text-slate-800">
+        <section className="hidden lg:flex flex-col shrink-0 w-72 gap-3 sticky top-16 self-start 
+            h-[90vh] overflow-y-auto px-6 py-4 border-r-2 border-b-2 border-slate-200">
+            <h2 className="text-2xl font-semibold text-slate-700 mt-2">
                 Filter By
             </h2>
 
@@ -180,7 +180,7 @@ export const FilterSection = () => {
                 ))}
             </div>
 
-            <div className="mt-auto flex gap-2">
+            <div className="flex gap-2">
                 <button
                     onClick={() => setFilters(tempFilters)}
                     className="w-full py-2 bg-blue-600 border-2 border-slate-300 font-semibold text-white cursor-pointer rounded-md text-sm"

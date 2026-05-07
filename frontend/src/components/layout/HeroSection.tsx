@@ -3,7 +3,7 @@ import HeroImage from "../../assets/HeroImage.jpg";
 
 export const HeroSection = () => {
     return (
-        <section className="h-screen w-full bg-gradient-to-b from-indigo-50 via-white to-indigo-50 -mt-20 px-4 md:px-8 lg:px-20">
+        <section className="h-screen w-full bg-indigo-50 -mt-20 px-4 md:px-8 lg:px-20">
             <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
                 
                 <div className="w-full flex flex-col justify-center text-center">
@@ -27,7 +27,7 @@ export const HeroSection = () => {
                             (tag) => (
                                 <button
                                     key={tag}
-                                    className="px-4 py-2 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
+                                    className="px-4 py-2 bg-white rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
                                 >
                                     {tag}
                                 </button>
