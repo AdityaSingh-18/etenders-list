@@ -9,7 +9,7 @@ export const ContactUs = () => {
     return (
         <>
             <Header />
-            <section className="pt-6 bg-gradient-to-b from-blue-50 to-white px-4">
+            <section className="pt-6 bg-gradient-to-b from-indigo-50 to-white px-4">
                 <div className="max-w-4xl mx-auto text-center mb-4">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         Contact{" "}

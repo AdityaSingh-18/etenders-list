@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import SignUpImage from "../assets/SignUpImage.png";
+import { HomeButton } from "../components/ui/HomeButton";
 
 export const SignUp = () => {
 
@@ -21,6 +22,7 @@ export const SignUp = () => {
                             Account
                         </span>
                     </h1>
+                    
                     <p className="mt-2 text-slate-500 text-sm">
                         Start tracking tenders and opportunities in seconds.
                     </p>
@@ -77,6 +79,8 @@ export const SignUp = () => {
                     </p>
                 </div>
             </div>
+            
+            <HomeButton />
         </section>
     );
 };

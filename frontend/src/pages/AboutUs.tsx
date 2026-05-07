@@ -10,7 +10,7 @@ export const AboutUs = () => {
     return (
         <>
             <Header />
-            <section className="pt-12 bg-gradient-to-b from-blue-50 to-white px-4">
+            <section className="pt-12 bg-gradient-to-b from-indigo-50 to-white px-4">
                 <div className="max-w-5xl mx-auto text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
                         About{" "}

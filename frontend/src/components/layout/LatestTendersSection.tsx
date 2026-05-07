@@ -7,7 +7,7 @@ export const TendersSection = () => {
 
     const navigate = useNavigate();
     return (
-        <section className="flex-1 min-h-screen bg-gradient-to-b from-blue-50 to-white px-4 md:px-8 lg:px-20 md:py-6">
+        <section className="flex-1 min-h-screen bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 md:py-6">
             <div className="max-w-7xl mx-auto">
                 <div className="mb-6 md:mb-10">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
