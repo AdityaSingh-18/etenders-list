@@ -30,10 +30,10 @@ export const TendersCard = () => {
 
                 return (
                     <article key={i}
-                        className="group bg-white border border-slate-200 rounded-2xl px-4 md:px-6 pt-2 pb-3 md:pb-6
-                        shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+                        className="group bg-white border border-slate-200 rounded-2xl px-4 md:px-6 py-3 md:pb-6
+                        shadow-sm hover:shadow-md transition-all duration-300 flex flex-col gap-4 justify-between"
                     >
-                        <div className="flex justify-between items-center gap-2">
+                        <div className="flex justify-between items-center -mb-4 gap-2">
                             <div className="flex flex-wrap gap-2 text-xs font-medium">
                                 <span className="px-2 py-1 rounded-md bg-orange-100 text-orange-600 border border-orange-200">
                                     {tender.tender_type}
@@ -55,19 +55,19 @@ export const TendersCard = () => {
                             </div>
                         </div>
 
-                        <div className="py-3">
+                        <div>
                             <p className="text-xs text-slate-500 pb-1">TITLE</p>
-                            <h2 className="text-sm sm:text-base font-semibold leading-snug text-slate-700 
+                            <h2 className="h-16 text-sm sm:text-base font-semibold leading-snug text-slate-700 
                                 line-clamp-3 group-hover:text-blue-600 transition-colors"
                             >
                                 {tender.title}
                             </h2>
                         </div>
 
-                        <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4 text-xs 
-                            lg:text-sm pb-3">
+                        <div className="h-12 lg:h-8 flex flex-col lg:justify-between md:flex-row md:items-center gap-2 md:gap-8 lg:gap-2 text-xs 
+                            md:text-sm">
                             <div className="flex items-center gap-2 break-all">
-                                <p className="text-slate-500">
+                                <p className="lg:truncate lg:w-30 text-slate-500">
                                     ID: {tender.tender_id}
                                 </p>
                                 <button
@@ -79,7 +79,7 @@ export const TendersCard = () => {
                             </div>
 
                             <div className="flex items-center gap-2 break-all">
-                                <p className="text-slate-500">
+                                <p className="lg:truncate lg:w-30 text-slate-500">
                                     Ref: {tender.reference_number}
                                 </p>
                                 <button
@@ -91,7 +91,7 @@ export const TendersCard = () => {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-3 text-center border-t border-slate-100 py-3 gap-2">
+                        <div className="w-full px-6 lg:px-2 gap-4 flex justify-between text-center border-t border-slate-100">
                             <div>
                                 <p className="text-[11px] text-slate-500 uppercase">
                                     Value
@@ -122,7 +122,7 @@ export const TendersCard = () => {
 
                         <button
                             onClick={() => navigate(`/tenders/${tender.id}`)}
-                            className="w-full mt-2 py-2 rounded-lg text-sm font-semibold cursor-pointer
+                            className="w-full py-2 rounded-lg text-sm font-semibold cursor-pointer
                             bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
                             duration-100 text-white active:scale-95 transition-all"
                         >

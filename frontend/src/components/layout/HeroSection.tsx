@@ -1,34 +1,49 @@
 import { SearchBar } from "./SearchBar";
+import HeroImage from "../../assets/HeroImage.jpg";
 
 export const HeroSection = () => {
     return (
-        <section className="h-screen w-full bg-gradient-to-b from-blue-100/90 via-white to-blue-50">
-            <div className="h-full flex flex-col justify-center max-w-5xl mx-auto text-center px-3 -mt-20">
-                <h1 className="text-[30px] md:text-5xl font-bold tracking-tight leading-tight">
-                    Discover the Latest{" "}
-                    <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
-                        Tenders
-                    </span>{" "}
-                    Across India
-                </h1>
+        <section className="h-screen w-full bg-gradient-to-b from-blue-50 via-white to-blue-50 -mt-20 px-4 md:px-8 lg:px-20">
+            <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
+                
+                <div className="w-full flex flex-col justify-center text-center">
+                    <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+                        Discover the Latest{" "}
+                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
+                            Tenders
+                        </span>{" "}
+                        Across India
+                    </h1>
 
-                <p className="my-3 text-slate-600 max-w-xl md:max-w-3xl mx-auto text-sm md:text-base">
-                    Search, filter, and track government and private tenders in
-                    one place.
-                </p>
+                    <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg md:mx-0">
+                        Search, filter, and track government and private tenders
+                        in one place.
+                    </p>
 
-                <SearchBar />
+                    <SearchBar />
 
-                <div className="flex flex-wrap justify-center gap-3 mt-3 text-sm">
-                    {["Construction", "IT", "Electrical", "Healthcare"].map((tag) => (
-                        <button
-                            key={tag}
-                            className="px-3 py-1.5 rounded-full border border-slate-300 text-slate-600 
-                                hover:bg-slate-100 transition"
-                        >
-                            {tag}
-                        </button>
-                    ))}
+                    <div className="flex flex-wrap justify-center justify-center gap-3 mt-5 text-sm">
+                        {["Construction", "IT", "Electrical", "Healthcare"].map(
+                            (tag) => (
+                                <button
+                                    key={tag}
+                                    className="px-4 py-2 rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
+                                >
+                                    {tag}
+                                </button>
+                            )
+                        )}
+                    </div>
+                </div>
+
+                <div className="hidden lg:flex justify-end">
+                    <div className="max-w-4xl rounded-3xl p-3 bg-white shadow-xl shadow-slate-300">
+                        <img
+                            src={HeroImage}
+                            alt="Tender Image"
+                            className="w-full h-auto rounded-2xl object-cover"
+                        />
+                    </div>
                 </div>
             </div>
         </section>

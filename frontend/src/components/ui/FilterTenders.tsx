@@ -11,7 +11,7 @@ export const FilterTenders = () => {
 
     return (
         <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-2 
-            px-4 py-2 mb-4 rounded-xl border-2 border-slate-200">
+            px-4 py-2 mb-2 bg-white rounded-xl border-2 border-slate-200">
             <p className="font-semibold text-slate-600">
                 Showing <span className="text-green-600">{start} - {end}</span> of <span className="text-blue-600">{totalCount}</span> tenders
             </p>

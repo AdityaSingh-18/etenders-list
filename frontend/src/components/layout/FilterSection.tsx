@@ -67,7 +67,7 @@ export const FilterSection = () => {
 
     return (
         <section className="hidden lg:flex flex-col shrink-0 w-64 gap-3 ml-4 my-4 sticky top-24 self-start 
-            max-h-[calc(100vh-7rem)] overflow-y-auto bg-white rounded-xl border-2 border-slate-200 px-6 py-4">
+            max-h-[90vh] overflow-y-auto bg-white rounded-xl border-2 border-slate-200 px-6 py-4">
             <h2 className="text-xl font-semibold text-slate-800">
                 Filter By
             </h2>

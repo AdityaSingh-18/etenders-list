@@ -14,13 +14,13 @@ export const Tenders = () => {
         <div className="flex flex-col">
             <Header />
 
-            <main className="flex flex-1">
+            <main className="flex flex-1 bg-gradient-to-b from-indigo-50 to-white">
                 <FilterSection />
 
                 <div className="flex-1 flex flex-col">
                     <TendersSearchBar />
 
-                    <div className="flex-1 px-3 py-1">
+                    <div className="flex-1 px-4">
                         <div>
                             <FilterTenders />
                             <TendersCard />
