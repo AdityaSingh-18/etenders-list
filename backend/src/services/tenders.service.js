@@ -193,26 +193,38 @@ export const insertTenderDetails = async (tender_details) => {
 };
 
 // get tenders data
-export const getTenders = async () => {
+export const getTenders = async ({
+    page = 1,
+    sortBy = "start_date",
+    orderBy = "latest",
+}) => {
     const limit = 10;
+    const offset = (page - 1) * limit;
+
+    const validSortFields = ["start_date", "end_date"];
+    const finalSortBy = validSortFields.includes(sortBy)
+        ? sortBy
+        : "start_date";
+
+    const finalOrderBy = orderBy === "oldest" ? "ASC" : "DESC";
 
     const res = await pool.query(
         `
         SELECT *
         FROM tenders
-        ORDER BY start_date ASC
-        LIMIT $1
+        ORDER BY ${finalSortBy} ${finalOrderBy}
+        LIMIT $1 OFFSET $2
         `,
-        [limit]
+        [limit, offset]
     );
 
-    const countRes = await pool.query(
+    const totalCount = await pool.query(
         `SELECT COUNT(*) FROM tenders`
     );
 
     return {
         data: res.rows,
-        totalCount: Number(countRes.rows[0].count)
+        totalCount: Number(totalCount.rows[0].count),
     };
 };
 

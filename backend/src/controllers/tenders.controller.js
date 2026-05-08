@@ -2,7 +2,17 @@ import { getTenders } from "../services/tenders.service.js";
 
 export const fetchTenders = async (req, reply) => {
     try {
-        const tenders = await getTenders();
+        const {
+            page = 1,
+            sortBy = "start_date",
+            orderBy = "latest",
+        } = req.query;
+
+        const tenders = await getTenders({
+            page: Number(page),
+            sortBy,
+            orderBy,
+        });
 
         return reply.send(tenders);
     } 

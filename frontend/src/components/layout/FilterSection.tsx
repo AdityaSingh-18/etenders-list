@@ -60,7 +60,7 @@ export const FilterSection = () => {
                     [type]: prev[type as "organization" | "state"].filter(v => v !== value),
                 };
             }
-            if (type === "dateType") return { ...prev, dateType: "" };
+            if (type === "dateType")    return { ...prev, dateType: "" };
             return prev;
         });
     };
@@ -87,21 +87,24 @@ export const FilterSection = () => {
 
                     <div className="flex flex-wrap gap-2">
                         {filters.organization.map(item => (
-                            <span key={item} className="px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full cursor-pointer"
+                            <span key={item} className="px-2 py-1 text-xs bg-blue-100 text-blue-700 
+                                rounded-full cursor-pointer"
                                 onClick={() => removeFilter("organization", item)}>
                                 {item} ✕
                             </span>
                         ))}
 
                         {filters.state.map(item => (
-                            <span key={item} className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full cursor-pointer"
+                            <span key={item} className="px-2 py-1 text-xs bg-green-100 text-green-700 
+                                rounded-full cursor-pointer"
                                 onClick={() => removeFilter("state", item)}>
                                 {item} ✕
                             </span>
                         ))}
 
                         {filters.dateType && (
-                            <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full cursor-pointer"
+                            <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full 
+                                cursor-pointer"
                                 onClick={() => removeFilter("dateType")}>
                                 {filters.dateType} ✕
                             </span>
@@ -111,13 +114,12 @@ export const FilterSection = () => {
             )}
 
             <div>
-                <label className="text-sm font-medium text-slate-600">Organization</label>
-                <button
-                    onClick={() => {
-                        setTempFilters(filters);
-                        setOpenDialog("org");
-                    }}
-                    className="mt-1 cursor-pointer w-full border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                <label className="text-sm font-medium text-slate-600">
+                    Organization
+                </label>
+                <button onClick={() => {setTempFilters(filters); setOpenDialog("org");}}
+                    className="mt-1 cursor-pointer w-full border border-slate-300 text-slate-700 px-3 py-2 
+                        rounded-md text-sm text-left"
                 >
                     {filters.organization.length > 0
                         ? `${filters.organization.length} selected`
@@ -126,13 +128,12 @@ export const FilterSection = () => {
             </div>
 
             <div>
-                <label className="text-sm font-medium text-slate-600">State</label>
-                <button
-                    onClick={() => {
-                        setTempFilters(filters);
-                        setOpenDialog("state");
-                    }}
-                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                <label className="text-sm font-medium text-slate-600">
+                    State
+                </label>
+                <button onClick={() => {setTempFilters(filters); setOpenDialog("state");}}
+                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 
+                        rounded-md text-sm text-left"
                 >
                     {filters.state.length > 0
                         ? `${filters.state.length} selected`
@@ -141,13 +142,12 @@ export const FilterSection = () => {
             </div>
 
             <div>
-                <label className="text-sm font-medium text-slate-600">Amount (₹)</label>
-                <button
-                    onClick={() => {
-                        setTempFilters(filters);
-                        setOpenDialog("amount");
-                    }}
-                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 rounded-md text-sm text-left"
+                <label className="text-sm font-medium text-slate-600">
+                    Amount (₹)
+                </label>
+                <button onClick={() => {setTempFilters(filters); setOpenDialog("amount");}}
+                    className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 
+                        rounded-md text-sm text-left"
                 >
                     Enter Amount
                 </button>
@@ -158,11 +158,8 @@ export const FilterSection = () => {
                     Quick Filters
                 </label>
 
-                {["closing", "published", "opened"].map(val => (
-                    <label
-                        key={val}
-                        className="flex items-center cursor-pointer text-slate-700 gap-2 mb-2"
-                    >
+                {["closing", "published", "opened"].map((val, i) => (
+                    <label key={i} className="flex items-center cursor-pointer text-slate-700 gap-2 mb-2">
                         <input
                             type="checkbox"
                             checked={filters.dateType === val}
@@ -175,22 +172,22 @@ export const FilterSection = () => {
                             className="w-4 h-4 cursor-pointer"
                         />
 
-                        <span className="text-sm capitalize">{val} today</span>
+                        <span className="text-sm capitalize">
+                            {val} today
+                        </span>
                     </label>
                 ))}
             </div>
 
             <div className="flex gap-2">
-                <button
-                    onClick={() => setFilters(tempFilters)}
-                    className="w-full py-2 bg-blue-600 border-2 border-slate-300 font-semibold text-white cursor-pointer rounded-md text-sm"
+                <button onClick={() => setFilters(tempFilters)} className="w-full py-2 bg-blue-600 border-2 
+                    border-slate-300 font-semibold text-white cursor-pointer rounded-lg text-sm"
                 >
                     Apply
                 </button>
 
-                <button
-                    onClick={resetFilters}
-                    className="w-full py-2 border-2 border-slate-300 font-semibold rounded-md cursor-pointer text-sm"
+                <button onClick={resetFilters} className="w-full py-2 border-2 border-slate-300 font-semibold 
+                    rounded-lg cursor-pointer text-sm"
                 >
                     Reset
                 </button>
@@ -198,8 +195,7 @@ export const FilterSection = () => {
 
             {openDialog && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
-                    <div className="bg-white space-y-3 w-120 rounded-xl py-4 px-8">
-
+                    <div className="bg-white space-y-3 w-100 rounded-xl py-4 px-8">
                         <h3 className="font-semibold capitalize">
                             Select {openDialog}
                         </h3>
@@ -247,7 +243,9 @@ export const FilterSection = () => {
                             {openDialog === "amount" && (
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="flex flex-col gap-1">
-                                        <h2>Min Amount</h2>
+                                        <h2>
+                                            Min Amount
+                                        </h2>
                                         <input
                                             type="number"
                                             value={tempFilters.minAmount}
@@ -262,7 +260,9 @@ export const FilterSection = () => {
                                         />
                                     </div>
                                     <div className="flex flex-col gap-1">
-                                        <h2>Min Amount</h2>
+                                        <h2>
+                                            Min Amount
+                                        </h2>
                                         <input
                                             type="number"
                                             value={tempFilters.maxAmount}
@@ -281,10 +281,12 @@ export const FilterSection = () => {
                         </div>
 
                         <div className="flex gap-4 mt-4 font-semibold">
-                            <button onClick={() => setOpenDialog(null)} className="w-full rounded-lg py-1 border-2 cursor-pointer border-slate-300">
+                            <button onClick={() => setOpenDialog(null)} className="w-full rounded-lg py-1 
+                                border-2 cursor-pointer border-slate-200">
                                 Cancel
                             </button>
-                            <button onClick={applyFilters} className="w-full bg-blue-600 py-1 text-white cursor-pointer rounded-lg">
+                            <button onClick={applyFilters} className="w-full bg-blue-600 py-1 text-white 
+                                cursor-pointer rounded-lg">
                                 Apply
                             </button>
                         </div>

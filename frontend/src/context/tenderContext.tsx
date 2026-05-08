@@ -1,8 +1,7 @@
 import axios from "axios";
 import { createContext, useContext, useState } from "react";
 
-export type Filter = "start_date" | "end_date";
-export type FilterTenders = {
+export type SortFilters = {
     sortBy: "start_date" | "end_date";
     orderBy: "latest" | "oldest";
 };
@@ -34,32 +33,44 @@ type TenderContextType = {
     refresh: boolean;
     setRefresh: React.Dispatch<React.SetStateAction<boolean>>;
 
+    sortFilters: SortFilters;
+    setSortFilters: React.Dispatch<React.SetStateAction<SortFilters>>;
+
     fetchTenders: (refresh: boolean) => Promise<void>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
 
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
 
     const [tenders, setTenders] = useState<any[]>([]);
 
     const [openDialog, setOpenDialog] = useState<"org" | "state" | "amount" | null>(null);
 
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
-    const [totalCount, setTotalCount] = useState(0);
+    const [currentPage, setCurrentPage] = useState<number>(1);
+    const [totalPages, setTotalPages] = useState<number>(1);
+    const [totalCount, setTotalCount] = useState<number>(0);
 
-    const [loading, setLoading] = useState(false);
-    const [refresh, setRefresh] = useState(false);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [refresh, setRefresh] = useState<boolean>(false);
+
+    const [sortFilters, setSortFilters] = useState<SortFilters>({
+        sortBy: "start_date",
+        orderBy: "latest",
+    });
 
     const fetchTenders = async (refresh: boolean) => {
         try {
             if (!refresh)   setLoading(true);
 
-
             const [res] = await Promise.all([
                 axios.get(`http://${window.location.hostname}:3000/api/tenders`, {
+                     params: {
+                        page: currentPage,
+                        sortBy: sortFilters.sortBy,
+                        orderBy: sortFilters.orderBy,
+                    }
                 }),
                 new Promise(resolve => setTimeout(resolve, 500))
             ]);
@@ -98,6 +109,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setLoading,
                 refresh,
                 setRefresh,
+                sortFilters,
+                setSortFilters,
                 fetchTenders,
             }}
         >
