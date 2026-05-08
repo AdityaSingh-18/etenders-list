@@ -99,23 +99,23 @@ export const TendersCard = () => {
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-100 
+                                    <div className="flex items-center justify-between gap-4 bg-slate-100 
                                         rounded-xl p-2 md:p-3 border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.tender_id}
                                         </p>
 
                                         <button onClick={() => handleCopy(tender.tender_id, `id-${i}`)} 
-                                            className="flex text-sm items-center gap-1 text-slate-500 
+                                            className="flex text-xs items-center gap-1 text-slate-500 
                                             hover:text-indigo-600 cursor-pointer transition">
                                             {copying === `id-${i}`
                                                 ?   <>
                                                         Copied
-                                                        <CopyCheck size={16} />
+                                                        <CopyCheck size={14} />
                                                     </>  
                                                 :   <>
                                                         Copy
-                                                        <Copy size={16} />
+                                                        <Copy size={14} />
                                                     </>
                                             }
                                         </button>
@@ -127,23 +127,23 @@ export const TendersCard = () => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-100 
+                                    <div className="flex items-center justify-between gap-4 bg-slate-100 
                                         rounded-xl p-2 md:p-3 border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.reference_number}
                                         </p>
 
                                         <button onClick={() => handleCopy(tender.reference_number, `ref-${i}`)} className="flex 
-                                            text-sm items-center gap-1 text-slate-500 hover:text-indigo-600 
+                                            text-xs items-center gap-1 text-slate-500 hover:text-indigo-600 
                                             cursor-pointer transition">
                                             {copying === `ref-${i}`
                                                 ?   <>
                                                         Copied
-                                                        <CopyCheck size={16} />
+                                                        <CopyCheck size={14} />
                                                     </>
                                                 :   <>
                                                         Copy
-                                                        <Copy size={16} />
+                                                        <Copy size={14} />
                                                     </>
                                             }
                                         </button>
@@ -195,8 +195,8 @@ export const TendersCard = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <button onClick={() => navigate(`/tenders/${tender.id}`)} className="w-full 
-                                    sm:w-auto px-4 py-2.5 rounded-lg text-[15px] font-semibold cursor-pointer
+                                <button onClick={() => navigate(`/tender/${tender.id}`)} className="w-full 
+                                    sm:w-auto px-4 py-2 rounded-lg text-[15px] font-semibold cursor-pointer
                                     bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
                                     duration-100 text-white active:scale-95 transition-all"
                                 >

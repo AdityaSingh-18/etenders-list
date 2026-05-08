@@ -321,7 +321,7 @@ export const getTenderDetails = async (id) => {
             `
             SELECT *
             FROM tender_details
-            WHERE tender_id = $1
+            WHERE id = $1
             `,
             [id]
         );

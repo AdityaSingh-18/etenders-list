@@ -282,7 +282,7 @@ export const TenderDetails = () => {
         const fetchDetails = async () => {
             try {
                 const res = await axios.get<TenderDetails>(
-                    `${BACKEND_URL}/api/rajasthan-tenders/${id}`,
+                    `${BACKEND_URL}/api/tender/${id}`,
                 );
                 setDetails(res.data);
             } catch (err) {

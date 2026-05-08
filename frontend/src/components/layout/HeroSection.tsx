@@ -20,7 +20,9 @@ export const HeroSection = () => {
                         in one place.
                     </p>
 
-                    <SearchBar />
+                    <div className="w-full max-w-xl mx-auto flex flex-col gap-3 py-3">
+                        <SearchBar /> 
+                    </div>
 
                     <div className="flex flex-wrap justify-center justify-center gap-3 mt-5 text-sm">
                         {["Construction", "IT", "Electrical", "Healthcare"].map(

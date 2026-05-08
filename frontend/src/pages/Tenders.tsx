@@ -6,7 +6,7 @@ import { SideBar } from "../components/layout/SideBar";
 import { BlurEffect } from "../components/ui/BlurEffect";
 import { TendersCard } from "../components/cards/list/TendersCard";
 import { FilterTenders } from "../components/ui/FilterTenders";
-import { TendersSearchBar } from "../components/layout/TendersSearchBar";
+import { SearchBar } from "../components/layout/SearchBar";
 import { useTender } from "../context/tenderContext";
 
 export const Tenders = () => {
@@ -20,7 +20,9 @@ export const Tenders = () => {
                 <FilterSection />
 
                 <div className="flex-1 flex flex-col bg-gray-100">
-                    <TendersSearchBar />
+                    <div className="w-full max-w-3xl mx-auto flex flex-col gap-3 p-3">
+                        <SearchBar />
+                    </div>
 
                     <div className="flex-1 px-4 border-b-2 border-slate-200">
                         <div className="min-h-[65vh]">
