@@ -5,14 +5,18 @@ import { formatDate, formatTime } from "../../../utils/formatDateAndTime";
 import { useTender } from "../../../context/tenderContext";
 
 export const TendersCard = () => {    
-    const { tenders, fetchTenders } = useTender();
-    const [copying, setCopying] = useState<string | null>(null);
-
-    const navigate = useNavigate();
+    const {
+        tenders,
+        fetchTenders,
+    } = useTender();
 
     useEffect(() => {
         fetchTenders(false);
     }, []);
+
+    const [copying, setCopying] = useState<string | null>(null);
+
+    const navigate = useNavigate();
 
     const handleCopy = async (text: string, id: string) => {
         await navigator.clipboard.writeText(text);
@@ -33,7 +37,7 @@ export const TendersCard = () => {
     };
             
     return (
-        <article className="grid grid-rows gap-4">
+        <>
             {tenders.map((tender, i) => {
                 
                 const closingInDays = getTenderClosingDays(tender.closing_date);
@@ -76,10 +80,12 @@ export const TendersCard = () => {
                             </div>
                         </div>
 
-                        <div className="px-3">
+                        <div className="px-3 space-y-4">
                             <div className="mt-3">
-                                <p className="text-xs text-slate-500 pb-1 uppercase">Title</p>
-                                <h2 className="font-semibold leading-snug text-slate-700 
+                                <p className="text-xs text-slate-500 pb-1 uppercase">
+                                    Title
+                                </p>
+                                <h2 className="text-[17px] font-semibold leading-snug text-slate-700 
                                     line-clamp-3 group-hover:text-blue-600 transition-colors"
                                 >
                                     {tender.title}
@@ -87,7 +93,7 @@ export const TendersCard = () => {
                             </div>
 
                             <div className="flex flex-col md:flex-row justify-between items-start 
-                                md:items-center gap-4 mt-3">
+                                md:items-center gap-4">
                                 <div className="sm:w-1/2 flex flex-col gap-1">
                                     <p className="text-xs text-slate-600 px-2">
                                         Tender ID
@@ -146,7 +152,7 @@ export const TendersCard = () => {
                             </div>
 
                             <div className="flex flex-col sm:items-end sm:flex-row gap-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-3 items-start gap-3 mt-4 flex-1">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 items-start gap-4 flex-1">
                                     <div className="flex sm:flex-col gap-3 sm:gap-1 items-center justify-start 
                                         sm:justify-center">
                                         <h3 className="text-xs text-slate-600">
@@ -201,6 +207,6 @@ export const TendersCard = () => {
                     </div>
                 )}
             )}
-        </article>
+        </>
     );
 };

@@ -9,8 +9,8 @@ export type SortFilters = {
 export type TenderFilters = {
     organization: string[];
     state: string[];
-    minAmount: number;
-    maxAmount: number;
+    minAmount: number | null;
+    maxAmount: number | null;
     dateType: "published" | "opening" | "closing" | "";
 };
 
@@ -47,7 +47,7 @@ type TenderContextType = {
     tenderFilters: TenderFilters;
     setTenderFilters: React.Dispatch<React.SetStateAction<TenderFilters>>;
 
-    fetchTenders: (refresh: boolean) => Promise<void>;
+    fetchTenders: (refresh: boolean, customFilters?: TenderFilters) => Promise<void>;
 };
 
 const TenderContext = createContext<TenderContextType | undefined>(undefined);
@@ -74,14 +74,16 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [tenderFilters, setTenderFilters] = useState<TenderFilters>({
         organization: [],
         state: [],
-        minAmount: 0,
-        maxAmount: 100000000000,
+        minAmount: null,
+        maxAmount: null,
         dateType: "",
     });
 
-    const fetchTenders = async (refresh: boolean) => {
+    const fetchTenders = async (refresh: boolean, customFilters?: TenderFilters) => {
         try {
             if (!refresh)   setLoading(true);
+
+            const filters = customFilters || tenderFilters;
 
             const [res] = await Promise.all([
                 axios.get(`http://${window.location.hostname}:3000/api/tenders`, {
@@ -91,13 +93,13 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                         sortBy: sortFilters.sortBy,
                         orderBy: sortFilters.orderBy,
 
-                        organization: tenderFilters.organization.join(","),
-                        state: tenderFilters.state.join(","),
+                        organization: filters.organization.join(","),
+                        state: filters.state.join(","),
 
-                        minAmount: tenderFilters.minAmount,
-                        maxAmount: tenderFilters.maxAmount,
+                        minAmount: filters.minAmount,
+                        maxAmount: filters.maxAmount,
 
-                        dateType: tenderFilters.dateType,
+                        dateType: filters.dateType,
                     }
                 }),
                 new Promise(resolve => setTimeout(resolve, 500))

@@ -58,7 +58,6 @@ const executeJobs = async () => {
 };
 
 export const runJob = () => {
-    // executeJobs();
-
+    executeJobs();
     cron.schedule("*/15 * * * *", executeJobs);
 };

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { LatestTenders } from "../cards/list/LatestTenders";
+import { TendersCard } from "../cards/list/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
 
 export const ClosingTodaySection = () => {
@@ -32,7 +32,9 @@ export const ClosingTodaySection = () => {
 
                     <div className="shadow bg-white border-t-4 md:border-t-6 border-orange-500 rounded-3xl shadow-slate-300 
                         md:mx-4 p-4 md:p-6 lg:p-8">
-                        <LatestTenders />
+                        <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <TendersCard />
+                        </div>
                     </div>
                 </div>
             </div>`

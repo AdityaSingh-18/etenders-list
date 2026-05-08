@@ -1,7 +1,7 @@
 import { FaArrowRightLong } from "react-icons/fa6";
-import { LatestTenders } from "../cards/list/LatestTenders";
 import { LatestTendersTop } from "../cards/list/LatestTendersTop";
 import { useNavigate } from "react-router-dom";
+import { TendersCard } from "../cards/list/TendersCard";
 
 export const TendersSection = () => {
 
@@ -34,7 +34,9 @@ export const TendersSection = () => {
                 <div className="shadow bg-white border-t-4 md:border-t-6 border-blue-400 rounded-3xl 
                     shadow-slate-300 md:mx-4 p-4 md:px-6 lg:px-8">
                     <LatestTendersTop />
-                    <LatestTenders />
+                    <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <TendersCard />
+                    </div>
                 </div>
             </div>
         </section>

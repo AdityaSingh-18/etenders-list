@@ -7,6 +7,8 @@ import {
     parseDate
 } from "../../utils/tenderParser.js";
 
+import { search } from "india-pincode-search";
+
 export const scrapeTenderDetails = async (page, detail_url, source) => {
     try {
         // open details page
@@ -30,9 +32,14 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
             return parseText(val);
         };
 
+        const pincode = getValue("Pincode");
+        const pincodeData = search(pincode);
+        
+        const state = pincodeData?.[0]?.state ?? null;
+
         return {
             // Basic details
-            organisation_chain: getValue("Organisation Chain"),
+            organisation: getValue("Organisation Chain"),
             reference_number: getValue("Tender Reference Number"),
             tender_id: getValue("Tender ID"),
             withdrawal_allowed: parseBoolean(getValue("Withdrawal Allowed")),
@@ -74,7 +81,8 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
             bid_validity: parseIntSafe(getValue("Bid Validity(Days)")),
             work_period: parseIntSafe(getValue("Period Of Work(Days)")),
             location: getValue("Location"),
-            pincode: getValue("Pincode"),
+            pincode,
+            state,
             prebid_meeting_place: getValue("Pre Bid Meeting Place"),
             prebid_meeting_address: getValue("Pre Bid Meeting Address"),
             prebid_meeting_date: parseDate(getValue("Pre Bid Meeting Date")),

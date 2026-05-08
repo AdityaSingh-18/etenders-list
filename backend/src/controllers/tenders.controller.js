@@ -4,19 +4,43 @@ export const fetchTenders = async (req, reply) => {
     try {
         const {
             page = 1,
+            
             sortBy = "opening_date",
             orderBy = "latest",
-            minAmount = 0,
-            maxAmount = 100000000000,
+            
+            organization = "",
+            state = "",
+
+            minAmount = null,
+            maxAmount = null,
+
             dateType = "",
         } = req.query;
 
         const tenders = await getTenders({
             page: Number(page),
+
             sortBy,
             orderBy,
-            minAmount,
-            maxAmount,
+
+            organization: organization
+                ? organization.split(",")
+                : [],
+
+            state: state
+                ? state.split(",")
+                : [],
+
+            minAmount:
+                minAmount !== null
+                    ? Number(minAmount)
+                    : null,
+
+            maxAmount:
+                maxAmount !== null
+                    ? Number(maxAmount)
+                    : null,
+
             dateType,
         });
 

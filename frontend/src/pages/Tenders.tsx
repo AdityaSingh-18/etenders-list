@@ -7,8 +7,10 @@ import { BlurEffect } from "../components/ui/BlurEffect";
 import { TendersCard } from "../components/cards/list/TendersCard";
 import { FilterTenders } from "../components/ui/FilterTenders";
 import { TendersSearchBar } from "../components/layout/TendersSearchBar";
+import { useTender } from "../context/tenderContext";
 
 export const Tenders = () => {
+    const { tenders } = useTender();
 
     return (
         <div className="flex flex-col">
@@ -21,11 +23,22 @@ export const Tenders = () => {
                     <TendersSearchBar />
 
                     <div className="flex-1 px-4 border-b-2 border-slate-200">
-                        <div>
-                            <FilterTenders />
-                            <TendersCard />
+                        <div className="min-h-[65vh]">
+                            {tenders.length > 0 
+                                ? 
+                                    <>
+                                        <FilterTenders />
+                                        <article className="grid grid-rows gap-4">
+                                            <TendersCard />
+                                        </article>
+                                    </>
+                                : <div className="min-h-[60vh] text-2xl text-slate-600 font-semibold flex 
+                                    justify-center items-center">
+                                        No Tenders Found
+                                  </div>
+                            }
                         </div>
-                        <Pagination />
+                        {tenders.length > 0 ? <Pagination /> : ""}
                     </div>
                 </div>
             </main>
