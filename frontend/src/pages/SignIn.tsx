@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { HomeButton } from "../components/ui/HomeButton";
+import { HomeButton } from "../components/common/HomeButton";
 import SignUpImage from "../assets/SignUpImage.png";
 
 export const SignIn = () => {

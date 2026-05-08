@@ -1,7 +1,7 @@
 import { FaArrowRightLong } from "react-icons/fa6";
-import { LatestTendersTop } from "../cards/list/LatestTendersTop";
+import { LatestTendersTop } from "../tenders/LatestTendersTop";
 import { useNavigate } from "react-router-dom";
-import { TendersCard } from "../cards/list/TendersCard";
+import { TendersCard } from "../tenders/TendersCard";
 
 export const TendersSection = () => {
 
@@ -22,8 +22,8 @@ export const TendersSection = () => {
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
                         <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
-                            items-center gap-1 group text-indigo-600 font-semibold text-sm md:text-lg 
-                            cursor-pointer hover:underline">
+                            items-center gap-1 group text-indigo-500 font-semibold text-sm md:text-lg 
+                            cursor-pointer hover:underline  hover:text-indigo-600">
                             View All
                             <FaArrowRightLong className="size-4 md:size-5 group-hover:translate-x-1 
                                 transition-all duration-200"/>

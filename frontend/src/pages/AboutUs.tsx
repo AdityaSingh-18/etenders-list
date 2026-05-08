@@ -1,8 +1,8 @@
-import { Footer } from "../components/layout/Footer";
-import { Header } from "../components/layout/Header";
-import { SideBar } from "../components/layout/SideBar";
-import { WhyUsCard } from "../components/ui/WhyUsCard";
-import { WhatsApp } from "../components/layout/WhatsApp";
+import { Footer } from "../components/common/Footer";
+import { Header } from "../components/common/Header";
+import { SideBar } from "../components/common/SideBar";
+import { WhyUsCard } from "../components/common/WhyUsCard";
+import { WhatsApp } from "../components/common/WhatsApp";
 import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const AboutUs = () => {

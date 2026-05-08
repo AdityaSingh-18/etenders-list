@@ -1,5 +1,5 @@
 import { useTender } from "../../../context/tenderContext";
-import { FilterTenders } from "../../ui/FilterTenders";
+import { FilterTenders } from "../../tenders/FilterTenders";
 import { formatDateAndTime } from "../../../utils/formatDateAndTime";
 
 export const GemTendersCard = ({ data }: { data: any[] }) => {

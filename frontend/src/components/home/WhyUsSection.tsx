@@ -1,4 +1,4 @@
-import { WhyUsCard } from "../ui/WhyUsCard";
+import { WhyUsCard } from "../common/WhyUsCard";
 
 export const WhyUsSection = () => {
     return (

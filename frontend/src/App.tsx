@@ -6,7 +6,7 @@ import { ContactUs } from "./pages/ContactUs"
 import { SignIn } from "./pages/SignIn"
 import { SignUp } from "./pages/SignUp"
 import { Tenders } from "./pages/Tenders"
-import { TenderDetails } from "./components/cards/details/TenderDetails"
+import { TenderDetails } from "./components/tenders/TenderDetails"
 
 export const App = () => {
 

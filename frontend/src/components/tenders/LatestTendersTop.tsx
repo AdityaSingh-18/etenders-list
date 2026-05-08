@@ -1,5 +1,5 @@
 import { RefreshCcw } from "lucide-react"
-import { useTender } from "../../../context/tenderContext"
+import { useTender } from "../../context/tenderContext"
 
 export const LatestTendersTop = () => {
     

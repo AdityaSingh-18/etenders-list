@@ -22,9 +22,7 @@ type TenderContextType = {
     setTenders: React.Dispatch<React.SetStateAction<any[]>>;
 
     openDialog: "org" | "state" | "amount" | null;
-    setOpenDialog: React.Dispatch<
-        React.SetStateAction<"org" | "state" | "amount" | null>
-    >;
+    setOpenDialog: React.Dispatch<React.SetStateAction<"org" | "state" | "amount" | null>>;
 
     currentPage: number;
     setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
@@ -79,11 +77,9 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
         dateType: "",
     });
 
-    const fetchTenders = async (refresh: boolean, customFilters?: TenderFilters) => {
+    const fetchTenders = async (refresh: boolean, tenderFilters?: TenderFilters) => {
         try {
             if (!refresh)   setLoading(true);
-
-            const filters = customFilters || tenderFilters;
 
             const [res] = await Promise.all([
                 axios.get(`http://${window.location.hostname}:3000/api/tenders`, {
@@ -93,13 +89,13 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                         sortBy: sortFilters.sortBy,
                         orderBy: sortFilters.orderBy,
 
-                        organization: filters.organization.join(","),
-                        state: filters.state.join(","),
+                        organization: tenderFilters?.organization.join(","),
+                        state: tenderFilters?.state.join(","),
 
-                        minAmount: filters.minAmount,
-                        maxAmount: filters.maxAmount,
+                        minAmount: tenderFilters?.minAmount,
+                        maxAmount: tenderFilters?.maxAmount,
 
-                        dateType: filters.dateType,
+                        dateType: tenderFilters?.dateType,
                     }
                 }),
                 new Promise(resolve => setTimeout(resolve, 500))

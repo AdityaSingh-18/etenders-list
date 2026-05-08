@@ -1,18 +1,12 @@
 import { Copy, CopyCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatDate, formatTime } from "../../../utils/formatDateAndTime";
-import { useTender } from "../../../context/tenderContext";
+import { formatDate, formatTime } from "../../utils/formatDateAndTime";
+import { formatCurrency } from "../../utils/formatCurrency";
+import { useTender } from "../../context/tenderContext";
 
 export const TendersCard = () => {    
-    const {
-        tenders,
-        fetchTenders,
-    } = useTender();
-
-    useEffect(() => {
-        fetchTenders(false);
-    }, []);
+    const { tenders } = useTender();
 
     const [copying, setCopying] = useState<string | null>(null);
 
@@ -27,23 +21,17 @@ export const TendersCard = () => {
     };
 
     const getTenderClosingDays = (endDate: string) => {
-        return Math.max(
-            0,
-            Math.ceil(
-                (new Date(endDate).getTime() - Date.now()) / 
-                (1000 * 60 * 60 * 24)
-            )
+        return Math.max(0, Math.ceil(
+            (new Date(endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
         );
     };
             
     return (
         <>
             {tenders.map((tender, i) => {
-                
                 const closingInDays = getTenderClosingDays(tender.closing_date);
-                
                 return(
-                    <div key={i} className="group bg-white rounded-2xl p-4 border border-slate-200 shadow-lg 
+                    <div key={tender.id} className="group bg-white rounded-2xl p-4 border border-slate-200 shadow-lg 
                         shadow-slate-200">
                         <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 
                             px-3 pb-2">
@@ -52,6 +40,7 @@ export const TendersCard = () => {
                                     border-orange-200">
                                     {tender.tender_type}
                                 </span>
+                                
                                 <span className="px-2 py-1 rounded-md bg-purple-100 text-purple-600 border 
                                     border-purple-200">
                                     {tender.source}
@@ -62,6 +51,7 @@ export const TendersCard = () => {
                                 <p className="text-xs text-slate-500 font-medium">
                                     Closes In
                                 </p>
+
                                 <p className={`flex items-end gap-1 font-semibold ${closingInDays <= 3 
                                     ? "text-red-500" 
                                     : (closingInDays <= 7 
@@ -85,6 +75,7 @@ export const TendersCard = () => {
                                 <p className="text-xs text-slate-500 pb-1 uppercase">
                                     Title
                                 </p>
+
                                 <h2 className="text-[17px] font-semibold leading-snug text-slate-700 
                                     line-clamp-3 group-hover:text-blue-600 transition-colors"
                                 >
@@ -158,8 +149,9 @@ export const TendersCard = () => {
                                         <h3 className="text-xs text-slate-600">
                                             Tender Value
                                         </h3>
+
                                         <div className="text-[15px] font-semibold text-indigo-600">
-                                            {tender.tender_value ? `₹${tender.tender_value}` : "NA"}
+                                            {formatCurrency(tender.tender_value)}
                                         </div>
                                     </div>
 
@@ -168,6 +160,7 @@ export const TendersCard = () => {
                                         <h3 className="text-xs text-slate-600">
                                             Opening Date
                                         </h3>
+
                                         <div className="font-semibold flex sm:flex-col gap-1 items-center 
                                             justify-center text-green-600">
                                             <span className="text-sm">
@@ -184,6 +177,7 @@ export const TendersCard = () => {
                                         <h3 className="text-xs text-slate-600">
                                             Closing Date
                                         </h3>
+
                                         <div className="font-semibold flex sm:flex-col gap-1 items-center 
                                             justify-center text-red-600">
                                             <span className="text-sm">
@@ -195,6 +189,7 @@ export const TendersCard = () => {
                                         </div>
                                     </div>
                                 </div>
+
                                 <button onClick={() => navigate(`/tender/${tender.id}`)} className="w-full 
                                     sm:w-auto px-4 py-2 rounded-lg text-[15px] font-semibold cursor-pointer
                                     bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 

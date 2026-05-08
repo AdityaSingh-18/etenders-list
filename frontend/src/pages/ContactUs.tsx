@@ -1,8 +1,8 @@
-import { FAQSection } from "../components/layout/FaQSection";
-import { Footer } from "../components/layout/Footer";
-import { Header } from "../components/layout/Header";
-import { SideBar } from "../components/layout/SideBar";
-import { WhatsApp } from "../components/layout/WhatsApp";
+import { FAQSection } from "../components/home/FaQSection";
+import { Footer } from "../components/common/Footer";
+import { Header } from "../components/common/Header";
+import { SideBar } from "../components/common/SideBar";
+import { WhatsApp } from "../components/common/WhatsApp";
 import { BlurEffect } from "../components/ui/BlurEffect";
 
 export const ContactUs = () => {

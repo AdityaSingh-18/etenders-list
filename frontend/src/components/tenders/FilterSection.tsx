@@ -14,10 +14,7 @@ export const FilterSection = () => {
     } = useTender();
 
     const [tempFilters, setTempFilters] = useState<TenderFilters>(tenderFilters);
-
-    const [openDialog, setOpenDialog] = useState<
-        "org" | "state" | "amount" | null
-    >(null);
+    const [openDialog, setOpenDialog] = useState<"org" | "state" | "amount" | null>(null);
 
     useEffect(() => {
         setTempFilters(tenderFilters);
@@ -25,11 +22,8 @@ export const FilterSection = () => {
 
     const applyFilters = async () => {
         setTenderFilters(tempFilters);
-
         setCurrentPage(1);
-
         await fetchTenders(false, tempFilters);
-
         setOpenDialog(null);
     };
 
@@ -322,22 +316,13 @@ export const FilterSection = () => {
                                             type="checkbox"
                                             checked={
                                                 openDialog === "org"
-                                                    ? tempFilters
-                                                          .organization
-                                                          .length ===
-                                                      orgOptions.length
-                                                    : tempFilters.state
-                                                          .length ===
-                                                      stateOptions.length
+                                                    ? tempFilters.organization.length === orgOptions.length
+                                                    : tempFilters.state.length === stateOptions.length
                                             }
                                             onChange={() =>
                                                 selectAll(
-                                                    openDialog === "org"
-                                                        ? "organization"
-                                                        : "state",
-                                                    openDialog === "org"
-                                                        ? orgOptions
-                                                        : stateOptions
+                                                    openDialog === "org" ? "organization" : "state",
+                                                    openDialog === "org" ? orgOptions : stateOptions
                                                 )
                                             }
                                         />{" "}

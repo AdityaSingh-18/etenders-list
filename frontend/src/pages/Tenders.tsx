@@ -1,16 +1,21 @@
-import { Pagination } from "../components/ui/Pagination";
-import { Header } from "../components/layout/Header";
-import { Footer } from "../components/layout/Footer";
-import { FilterSection } from "../components/layout/FilterSection";
-import { SideBar } from "../components/layout/SideBar";
+import { Pagination } from "../components/tenders/Pagination";
+import { Header } from "../components/common/Header";
+import { Footer } from "../components/common/Footer";
+import { FilterSection } from "../components/tenders/FilterSection";
+import { SideBar } from "../components/common/SideBar";
 import { BlurEffect } from "../components/ui/BlurEffect";
-import { TendersCard } from "../components/cards/list/TendersCard";
-import { FilterTenders } from "../components/ui/FilterTenders";
-import { SearchBar } from "../components/layout/SearchBar";
+import { TendersCard } from "../components/tenders/TendersCard";
+import { FilterTenders } from "../components/tenders/FilterTenders";
+import { SearchBar } from "../components/common/SearchBar";
 import { useTender } from "../context/tenderContext";
+import { useEffect } from "react";
 
 export const Tenders = () => {
-    const { tenders } = useTender();
+    const { tenders, fetchTenders } = useTender();
+
+    useEffect(() => {
+        fetchTenders(false);
+    },[])
 
     return (
         <div className="flex flex-col">
