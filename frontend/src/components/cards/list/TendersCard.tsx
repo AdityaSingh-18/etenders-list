@@ -76,7 +76,7 @@ export const TendersCard = () => {
                         <div className="px-3">
                             <div className="mt-3">
                                 <p className="text-xs text-slate-500 pb-1 uppercase">Title</p>
-                                <h2 className="text-sm sm:text-base font-semibold leading-snug text-slate-700 
+                                <h2 className="font-semibold leading-snug text-slate-700 
                                     line-clamp-3 group-hover:text-blue-600 transition-colors"
                                 >
                                     {tender.title}
@@ -89,7 +89,7 @@ export const TendersCard = () => {
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-xl p-3 
+                                    <div className="flex items-center justify-between gap-2 bg-slate-100 rounded-xl p-2 md:p-3 
                                         border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.tender_id}
@@ -99,8 +99,14 @@ export const TendersCard = () => {
                                             text-sm items-center gap-1 text-slate-500 hover:text-indigo-600 
                                             cursor-pointer transition">
                                             {copying === `id-${i}`
-                                                ? <>Copied<CopyCheck size={16} /></>  
-                                                : <>Copy<Copy size={16} /></>
+                                                ?   <>
+                                                        Copied
+                                                        <CopyCheck size={16} />
+                                                    </>  
+                                                :   <>
+                                                        Copy
+                                                        <Copy size={16} />
+                                                    </>
                                             }
                                         </button>
                                     </div>
@@ -111,7 +117,7 @@ export const TendersCard = () => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-50 rounded-xl p-3 
+                                    <div className="flex items-center justify-between gap-2 bg-slate-100 rounded-xl p-2 md:p-3 
                                         border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.reference_number}
@@ -135,7 +141,7 @@ export const TendersCard = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-3 flex flex-col sm:items-end sm:flex-row  gap-4">
+                            <div className="flex flex-col sm:items-end sm:flex-row gap-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 items-start gap-3 mt-4 flex-1">
                                     <div className="flex sm:flex-col gap-3 sm:gap-1 items-center justify-start sm:justify-center">
                                         <h3 className="text-xs text-slate-600">
@@ -174,9 +180,8 @@ export const TendersCard = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <button
-                                    onClick={() => navigate(`/tenders/${tender.id}`)}
-                                    className="w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer
+                                <button onClick={() => navigate(`/tenders/${tender.id}`)} className="w-full 
+                                    sm:w-auto px-4 py-2.5 rounded-lg text-[15px] font-semibold cursor-pointer
                                     bg-gradient-to-r from-blue-600 to-indigo-600 hover:to-indigo-700 transition-all 
                                     duration-100 text-white active:scale-95 transition-all"
                                 >

@@ -10,8 +10,7 @@ export const FilterTenders = () => {
     const end = Math.min(currentPage * 10, totalCount);
 
     return (
-        <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-2 
-            px-4 py-2">
+        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3 py-2 mt-2 sm:mt-0">
             <p className="font-semibold text-slate-600">
                 Showing <span className="text-green-600">{start} - {end}</span> of <span className="text-blue-600">{totalCount}</span> tenders
             </p>
@@ -20,16 +19,16 @@ export const FilterTenders = () => {
                 <div
                     onMouseEnter={() => setShowFilters(true)}
                     onMouseLeave={() => setShowFilters(false)}
-                    className="text-gray-700 text-sm"
+                    className="hover:relative text-gray-700 text-sm"
                 >
-                    <div className="relative flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border 
+                    <div className=" flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border 
                         border-slate-300 cursor-pointer rounded-lg bg-white">
                         Start Date: Latest
                         <ChevronDown size={20} className={`transition duration-300 ${showFilters ? "rotate-180" : ""}`}/>
                     </div>
                     
                     {showFilters && (
-                        <div className="absolute w-50 p-3 mt-1 bg-white border border-slate-200 rounded-lg 
+                        <div className="absolute w-50 p-3 bg-white border border-slate-200 rounded-xl 
                             shadow-lg shadow-slate-200 z-10">
                             <button
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100"
@@ -59,8 +58,8 @@ export const FilterTenders = () => {
                 </div>
                 <div className="relative group">
                     <RefreshCw size={24} onClick={() => {setRefresh(true); fetchTenders(true);}}
-                        className={`text-blue-500 cursor-pointer ${refresh 
-                            ? "animate-spin [animation-duration:0.8s]" : ""
+                        className={`text-green-500 cursor-pointer ${refresh 
+                            ? "animate-spin" : ""
                         }`}
                     />
                         <span className="absolute top-9 -right-5 px-3 py-2 bg-gray-900 text-white text-sm font-semibold rounded-lg 

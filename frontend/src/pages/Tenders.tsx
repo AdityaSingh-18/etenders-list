@@ -17,7 +17,7 @@ export const Tenders = () => {
             <main className="flex flex-1">
                 <FilterSection />
 
-                <div className="flex-1 flex flex-col bg-gray-50">
+                <div className="flex-1 flex flex-col bg-gray-100">
                     <TendersSearchBar />
 
                     <div className="flex-1 px-4 border-b-2 border-slate-200">
