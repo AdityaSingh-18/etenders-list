@@ -28,7 +28,7 @@ export const LatestTenders = () => {
                 const daysLeft = Math.max(
                     0,
                     Math.ceil(
-                        (new Date(tender.end_date).getTime() - Date.now()) /
+                        (new Date(tender.closing_date).getTime() - Date.now()) /
                         (1000 * 60 * 60 * 24)
                     )
                 );
@@ -117,7 +117,7 @@ export const LatestTenders = () => {
                                     Start
                                 </p>
                                 <p className="text-xs sm:text-sm font-semibold text-green-700">
-                                    {formatDate(tender.start_date)}
+                                    {formatDate(tender.opening_date)}
                                 </p>
                             </div>
 
@@ -126,7 +126,7 @@ export const LatestTenders = () => {
                                     End
                                 </p>
                                 <p className="text-xs sm:text-sm font-semibold text-red-500">
-                                    {formatDate(tender.end_date)}
+                                    {formatDate(tender.closing_date)}
                                 </p>
                             </div>
                         </div>

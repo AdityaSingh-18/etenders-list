@@ -20,8 +20,8 @@ export const insertGemTenders = async () => {
                     title,
                     quantity,
 
-                    start_date,
-                    end_date,
+                    opening_date,
+                    closing_date,
 
                     ministry_name,
                     department_name,
@@ -38,8 +38,8 @@ export const insertGemTenders = async () => {
                     tender.title,
                     tender.quantity,
 
-                    tender.start_date,
-                    tender.end_date,
+                    tender.opening_date,
+                    tender.closing_date,
 
                     tender.ministry_name,
                     tender.department_name,
@@ -58,18 +58,18 @@ export const insertGemTenders = async () => {
 // get Gem tenders data
 export const getGemTenders = async (
     page = 1, 
-    sortBy = "start_date", 
+    sortBy = "opening_date", 
     orderBy = "latest"
 ) => {
     const limit = 10;
     const offset = (page - 1) * limit;
 
-    const validSortFilters = ["start_date", "end_date"];
+    const validSortFilters = ["opening_date", "closing_date"];
     const validOrders = ["latest", "oldest"];
 
     const sortFilter = validSortFilters.includes(sortBy)
         ? sortBy
-        : "start_date";
+        : "opening_date";
 
     const sortOrder = validOrders.includes(orderBy)
         ? (orderBy === "latest" ? "DESC" : "ASC")

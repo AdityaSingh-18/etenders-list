@@ -14,8 +14,8 @@ export const insertTenders = async (tender_details) => {
                 reference_number,
 
                 tender_value,
-                start_date,
-                end_date,
+                opening_date,
+                closing_date,
 
                 product_category,
                 published_at
@@ -31,8 +31,8 @@ export const insertTenders = async (tender_details) => {
                 tender_details.reference_number,
 
                 tender_details.tender_value,
-                tender_details.start_date,
-                tender_details.end_date,
+                tender_details.opening_date,
+                tender_details.closing_date,
                 
                 tender_details.product_category,
                 tender_details.published_at
@@ -103,8 +103,8 @@ export const insertTenderDetails = async (tender_details) => {
                 doc_download_sale_end,
                 clarification_start,
                 clarification_end,
-                start_date,
-                end_date,
+                opening_date,
+                closing_date,
 
                 name,
                 address,
@@ -175,8 +175,8 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.doc_download_sale_end,
                 tender_details.clarification_start,
                 tender_details.clarification_end,
-                tender_details.start_date,
-                tender_details.end_date,
+                tender_details.opening_date,
+                tender_details.closing_date,
 
                 tender_details.name,
                 tender_details.address,
@@ -197,34 +197,80 @@ export const getTenders = async ({
     page = 1,
     sortBy = "start_date",
     orderBy = "latest",
+    minAmount = 0,
+    maxAmount = 100000000000,
+    dateType = "",
 }) => {
     const limit = 10;
     const offset = (page - 1) * limit;
 
+    // sortBy filters
     const validSortFields = ["start_date", "end_date"];
+
     const finalSortBy = validSortFields.includes(sortBy)
         ? sortBy
         : "start_date";
 
-    const finalOrderBy = orderBy === "oldest" ? "ASC" : "DESC";
+    const finalOrderBy = orderBy === "oldest"
+        ? "ASC"
+        : "DESC";
 
-    const res = await pool.query(
-        `
+    const conditions = [];
+    const values = [];
+
+    // amount filters
+    conditions.push(`
+        (
+            tender_value IS NULL
+            OR tender_value::numeric BETWEEN $${values.length + 1} AND $${values.length + 2}
+        )
+    `);
+
+    values.push(minAmount, maxAmount);
+
+    // date filters
+    if (dateType === "closing") {
+        conditions.push(`DATE(end_date) = CURRENT_DATE`);
+    }
+
+    if (dateType === "opening") {
+        conditions.push(`DATE(start_date) = CURRENT_DATE`);
+    }
+
+    if (dateType === "published") {
+        conditions.push(`DATE(published_at) = CURRENT_DATE`);
+    }
+
+    const whereClause =
+        conditions.length > 0
+            ? `WHERE ${conditions.join(" AND ")}`
+            : "";
+
+    values.push(limit, offset);
+
+    const resQuery = `
         SELECT *
         FROM tenders
+        ${whereClause}
         ORDER BY ${finalSortBy} ${finalOrderBy}
-        LIMIT $1 OFFSET $2
-        `,
-        [limit, offset]
-    );
+        LIMIT $${values.length - 1}
+        OFFSET $${values.length}
+    `;
 
-    const totalCount = await pool.query(
-        `SELECT COUNT(*) FROM tenders`
-    );
+    const countQuery = `
+        SELECT COUNT(*)
+        FROM tenders
+        ${whereClause}
+    `;
+
+    const [res, resCount] = await Promise.all([
+        pool.query(resQuery, values),
+        pool.query(countQuery, values.slice(0, values.length - 2)),
+    ]);
 
     return {
         data: res.rows,
-        totalCount: Number(totalCount.rows[0].count),
+        totalCount: Number(resCount.rows[0].count),
     };
 };
 

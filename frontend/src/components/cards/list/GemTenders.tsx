@@ -7,7 +7,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
     const { sortBy, orderBy } = filterTenders[currentTender];
 
     const handleFilter = (
-        sortBy: "start_date" | "end_date",
+        sortBy: "opening_date" | "closing_date",
         orderBy: "latest" | "oldest"
     ) => {
         setFilterTenders(prev => ({
@@ -102,7 +102,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
                                         Start Date
                                     </p>
                                     <p className="font-semibold text-green-500">
-                                        {formatDateAndTime(tender.start_date)}
+                                        {formatDateAndTime(tender.opening_date)}
                                     </p>
                                 </div>
 
@@ -111,7 +111,7 @@ export const GemTendersCard = ({ data }: { data: any[] }) => {
                                         End Date
                                     </p>
                                     <p className="font-semibold text-red-500">
-                                        {formatDateAndTime(tender.end_date)}
+                                        {formatDateAndTime(tender.closing_date)}
                                     </p>
                                 </div>
                             </div>

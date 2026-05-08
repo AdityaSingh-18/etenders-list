@@ -15,8 +15,8 @@ export const tenders = async () => {
             reference_number TEXT,
             
             tender_value NUMERIC,
-            start_date TIMESTAMP,
-            end_date TIMESTAMP,
+            opening_date TIMESTAMP,
+            closing_date TIMESTAMP,
             
             product_category TEXT,
             published_at TIMESTAMP

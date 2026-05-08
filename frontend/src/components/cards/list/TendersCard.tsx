@@ -36,17 +36,20 @@ export const TendersCard = () => {
         <article className="grid grid-rows gap-4">
             {tenders.map((tender, i) => {
                 
-                const closingInDays = getTenderClosingDays(tender.end_date);
+                const closingInDays = getTenderClosingDays(tender.closing_date);
                 
                 return(
-                    <div key={i} className="bg-white rounded-2xl p-4 border border-slate-200 shadow-lg shadow-slate-200">
-                        <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 px-3 pb-2">
-                            
+                    <div key={i} className="group bg-white rounded-2xl p-4 border border-slate-200 shadow-lg 
+                        shadow-slate-200">
+                        <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 
+                            px-3 pb-2">
                             <div className="flex flex-wrap text-xs font-semibold items-center gap-2">
-                                <span className="px-2 py-1 rounded-md bg-orange-100 text-orange-600 border border-orange-200">
+                                <span className="px-2 py-1 rounded-md bg-orange-100 text-orange-600 border 
+                                    border-orange-200">
                                     {tender.tender_type}
                                 </span>
-                                <span className="px-2 py-1 rounded-md bg-purple-100 text-purple-600 border border-purple-200">
+                                <span className="px-2 py-1 rounded-md bg-purple-100 text-purple-600 border 
+                                    border-purple-200">
                                     {tender.source}
                                 </span>
                             </div>
@@ -83,21 +86,22 @@ export const TendersCard = () => {
                                 </h2>
                             </div>
 
-                            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mt-3">
+                            <div className="flex flex-col md:flex-row justify-between items-start 
+                                md:items-center gap-4 mt-3">
                                 <div className="sm:w-1/2 flex flex-col gap-1">
                                     <p className="text-xs text-slate-600 px-2">
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-100 rounded-xl p-2 md:p-3 
-                                        border border-slate-100">
+                                    <div className="flex items-center justify-between gap-2 bg-slate-100 
+                                        rounded-xl p-2 md:p-3 border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.tender_id}
                                         </p>
 
-                                        <button onClick={() => handleCopy(tender.tender_id, `id-${i}`)} className="flex 
-                                            text-sm items-center gap-1 text-slate-500 hover:text-indigo-600 
-                                            cursor-pointer transition">
+                                        <button onClick={() => handleCopy(tender.tender_id, `id-${i}`)} 
+                                            className="flex text-sm items-center gap-1 text-slate-500 
+                                            hover:text-indigo-600 cursor-pointer transition">
                                             {copying === `id-${i}`
                                                 ?   <>
                                                         Copied
@@ -117,8 +121,8 @@ export const TendersCard = () => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-2 bg-slate-100 rounded-xl p-2 md:p-3 
-                                        border border-slate-100">
+                                    <div className="flex items-center justify-between gap-2 bg-slate-100 
+                                        rounded-xl p-2 md:p-3 border border-slate-100">
                                         <p className="tracking-wide text-xs text-slate-700 truncate">
                                             {tender.reference_number}
                                         </p>
@@ -143,39 +147,44 @@ export const TendersCard = () => {
 
                             <div className="flex flex-col sm:items-end sm:flex-row gap-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-3 items-start gap-3 mt-4 flex-1">
-                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-center justify-start sm:justify-center">
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-center justify-start 
+                                        sm:justify-center">
                                         <h3 className="text-xs text-slate-600">
                                             Tender Value
                                         </h3>
-                                        <div className="font-semibold text-indigo-600">
-                                            ₹{tender.tender_value}
+                                        <div className="text-[15px] font-semibold text-indigo-600">
+                                            {tender.tender_value ? `₹${tender.tender_value}` : "NA"}
                                         </div>
                                     </div>
 
-                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center justify-start sm:justify-center">
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center 
+                                        justify-start sm:justify-center">
                                         <h3 className="text-xs text-slate-600">
-                                            Start Date
+                                            Opening Date
                                         </h3>
-                                        <div className="font-semibold flex sm:flex-col gap-1 items-center justify-center text-green-600">
+                                        <div className="font-semibold flex sm:flex-col gap-1 items-center 
+                                            justify-center text-green-600">
                                             <span className="text-sm">
-                                                {formatDate(tender.start_date)}
+                                                {formatDate(tender.opening_date)}
                                             </span>
                                             <span className="text-[13px]">
-                                                {formatTime(tender.start_date)}
+                                                {formatTime(tender.opening_date)}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center justify-start sm:justify-start">
+                                    <div className="flex sm:flex-col gap-3 sm:gap-1 items-start sm:items-center 
+                                        justify-start sm:justify-start">
                                         <h3 className="text-xs text-slate-600">
-                                            End Date
+                                            Closing Date
                                         </h3>
-                                        <div className="font-semibold flex sm:flex-col gap-1 items-center justify-center text-red-600">
+                                        <div className="font-semibold flex sm:flex-col gap-1 items-center 
+                                            justify-center text-red-600">
                                             <span className="text-sm">
-                                                {formatDate(tender.end_date)}
+                                                {formatDate(tender.closing_date)}
                                             </span>
                                             <span className="text-[13px]">
-                                                {formatTime(tender.end_date)}
+                                                {formatTime(tender.closing_date)}
                                             </span>
                                         </div>
                                     </div>

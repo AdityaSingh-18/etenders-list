@@ -2,8 +2,16 @@ import axios from "axios";
 import { createContext, useContext, useState } from "react";
 
 export type SortFilters = {
-    sortBy: "start_date" | "end_date";
+    sortBy: "opening_date" | "closing_date";
     orderBy: "latest" | "oldest";
+};
+
+export type TenderFilters = {
+    organization: string[];
+    state: string[];
+    minAmount: number;
+    maxAmount: number;
+    dateType: "published" | "opening" | "closing" | "";
 };
 
 type TenderContextType = {
@@ -36,6 +44,9 @@ type TenderContextType = {
     sortFilters: SortFilters;
     setSortFilters: React.Dispatch<React.SetStateAction<SortFilters>>;
 
+    tenderFilters: TenderFilters;
+    setTenderFilters: React.Dispatch<React.SetStateAction<TenderFilters>>;
+
     fetchTenders: (refresh: boolean) => Promise<void>;
 };
 
@@ -56,8 +67,16 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [refresh, setRefresh] = useState<boolean>(false);
 
     const [sortFilters, setSortFilters] = useState<SortFilters>({
-        sortBy: "start_date",
+        sortBy: "opening_date",
         orderBy: "latest",
+    });
+
+    const [tenderFilters, setTenderFilters] = useState<TenderFilters>({
+        organization: [],
+        state: [],
+        minAmount: 0,
+        maxAmount: 100000000000,
+        dateType: "",
     });
 
     const fetchTenders = async (refresh: boolean) => {
@@ -68,8 +87,17 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 axios.get(`http://${window.location.hostname}:3000/api/tenders`, {
                      params: {
                         page: currentPage,
+
                         sortBy: sortFilters.sortBy,
                         orderBy: sortFilters.orderBy,
+
+                        organization: tenderFilters.organization.join(","),
+                        state: tenderFilters.state.join(","),
+
+                        minAmount: tenderFilters.minAmount,
+                        maxAmount: tenderFilters.maxAmount,
+
+                        dateType: tenderFilters.dateType,
                     }
                 }),
                 new Promise(resolve => setTimeout(resolve, 500))
@@ -111,6 +139,8 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
                 setRefresh,
                 sortFilters,
                 setSortFilters,
+                tenderFilters,
+                setTenderFilters,
                 fetchTenders,
             }}
         >

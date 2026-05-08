@@ -23,7 +23,7 @@ export const FilterTenders = () => {
     }, [sortFilters, currentPage]);
 
     const handleSort = (
-    sortBy: "start_date" | "end_date",
+    sortBy: "opening_date" | "closing_date",
     orderBy: "latest" | "oldest"
     ) => {
         setSortFilters({
@@ -34,13 +34,13 @@ export const FilterTenders = () => {
     };
 
     const getSortLabel = () => {
-        if (sortFilters.sortBy === "start_date" && sortFilters.orderBy === "latest") {
+        if (sortFilters.sortBy === "opening_date" && sortFilters.orderBy === "latest") {
             return "Start Date: Latest";
         }
-        if (sortFilters.sortBy === "start_date" && sortFilters.orderBy === "oldest") {
+        if (sortFilters.sortBy === "opening_date" && sortFilters.orderBy === "oldest") {
             return "Start Date: Oldest";
         }
-        if (sortFilters.sortBy === "end_date" && sortFilters.orderBy === "latest") {
+        if (sortFilters.sortBy === "closing_date" && sortFilters.orderBy === "latest") {
             return "End Date: Latest";
         }
         return "End Date: Oldest";
@@ -69,22 +69,22 @@ export const FilterTenders = () => {
                             <p className="text-slate-600 font-semibold pt-2 pb-1 px-1">
                                 Sort By
                             </p>
-                            <button  onClick={() => handleSort("start_date", "latest")} 
+                            <button  onClick={() => handleSort("opening_date", "latest")} 
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
                                 Start Date: Latest
                             </button>
 
-                            <button  onClick={() => handleSort("start_date", "oldest")} 
+                            <button  onClick={() => handleSort("opening_date", "oldest")} 
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
                                 Start Date: Oldest
                             </button>
 
-                            <button  onClick={() => handleSort("end_date", "latest")} 
+                            <button  onClick={() => handleSort("closing_date", "latest")} 
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
                                 End Date: Latest
                             </button>
 
-                            <button  onClick={() => handleSort("end_date", "oldest")}
+                            <button  onClick={() => handleSort("closing_date", "oldest")}
                                 className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
                                 End Date: Oldest
                             </button>

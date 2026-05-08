@@ -96,8 +96,8 @@ interface TenderDetails {
     doc_download_sale_end: string;
     clarification_start: string;
     clarification_end: string;
-    start_date: string;
-    end_date: string;
+    opening_date: string;
+    closing_date: string;
 
     // Authority
     name: string;
@@ -657,12 +657,12 @@ export const TenderDetails = () => {
                                 />
                                 <DateRow
                                     label="Bid Submission Start"
-                                    value={details.start_date}
+                                    value={details.opening_date}
                                     icon={CalendarRange}
                                 />
                                 <DateRow
                                     label="Bid Submission End"
-                                    value={details.end_date}
+                                    value={details.closing_date}
                                     icon={CalendarX}
                                     highlight
                                 />

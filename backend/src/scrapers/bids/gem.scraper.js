@@ -50,11 +50,11 @@ export const scrapeGeMBiddings = async () => {
             title: tender.b_category_name?.[0] || null,
             quantity: tender.b_total_quantity?.[0] || 0,
     
-            start_date: tender.final_start_date_sort?.[0]
+            opening_date: tender.final_start_date_sort?.[0]
                 ? new Date(tender.final_start_date_sort[0])
                 : null,
     
-            end_date: tender.final_end_date_sort?.[0]
+            closing_date: tender.final_end_date_sort?.[0]
                 ? new Date(tender.final_end_date_sort[0])
                 : null,
     

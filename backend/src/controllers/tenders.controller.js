@@ -4,14 +4,20 @@ export const fetchTenders = async (req, reply) => {
     try {
         const {
             page = 1,
-            sortBy = "start_date",
+            sortBy = "opening_date",
             orderBy = "latest",
+            minAmount = 0,
+            maxAmount = 100000000000,
+            dateType = "",
         } = req.query;
 
         const tenders = await getTenders({
             page: Number(page),
             sortBy,
             orderBy,
+            minAmount,
+            maxAmount,
+            dateType,
         });
 
         return reply.send(tenders);

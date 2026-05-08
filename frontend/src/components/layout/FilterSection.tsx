@@ -1,18 +1,14 @@
 import { useState } from "react";
+import { useTender } from "../../context/tenderContext";
+import type { TenderFilters } from "../../context/tenderContext";
 
 const orgOptions = ["Railways", "PWD", "Defence", "Oil", "Municipal"];
 const stateOptions = ["Rajasthan", "Maharashtra", "UP", "Tamil Nadu"];
 
 export const FilterSection = () => {
-    const [filters, setFilters] = useState({
-        organization: [] as string[],
-        state: [] as string[],
-        minAmount: 0,
-        maxAmount: 10000000,
-        dateType: "",
-    });
+    const { tenderFilters, setTenderFilters } = useTender();
 
-    const [tempFilters, setTempFilters] = useState(filters);
+    const [tempFilters, setTempFilters] = useState(tenderFilters);
 
     const [openDialog, setOpenDialog] = useState<"org" | "state" | "amount" | null>(null);
 
@@ -36,28 +32,29 @@ export const FilterSection = () => {
     };
 
     const applyFilters = () => {
-        setFilters(tempFilters);
+        setTenderFilters(tempFilters);
         setOpenDialog(null);
     };
 
     const resetFilters = () => {
-        const reset = {
+        const reset: TenderFilters = {
             organization: [],
             state: [],
             minAmount: 0,
-            maxAmount: 10000000,
+            maxAmount: 100000000000,
             dateType: "",
         };
-        setFilters(reset);
+        setTenderFilters(reset);
         setTempFilters(reset);
     };
 
-    const removeFilter = (type: string, value?: string) => {
-        setFilters(prev => {
+    const removeFilter = (type: string | null, value?: string) => {
+        setTenderFilters(prev => {
             if (type === "organization" || type === "state") {
                 return {
                     ...prev,
-                    [type]: prev[type as "organization" | "state"].filter(v => v !== value),
+                    [type]: prev[type as "organization" | "state"]
+                        .filter(v => v !== value),
                 };
             }
             if (type === "dateType")    return { ...prev, dateType: "" };
@@ -72,11 +69,9 @@ export const FilterSection = () => {
                 Filter By
             </h2>
 
-            {(filters.organization.length > 0 ||
-            filters.state.length > 0 ||
-            filters.dateType ||
-            filters.minAmount > 0 ||
-            filters.maxAmount < 10000000) && (
+            {(tenderFilters.organization.length > 0 || tenderFilters.state.length > 0 ||
+            tenderFilters.dateType || tenderFilters.minAmount > 0 ||
+            tenderFilters.maxAmount < 100000000) && (
                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <p className="text-sm font-medium text-slate-600">Active Filters</p>
@@ -86,7 +81,7 @@ export const FilterSection = () => {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                        {filters.organization.map(item => (
+                        {tenderFilters.organization.map(item => (
                             <span key={item} className="px-2 py-1 text-xs bg-blue-100 text-blue-700 
                                 rounded-full cursor-pointer"
                                 onClick={() => removeFilter("organization", item)}>
@@ -94,7 +89,7 @@ export const FilterSection = () => {
                             </span>
                         ))}
 
-                        {filters.state.map(item => (
+                        {tenderFilters.state.map(item => (
                             <span key={item} className="px-2 py-1 text-xs bg-green-100 text-green-700 
                                 rounded-full cursor-pointer"
                                 onClick={() => removeFilter("state", item)}>
@@ -102,11 +97,11 @@ export const FilterSection = () => {
                             </span>
                         ))}
 
-                        {filters.dateType && (
+                        {tenderFilters.dateType && (
                             <span className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full 
                                 cursor-pointer"
                                 onClick={() => removeFilter("dateType")}>
-                                {filters.dateType} ✕
+                                {tenderFilters.dateType} ✕
                             </span>
                         )}
                     </div>
@@ -117,12 +112,12 @@ export const FilterSection = () => {
                 <label className="text-sm font-medium text-slate-600">
                     Organization
                 </label>
-                <button onClick={() => {setTempFilters(filters); setOpenDialog("org");}}
+                <button onClick={() => {setTempFilters(tenderFilters); setOpenDialog("org");}}
                     className="mt-1 cursor-pointer w-full border border-slate-300 text-slate-700 px-3 py-2 
                         rounded-md text-sm text-left"
                 >
-                    {filters.organization.length > 0
-                        ? `${filters.organization.length} selected`
+                    {tenderFilters.organization.length > 0
+                        ? `${tenderFilters.organization.length} selected`
                         : "Select organizations"}
                 </button>
             </div>
@@ -131,12 +126,12 @@ export const FilterSection = () => {
                 <label className="text-sm font-medium text-slate-600">
                     State
                 </label>
-                <button onClick={() => {setTempFilters(filters); setOpenDialog("state");}}
+                <button onClick={() => {setTempFilters(tenderFilters); setOpenDialog("state");}}
                     className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 
                         rounded-md text-sm text-left"
                 >
-                    {filters.state.length > 0
-                        ? `${filters.state.length} selected`
+                    {tenderFilters.state.length > 0
+                        ? `${tenderFilters.state.length} selected`
                         : "Select states"}
                 </button>
             </div>
@@ -145,11 +140,14 @@ export const FilterSection = () => {
                 <label className="text-sm font-medium text-slate-600">
                     Amount (₹)
                 </label>
-                <button onClick={() => {setTempFilters(filters); setOpenDialog("amount");}}
+                <button onClick={() => {setTempFilters(tenderFilters); setOpenDialog("amount");}}
                     className="mt-1 w-full cursor-pointer border border-slate-300 text-slate-700 px-3 py-2 
                         rounded-md text-sm text-left"
                 >
-                    Enter Amount
+                    {tenderFilters.maxAmount
+                        ? `₹${tenderFilters.minAmount} - ₹${tenderFilters.maxAmount}`
+                        : `₹${tenderFilters.minAmount}+`
+                    }
                 </button>
             </div>
 
@@ -158,16 +156,16 @@ export const FilterSection = () => {
                     Quick Filters
                 </label>
 
-                {["closing", "published", "opened"].map((val, i) => (
+                {(["published", "opening", "closing"] as const).map((val, i) => (
                     <label key={i} className="flex items-center cursor-pointer text-slate-700 gap-2 mb-2">
                         <input
                             type="checkbox"
-                            checked={filters.dateType === val}
+                            checked={tenderFilters.dateType === val}
                             onChange={() =>
-                                setFilters({
-                                    ...filters,
-                                    dateType: filters.dateType === val ? "" : val
-                                })
+                                setTenderFilters((prev) => ({
+                                    ...prev, 
+                                    dateType: prev.dateType === val ? "" : val
+                                }))
                             }
                             className="w-4 h-4 cursor-pointer"
                         />
@@ -180,7 +178,7 @@ export const FilterSection = () => {
             </div>
 
             <div className="flex gap-2">
-                <button onClick={() => setFilters(tempFilters)} className="w-full py-2 bg-blue-600 border-2 
+                <button onClick={() => setTenderFilters(tempFilters)} className="w-full py-2 bg-blue-600 border-2 
                     border-slate-300 font-semibold text-white cursor-pointer rounded-lg text-sm"
                 >
                     Apply
@@ -252,7 +250,9 @@ export const FilterSection = () => {
                                             onChange={(e) =>
                                                 setTempFilters({
                                                     ...tempFilters,
-                                                    minAmount: Number(e.target.value)
+                                                    minAmount: e.target.value
+                                                        ? Number(e.target.value)
+                                                        : 0
                                                 })
                                             }
                                             placeholder="Min"
@@ -265,11 +265,13 @@ export const FilterSection = () => {
                                         </h2>
                                         <input
                                             type="number"
-                                            value={tempFilters.maxAmount}
+                                            value={tempFilters.maxAmount ?? ""}
                                             onChange={(e) =>
                                                 setTempFilters({
                                                     ...tempFilters,
-                                                    maxAmount: Number(e.target.value)
+                                                    maxAmount: e.target.value
+                                                        ? Number(e.target.value)
+                                                        : 100000000000
                                                 })
                                             }
                                             placeholder="Max"

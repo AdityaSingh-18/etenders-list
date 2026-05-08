@@ -60,8 +60,8 @@ export const tenderDetails = async () => {
             doc_download_sale_end TIMESTAMP,
             clarification_start TIMESTAMP,
             clarification_end TIMESTAMP,
-            start_date TIMESTAMP,
-            end_date TIMESTAMP,
+            opening_date TIMESTAMP,
+            closing_date TIMESTAMP,
             
             name TEXT,
             address TEXT,

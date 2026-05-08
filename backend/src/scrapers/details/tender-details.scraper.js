@@ -89,8 +89,8 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
             doc_download_sale_end: parseDate(getValue("Document Download / Sale End Date")),
             clarification_start: parseDate(getValue("Clarification Start Date")),
             clarification_end: parseDate(getValue("Clarification End Date")),
-            start_date: parseDate(getValue("Bid Submission Start Date")),
-            end_date: parseDate(getValue("Bid Submission End Date")),
+            opening_date: parseDate(getValue("Bid Submission Start Date")),
+            closing_date: parseDate(getValue("Bid Submission End Date")),
 
             // Inviting Authority
             name: getValue("Name"),
