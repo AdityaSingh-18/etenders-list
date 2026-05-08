@@ -5,7 +5,7 @@ import {
     parseNumber,
     parseIntSafe,
     parseDate
-} from "../../utils/tenderParser.js";
+} from "../utils/tenderParser.js";
 
 import { search } from "india-pincode-search";
 

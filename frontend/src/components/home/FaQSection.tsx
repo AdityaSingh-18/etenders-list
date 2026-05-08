@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import FaQBackground from "../../assets/FaQBackground.png"
+import FaQBackground from "../../assets/home/FaQBackground.png"
 
 export const FAQSection = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(0);

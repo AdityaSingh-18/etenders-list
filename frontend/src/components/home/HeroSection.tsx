@@ -1,5 +1,5 @@
 import { SearchBar } from "../common/SearchBar";
-import HeroImage from "../../assets/HeroImage.jpg";
+import HeroImage from "../../assets/home/HeroImage.jpg";
 
 export const HeroSection = () => {
     return (

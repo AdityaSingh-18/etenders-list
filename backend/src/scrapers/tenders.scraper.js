@@ -1,8 +1,9 @@
 import { chromium } from "playwright";
 import * as cheerio from "cheerio";
-import { scrapeTenderDetails } from "../../details/tender-details.scraper.js";
+import { scrapeTenderDetails } from "./tender-details.scraper.js";
 
-export const scrapeDefenceTenders = async () => {
+export const scrapeTenders = async (tendersInfo) => {
+    const { url, baseUrl, source } = tendersInfo;
     // launch headless chromium browser instance
     const browser = await chromium.launch({
         headless: true,
@@ -16,7 +17,7 @@ export const scrapeDefenceTenders = async () => {
     const page = await context.newPage();
 
     // wait for page to render
-    await page.goto("https://defproc.gov.in/nicgep/app", {
+    await page.goto(`${url}`, {
         waitUntil: "networkidle",
         timeout: 60000
     });
@@ -35,17 +36,17 @@ export const scrapeDefenceTenders = async () => {
         const href = $(cols[0]).find("a").attr("href") || "";
 
         if (href) {
-            const detail_url = `https://defproc.gov.in${href}`;
+            const detail_url = `${baseUrl}${href}`;
             const detailPage = await context.newPage();
 
-            const tender_details = await scrapeTenderDetails(detailPage, detail_url, "Defence");
+            const tender_details = await scrapeTenderDetails(detailPage, detail_url, source);
             await detailPage.close();
 
             if (tender_details) {
                 tenders.push(tender_details);
             }
 
-            await page.goto("https://defproc.gov.in/nicgep/app", {
+            await page.goto(`${url}`, {
                 waitUntil: "networkidle",
                 timeout: 60000
             });
