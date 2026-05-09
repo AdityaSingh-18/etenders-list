@@ -5,6 +5,7 @@ import type { Tender } from "../../context/tenderContext";
 import { LatestTendersTop } from "../tenders/LatestTendersTop";
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { SearchX } from "lucide-react";
 
 export const TendersSection = () => {
 
@@ -65,20 +66,41 @@ export const TendersSection = () => {
 
                 <div className="shadow bg-white border-t-4 md:border-t-6 border-blue-400 rounded-3xl 
                     shadow-slate-300 md:mx-4 p-4 md:px-6 lg:px-8">
-                    <LatestTendersTop />
-
                     {loadingLatestTenders ? (
-                        <p className="text-center text-slate-500 py-10">
-                            Loading latest tenders...
-                        </p>
-                    ) : latestTenders.length === 0 ? (
-                        <p className="text-center text-slate-500 py-10">
-                            No latest tenders found.
-                        </p>
-                    ) : (
-                        <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <TendersCard tenders={latestTenders} />
+                        <div className="max-w-7xl mx-auto flex flex-col justify-center items-center text-center py-16">
+                            <div className="size-12 rounded-full border-4 border-blue-100 border-t-blue-500 animate-spin mb-2" />
+
+                            <h3 className="text-xl md:text-2xl font-bold text-slate-700 py-2">
+                                Loading latest tenders
+                            </h3>
+
+                            <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
+                                Checking for the most recent tender opportunities.
+                            </p>
                         </div>
+                    ) : latestTenders.length === 0 ? (
+                        <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
+                            text-center py-16">
+                            <div className="flex items-center justify-center size-16 rounded-full 
+                                bg-blue-50 border border-blue-100 mb-2">
+                                <SearchX className="size-8 text-blue-500" />
+                            </div>
+
+                            <h3 className="text-xl md:text-2xl font-bold text-slate-700 py-2">
+                                No latest tenders found
+                            </h3>
+
+                            <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
+                                We couldn't find any latest tenders right now. Please check back later.
+                            </p>
+                        </div>
+                    ) : (
+                        <>
+                            <LatestTendersTop />
+                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <TendersCard tenders={latestTenders} />
+                            </div>
+                        </>
                     )}
                 </div>
             </div>
