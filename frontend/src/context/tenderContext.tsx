@@ -1,6 +1,20 @@
 import axios from "axios";
 import { createContext, useContext, useState } from "react";
 
+export type Tender = {
+    id: number;
+    tender_type: string | null;
+    source: string;
+    tender_id: string;
+    title: string;
+    reference_number: string;
+    tender_value: number | null;
+    opening_date: string | null;
+    closing_date: string | null;
+    product_category: string | null;
+    state: string | null;
+};
+
 export type SortFilters = {
     sortBy: "opening_date" | "closing_date";
     orderBy: "latest" | "oldest";
@@ -18,8 +32,8 @@ type TenderContextType = {
     sidebarOpen: boolean;
     setSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
 
-    tenders: any[];
-    setTenders: React.Dispatch<React.SetStateAction<any[]>>;
+    tenders: Tender[];
+    setTenders: React.Dispatch<React.SetStateAction<Tender[]>>;
 
     openDialog: "org" | "state" | "amount" | null;
     setOpenDialog: React.Dispatch<React.SetStateAction<"org" | "state" | "amount" | null>>;
@@ -53,7 +67,7 @@ const TenderContext = createContext<TenderContextType | undefined>(undefined);
 export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
     const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
 
-    const [tenders, setTenders] = useState<any[]>([]);
+    const [tenders, setTenders] = useState<Tender[]>([]);
 
     const [openDialog, setOpenDialog] = useState<"org" | "state" | "amount" | null>(null);
 

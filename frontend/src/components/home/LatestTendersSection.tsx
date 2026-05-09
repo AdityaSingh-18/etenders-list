@@ -1,11 +1,41 @@
-import { FaArrowRightLong } from "react-icons/fa6";
-import { LatestTendersTop } from "../tenders/LatestTendersTop";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import type { Tender } from "../../context/tenderContext";
+import { LatestTendersTop } from "../tenders/LatestTendersTop";
 import { TendersCard } from "../tenders/TendersCard";
+import { FaArrowRightLong } from "react-icons/fa6";
 
 export const TendersSection = () => {
 
     const navigate = useNavigate();
+
+    const [latestTenders, setLatestTenders] = useState<Tender[]>([]);
+    const [loadingLatestTenders, setLoadingLatestTenders] = useState<boolean>(true);
+
+    useEffect(() => {
+        const fetchLatestTenders = async () => {
+            try {
+                setLoadingLatestTenders(true);
+
+                const res = await axios.get(
+                    `http://${window.location.hostname}:3000/api/tenders/latest`
+                );
+
+                setLatestTenders(res.data.data ?? []);
+            } 
+            catch (err) {
+                console.error("Failed to fetch latest tenders", err);
+                setLatestTenders([]);
+            } 
+            finally {
+                setLoadingLatestTenders(false);
+            }
+        };
+
+        fetchLatestTenders();
+    }, []);
+
     return (
         <section className="flex-1 min-h-screen bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 md:py-6">
             <div className="max-w-7xl mx-auto">
@@ -21,12 +51,14 @@ export const TendersSection = () => {
                         <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
+
                         <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
                             items-center gap-1 group text-indigo-500 font-semibold text-sm md:text-lg 
-                            cursor-pointer hover:underline  hover:text-indigo-600">
+                            cursor-pointer hover:underline hover:text-indigo-600"
+                        >
                             View All
                             <FaArrowRightLong className="size-4 md:size-5 group-hover:translate-x-1 
-                                transition-all duration-200"/>
+                                transition-all duration-200" />
                         </button>
                     </div>
                 </div>
@@ -34,9 +66,20 @@ export const TendersSection = () => {
                 <div className="shadow bg-white border-t-4 md:border-t-6 border-blue-400 rounded-3xl 
                     shadow-slate-300 md:mx-4 p-4 md:px-6 lg:px-8">
                     <LatestTendersTop />
-                    <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <TendersCard />
-                    </div>
+
+                    {loadingLatestTenders ? (
+                        <p className="text-center text-slate-500 py-10">
+                            Loading latest tenders...
+                        </p>
+                    ) : latestTenders.length === 0 ? (
+                        <p className="text-center text-slate-500 py-10">
+                            No latest tenders found.
+                        </p>
+                    ) : (
+                        <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <TendersCard tenders={latestTenders} />
+                        </div>
+                    )}
                 </div>
             </div>
         </section>

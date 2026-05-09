@@ -1,4 +1,9 @@
-import { getTenders } from "../services/tenders.service.js";
+import { 
+    getTenders,
+    getLatestTenders, 
+    getClosingTodayTenders, 
+    getTenderDetails 
+} from "../services/tenders.service.js";
 
 export const fetchTenders = async (req, reply) => {
     try {
@@ -31,15 +36,13 @@ export const fetchTenders = async (req, reply) => {
                 ? state.split(",")
                 : [],
 
-            minAmount:
-                minAmount !== null
-                    ? Number(minAmount)
-                    : null,
+            minAmount: minAmount !== null
+                ? Number(minAmount)
+                : null,
 
-            maxAmount:
-                maxAmount !== null
-                    ? Number(maxAmount)
-                    : null,
+            maxAmount: maxAmount !== null
+                ? Number(maxAmount)
+                : null,
 
             dateType,
         });
@@ -49,5 +52,54 @@ export const fetchTenders = async (req, reply) => {
     catch (err) {
         req.log.error(err);
         return reply.status(500).send({ error: "Failed to fetch tenders" });
+    }
+};
+
+
+export const fetchLatestTenders = async (req, reply) => {
+    try {
+        const tenders = await getLatestTenders();
+
+        return reply.send({ data: tenders});
+    } 
+    catch (err) {
+        req.log.error(err);
+        return reply.status(500).send({ error: "Failed to fetch latest tenders" });
+    }
+};
+
+
+export const fetchClosingTodayTenders = async (req, reply) => {
+    try {
+        const tenders = await getClosingTodayTenders();
+
+        return reply.send({ data: tenders });
+    } 
+    catch (err) {
+        req.log.error(err);
+        return reply.status(500).send({ error: "Failed to fetch closing today tenders" });
+    }
+};
+
+
+export const fetchTenderDetails = async (req, reply) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!id) {
+            return reply.status(400).send({ error: "Invalid tender id" });
+        }
+
+        const tender = await getTenderDetails(id);
+
+        if (!tender) {
+            return reply.status(404).send({ error: "Tender not found" });
+        }
+
+        return reply.send(tender);
+    } 
+    catch (err) {
+        req.log.error(err);
+        return reply.status(500).send({ error: "Failed to fetch tender details" });
     }
 };

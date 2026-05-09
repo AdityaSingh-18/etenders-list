@@ -1,13 +1,15 @@
 import { Copy, CopyCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import type { Tender } from "../../context/tenderContext";
 import { formatDate, formatTime } from "../../utils/formatDateAndTime";
 import { formatCurrency } from "../../utils/formatCurrency";
-import { useTender } from "../../context/tenderContext";
 
-export const TendersCard = () => {    
-    const { tenders } = useTender();
+type TendersCardProps = {
+    tenders: Tender[];
+};
 
+export const TendersCard = ({ tenders }: TendersCardProps) => {
     const [copying, setCopying] = useState<string | null>(null);
 
     const navigate = useNavigate();

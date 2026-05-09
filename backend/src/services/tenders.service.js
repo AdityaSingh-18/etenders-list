@@ -333,3 +333,40 @@ export const getTenderDetails = async (id) => {
         throw new Error("Failed to fetch tender details");
     }
 };
+
+// tenders info for latest tenders section
+export const getLatestTenders = async () => {
+    try {
+        const res = await pool.query(`
+            SELECT *
+            FROM tenders
+            ORDER BY id DESC
+            LIMIT 20
+        `);
+
+        return res.rows;
+    } 
+    catch (err) {
+        console.error(err.message);
+        throw new Error("Failed to fetch latest tenders");
+    }
+};
+
+// tenders whoose closing date is today
+export const getClosingTodayTenders = async () => {
+    try {
+        const res = await pool.query(`
+            SELECT *
+            FROM tenders
+            WHERE closing_date::date = CURRENT_DATE
+            ORDER BY closing_date ASC
+            LIMIT 20
+        `);
+
+        return res.rows;
+    } 
+    catch (err) {
+        console.error(err.message);
+        throw new Error("Failed to fetch closing today tenders");
+    }
+};

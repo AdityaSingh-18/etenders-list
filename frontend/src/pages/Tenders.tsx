@@ -1,21 +1,21 @@
-import { Pagination } from "../components/tenders/Pagination";
+import { useEffect } from "react";
+import { useTender } from "../context/tenderContext";
 import { Header } from "../components/common/Header";
-import { Footer } from "../components/common/Footer";
 import { FilterSection } from "../components/tenders/FilterSection";
+import { SearchBar } from "../components/common/SearchBar";
+import { FilterTenders } from "../components/tenders/FilterTenders";
+import { TendersCard } from "../components/tenders/TendersCard";
+import { Pagination } from "../components/tenders/Pagination";
 import { SideBar } from "../components/common/SideBar";
 import { BlurEffect } from "../components/ui/BlurEffect";
-import { TendersCard } from "../components/tenders/TendersCard";
-import { FilterTenders } from "../components/tenders/FilterTenders";
-import { SearchBar } from "../components/common/SearchBar";
-import { useTender } from "../context/tenderContext";
-import { useEffect } from "react";
+import { Footer } from "../components/common/Footer";
 
 export const Tenders = () => {
-    const { tenders, fetchTenders } = useTender();
+    const { tenders, fetchTenders, loading } = useTender();
 
     useEffect(() => {
         fetchTenders(false);
-    },[])
+    }, []);
 
     return (
         <div className="flex flex-col">
@@ -31,24 +31,30 @@ export const Tenders = () => {
 
                     <div className="flex-1 px-4 border-b-2 border-slate-200">
                         <div className="min-h-[65vh]">
-                            {tenders.length > 0 
-                                ? 
-                                    <>
-                                        <FilterTenders />
-                                        <article className="grid grid-rows gap-4">
-                                            <TendersCard />
-                                        </article>
-                                    </>
-                                : <div className="min-h-[60vh] text-2xl text-slate-600 font-semibold flex 
-                                    justify-center items-center">
-                                        No Tenders Found
-                                  </div>
-                            }
+                            {loading ? (
+                                <div className="min-h-[60vh] text-2xl text-slate-600 font-semibold flex justify-center items-center">
+                                    Loading tenders...
+                                </div>
+                            ) : tenders.length > 0 ? (
+                                <>
+                                    <FilterTenders />
+
+                                    <article className="grid grid-rows gap-4">
+                                        <TendersCard tenders={tenders} />
+                                    </article>
+                                </>
+                            ) : (
+                                <div className="min-h-[60vh] text-2xl text-slate-600 font-semibold flex justify-center items-center">
+                                    No Tenders Found
+                                </div>
+                            )}
                         </div>
-                        {tenders.length > 0 ? <Pagination /> : ""}
+
+                        {!loading && tenders.length > 0 && <Pagination />}
                     </div>
                 </div>
             </main>
+
             <SideBar />
             <BlurEffect />
             <Footer />

@@ -1,9 +1,36 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import type { Tender } from "../../context/tenderContext"
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
+import axios from "axios";
 
 export const ClosingTodaySection = () => {
-    const navigate = useNavigate();   
+    const navigate = useNavigate();  
+    
+    const [closingTenders, setClosingTenders] = useState<Tender[]>([]);
+    const [loadingClosingTenders, setLoadingClosingTenders] = useState<boolean>(true);
+
+    useEffect(() => {
+        const fetchClosingTodayTenders = async () => {
+            try {
+                setLoadingClosingTenders(true);
+
+                const res = await axios.get(`http://${window.location.hostname}/api/tenders/closing-today`);
+
+                setClosingTenders(res.data.data ?? []);
+            } 
+            catch (err) {
+                console.error("Failed to fetch closing today tenders", err);
+                setClosingTenders([]);
+            } 
+            finally {
+                setLoadingClosingTenders(false);
+            }
+        };
+
+        fetchClosingTodayTenders();
+    }, []);
     
     return (
         <section>
@@ -35,13 +62,22 @@ export const ClosingTodaySection = () => {
 
                     <div className="shadow bg-white border-t-4 md:border-t-6 border-orange-500 rounded-3xl 
                         shadow-slate-300 md:mx-4 p-4 md:p-6 lg:p-8">
-                        <div className="h-screen max-w-7xl overflow-y-scroll mx-auto grid grid-cols-1 
-                            lg:grid-cols-2 gap-4">
-                            <TendersCard />
-                        </div>
+                        {loadingClosingTenders ? (
+                            <p className="text-center text-slate-500 py-10">
+                                Loading closing today tenders...
+                            </p>
+                        ) : closingTenders.length === 0 ? (
+                            <p className="text-center text-slate-500 py-10">
+                                No tenders are closing today.
+                            </p>
+                        ) : (
+                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                <TendersCard tenders={closingTenders} />
+                            </div>
+                        )}
                     </div>
                 </div>
-            </div>`
+            </div>
         </section>
     );
 };

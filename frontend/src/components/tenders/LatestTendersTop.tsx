@@ -8,7 +8,7 @@ export const LatestTendersTop = () => {
     return (
         <div className="flex justify-between items-between gap-3 text-lg px-2 md:px-4 pb-4">
             <h2 className="md:text-xl text-slate-600 font-semibold">
-                Showing{" "}<span className="text-indigo-500">10</span>{" "}latest tenders
+                Showing{" "}<span className="text-indigo-500">20</span>{" "}latest tenders
             </h2>
 
             <div className="flex justify-between items-center gap-3">
