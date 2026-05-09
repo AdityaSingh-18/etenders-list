@@ -14,7 +14,7 @@ export const LatestTendersTop = ({
 }: LatestTendersTopProps) => {
     
     const handleRefresh = () => {
-        if (refreshing) return;
+        if (refreshing)     return;
         onRefresh?.();
     };
 
@@ -35,16 +35,21 @@ export const LatestTendersTop = ({
                     disabled={refreshing}
                     className={`hidden sm:flex justify-center items-center gap-1 group transition-all 
                     duration-200 font-semibold text-base cursor-pointer text-green-600 
-                    ${refreshing ? "cursor-not-allowed opacity-75" : `active:scale-95`}`}>
+                    ${refreshing ? "cursor-not-allowed" : `active:scale-95`}`}>
                     Refresh
                     <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
                 </button>
             </div>
-            <RefreshCcw 
-                onClick={() => handleRefresh()} 
-                className={`cursor-pointer text-green-600 sm:hidden size-5 
-                ${refreshing ? "animate-spin cursor-not-allowed" : ``}`} 
-            />
+            <button
+                type="button"
+                onClick={() => handleRefresh()}
+                disabled={refreshing}
+                aria-label="Refresh latest tenders"
+                className={`sm:hidden text-green-600 
+                    ${refreshing ? "cursor-not-allowed" : "cursor-pointer"}`}
+            >
+                <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
+            </button>
         </div>
     )
 }

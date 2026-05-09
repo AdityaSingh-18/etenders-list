@@ -206,7 +206,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         </h3>
 
                                         <p className="mt-1 flex flex-wrap items-center gap-1 text-sm font-semibold 
-                                            text-red-600 sm:block">
+                                            text-red-500 sm:block">
                                             <span>
                                                 {formatDate(tender.closing_date)}
                                             </span>

@@ -12,23 +12,31 @@ export const TendersSection = () => {
 
     const [latestTenders, setLatestTenders] = useState<Tender[]>([]);
     const [loadingLatestTenders, setLoadingLatestTenders] = useState<boolean>(true);
+    const [refreshingLatestTenders, setRefreshingLatestTenders] = useState<boolean>(true);
+
+    const fetchLatestTenders = async (refresh = false) => {
+        try {
+            if (refresh) {
+                setRefreshingLatestTenders(true);
+            } else {
+                setLoadingLatestTenders(true);
+            }
+
+            const data = await getLatestTenders();
+
+            setLatestTenders(data.data ?? []);
+        } 
+        catch (err) {
+            console.error("Failed to fetch latest tenders", err);
+            setLatestTenders([]);
+        } 
+        finally {
+            setLoadingLatestTenders(false);
+            setRefreshingLatestTenders(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchLatestTenders = async () => {
-            try {
-                setLoadingLatestTenders(true);
-                const data = await getLatestTenders();
-                setLatestTenders(data.data ?? []);
-            } 
-            catch (err) {
-                console.error("Failed to fetch latest tenders", err);
-                setLatestTenders([]);
-            } 
-            finally {
-                setLoadingLatestTenders(false);
-            }
-        };
-
         fetchLatestTenders();
     }, []);
 
@@ -93,7 +101,11 @@ export const TendersSection = () => {
                         </div>
                     ) : (
                         <>
-                            <LatestTendersTop tenders={latestTenders} />
+                            <LatestTendersTop
+                                tenders={latestTenders}
+                                refreshing={refreshingLatestTenders}
+                                onRefresh={() => fetchLatestTenders(true)}
+                            />
                             <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
                                 lg:grid-cols-2 gap-4">
                                 <TendersCard tenders={latestTenders} />
