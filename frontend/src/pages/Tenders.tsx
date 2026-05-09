@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useTenderStore } from "../store/useTenderStore";
 import { Header } from "../components/common/Header";
 import { FilterSection } from "../components/tenders/filters/FilterSection";
-import { SimpleSkeleton } from "../components/skeletons/SimpleSkeleton";
+import { SimpleSkeleton } from "../components/skeletons/TendersSkeleton";
 import { SearchBar } from "../components/common/SearchBar";
 import { SortTenders } from "../components/tenders/SortTenders";
 import { TendersCard } from "../components/tenders/TendersCard";

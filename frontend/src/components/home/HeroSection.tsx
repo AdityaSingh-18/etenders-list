@@ -45,6 +45,8 @@ export const HeroSection = () => {
                         <img
                             src={HeroImage}
                             alt="Tender Image"
+                            loading="eager"
+                            fetchPriority="high"
                             className="w-full h-auto rounded-2xl object-cover"
                         />
                     </div>
