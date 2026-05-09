@@ -4,6 +4,7 @@ import type { Tender } from "../../context/tenderContext"
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
 import axios from "axios";
+import { CalendarX } from "lucide-react";
 
 export const ClosingTodaySection = () => {
     const navigate = useNavigate();  
@@ -62,19 +63,43 @@ export const ClosingTodaySection = () => {
 
                     <div className="shadow bg-white border-t-4 md:border-t-6 border-orange-500 rounded-3xl 
                         shadow-slate-300 md:mx-4 p-4 md:p-6 lg:p-8">
-                        {loadingClosingTenders ? (
-                            <p className="text-center text-slate-500 py-10">
-                                Loading closing today tenders...
-                            </p>
-                        ) : closingTenders.length === 0 ? (
-                            <p className="text-center text-slate-500 py-10">
-                                No tenders are closing today.
-                            </p>
-                        ) : (
-                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
+                            lg:grid-cols-2 gap-4">
+                            {loadingClosingTenders ? (
+                                <div className="lg:col-span-2 h-full flex flex-col justify-center items-center 
+                                    text-center py-16">
+                                    <div className="size-12 rounded-full border-4 border-orange-200 
+                                        border-t-orange-500 animate-spin mb-5" />
+                                    
+                                    <h3 className="text-xl md:text-2xl font-bold text-slate-800">
+                                        Finding tenders closing today
+                                    </h3>
+
+                                    <p className="mt-2 max-w-md text-sm md:text-base text-slate-500 leading-relaxed">
+                                        Please wait while we fetch the latest tenders that are closing today.
+                                    </p>
+                                </div>
+                            ) : closingTenders.length === 0 ? (
+                                <div className="lg:col-span-2 h-full flex flex-col justify-center items-center 
+                                    text-center py-16">
+                                    <div className="size-16 rounded-full bg-orange-50 border border-orange-100 
+                                        flex items-center justify-center mb-5">
+                                        <CalendarX className="size-8 text-orange-500" />
+                                    </div>
+
+                                    <h3 className="text-xl md:text-2xl font-bold text-slate-800">
+                                        No tenders closing today
+                                    </h3>
+
+                                    <p className="mt-2 max-w-md text-sm md:text-base text-slate-500 leading-relaxed">
+                                        There are currently no tenders with today's closing date. Please check 
+                                        back later.
+                                    </p>
+                                </div>
+                            ) : (
                                 <TendersCard tenders={closingTenders} />
-                            </div>
-                        )}
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
