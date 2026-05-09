@@ -36,22 +36,22 @@ export const Footer = () => {
                             Name
                         </span>
                     </div>
-                    <p className="font-[ui-system] text-[17px] leading-relaxed text-slate-300">
+                    <p className="teading-relaxed text-slate-200">
                         Discover and explore the latest government and private tenders across India.
                         Built to simplify tender search and tracking.
                     </p>
                 </div>
 
                 <div className="lg:col-span-2">
-                    <h3 className="text-xl font-serif text-slate-100 font-semibold mb-6">
+                    <h3 className="text-xl font-serif text-white font-semibold mb-6">
                         <span className="border-b-3 pr-10 py-1.5 border-b-orange-600">
                             Quick Links
                         </span>
                     </h3>
 
-                    <ul className="space-y-3 text-slate-300 tracking-wide">
-                        {navItems.map((items, i) =>
-                            <li key={i} className="flex">
+                    <ul className="space-y-3 text-slate-200 tracking-wide">
+                        {navItems.map((items) =>
+                            <li key={items.name} className="flex">
                                 <a onClick={() => navigate(items.path)} className="cursor-pointer hover:underline
                                     hover:text-blue-500 hover:translate-x-1 transition-transform duration-300">
                                     {items.name}
@@ -62,15 +62,15 @@ export const Footer = () => {
                 </div>
 
                 <div className="lg:col-span-2">
-                    <h3 className="text-xl font-serif text-slate-100 font-semibold mb-6">
+                    <h3 className="text-xl font-serif text-white font-semibold mb-6">
                         <span className="border-b-3 pr-10 py-1.5 border-b-orange-600">
                             Categories
                         </span>
                     </h3>
 
-                    <ul className="space-y-3 text-slate-300 tracking-wide">
-                        {categoryList.map((v, i) => 
-                            <li key={i} className="flex">
+                    <ul className="space-y-3 text-slate-200 tracking-wide">
+                        {categoryList.map((v) => 
+                            <li key={v.name} className="flex">
                                 <a className="cursor-pointer hover:text-blue-500 hover:translate-x-1 
                                     transition-transform duration-300 hover:underline">
                                     {v.name}
@@ -81,12 +81,12 @@ export const Footer = () => {
                 </div>
 
                 <div className="lg:col-span-2">
-                    <h3 className="text-xl font-serif text-slate-100 font-semibold mb-6">
+                    <h3 className="text-xl font-serif text-white font-semibold mb-6">
                         <span className="border-b-3 pr-10 py-1.5 border-b-orange-600">
                             Contact Us
                         </span>
                     </h3>
-                    <ul className="space-y-3 text-slate-300 tracking-wide">
+                    <ul className="space-y-3 text-slate-200 tracking-wide">
                         <li>
                             Email:{" "} 
                             <span className="cursor-pointer hover:text-blue-500 hover:underline">
@@ -106,7 +106,7 @@ export const Footer = () => {
             <div className="border-t-2 border-slate-700 m-6 md:mt-10" />
 
             <div className="flex flex-col sm:flex-row justify-between font-serif items-center text-sm 
-                text-slate-400 gap-4 px-4 md:px-8 lg:px-12">
+                text-slate-300 gap-4 px-4 md:px-8 lg:px-12">
                 <p>
                     © {new Date().getFullYear()} Name. All rights reserved.
                 </p>

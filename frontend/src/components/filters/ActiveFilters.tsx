@@ -1,0 +1,108 @@
+import { X } from "lucide-react";
+import type { TenderFilters } from "../../context/tenderContext";
+import type { RemovableFilterType } from "./filterConfig";
+
+type ActiveFiltersProps = {
+    filters: TenderFilters;
+    onClearAll: () => void;
+    onRemove: (type: RemovableFilterType, value?: string) => void;
+};
+
+export const ActiveFilters = ({
+    filters,
+    onClearAll,
+    onRemove,
+}: ActiveFiltersProps) => {
+    const hasActiveFilters =
+        filters.organization.length > 0 ||
+        filters.state.length > 0 ||
+        filters.dateType ||
+        filters.minAmount !== null ||
+        filters.maxAmount !== null;
+
+    if (!hasActiveFilters) return null;
+
+    return (
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+            <div className="mb-2 flex items-center justify-between">
+                <p className="text-sm font-semibold text-slate-700">
+                    Active Filters
+                </p>
+
+                <button
+                    type="button"
+                    onClick={onClearAll}
+                    className="flex cursor-pointer items-center rounded-lg bg-red-50 px-2 py-1 
+                        text-[11px] font-semibold text-red-500 transition-colors hover:bg-red-100"
+                >
+                    Clear All
+                    <X size={12} />
+                </button>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+                {filters.organization.map((item) => (
+                    <button
+                        key={item}
+                        type="button"
+                        onClick={() => onRemove("organization", item)}
+                        className="flex cursor-pointer items-center gap-1 rounded-lg bg-blue-50 px-2 py-1.5 
+                            text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+                    >
+                        {item}
+                        <X size={14} />
+                    </button>
+                ))}
+
+                {filters.state.map((item) => (
+                    <button
+                        key={item}
+                        type="button"
+                        onClick={() => onRemove("state", item)}
+                        className="flex cursor-pointer items-center gap-1 rounded-lg bg-green-50 px-2 py-1.5 
+                            text-xs font-semibold text-green-600 transition-colors hover:bg-green-100"
+                    >
+                        {item}
+                        <X size={14} />
+                    </button>
+                ))}
+
+                {filters.dateType && (
+                    <button
+                        type="button"
+                        onClick={() => onRemove("dateType")}
+                        className="flex cursor-pointer items-center gap-1 rounded-lg bg-purple-50 px-2 py-1.5 
+                            text-xs font-semibold text-purple-600 transition-colors hover:bg-purple-100"
+                    >
+                        {filters.dateType} today
+                        <X size={14} />
+                    </button>
+                )}
+
+                {filters.minAmount !== null && (
+                    <button
+                        type="button"
+                        onClick={() => onRemove("minAmount")}
+                        className="flex cursor-pointer items-center gap-1 rounded-lg bg-orange-50 px-2 py-1.5 
+                            text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-100"
+                    >
+                        Min ₹{filters.minAmount}
+                        <X size={14} />
+                    </button>
+                )}
+
+                {filters.maxAmount !== null && (
+                    <button
+                        type="button"
+                        onClick={() => onRemove("maxAmount")}
+                        className="flex cursor-pointer items-center gap-1 rounded-lg bg-orange-50 px-2 py-1.5 
+                            text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-100"
+                    >
+                        Max ₹{filters.maxAmount}
+                        <X size={14} />
+                    </button>
+                )}
+            </div>
+        </div>
+    );
+};

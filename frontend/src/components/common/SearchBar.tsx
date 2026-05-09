@@ -4,7 +4,7 @@ export const SearchBar = () => {
     return (
         <>
             <div className="flex bg-white items-center border border-slate-200 rounded-4xl shadow-lg px-2 py-1">
-                <div className="relative flex-1">
+                <div className="relative flex-1 z-0">
                     <input type="text" placeholder="Search Tender ID, organization, category..."
                         className="w-full pl-10 py-1 md:py-2 md:text-lg rounded-xl outline-none 
                             text-slate-700 placeholder-slate-400"
