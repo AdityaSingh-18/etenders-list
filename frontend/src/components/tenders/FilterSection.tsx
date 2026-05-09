@@ -163,7 +163,7 @@ export const FilterSection = () => {
                 tenderFilters.maxAmount !== null) && (
                 <div>
                     <div className="flex justify-between items-center mb-2">
-                        <p className="text-sm font-medium text-slate-600">
+                        <p className="text-sm font-semibold text-slate-600">
                             Active Filters
                         </p>
 
@@ -218,7 +218,7 @@ export const FilterSection = () => {
             )}
 
             <div>
-                <label className="text-sm font-medium text-slate-600">
+                <label className="text-sm font-semibold text-slate-600">
                     Organization
                 </label>
 
@@ -235,7 +235,7 @@ export const FilterSection = () => {
             </div>
 
             <div>
-                <label className="text-sm font-medium text-slate-600">
+                <label className="text-sm font-semibold text-slate-600">
                     State
                 </label>
 
@@ -252,7 +252,7 @@ export const FilterSection = () => {
             </div>
 
             <div>
-                <label className="text-sm font-medium text-slate-600">
+                <label className="text-sm font-semibold text-slate-600">
                     Amount (₹)
                 </label>
 
@@ -272,7 +272,7 @@ export const FilterSection = () => {
             </div>
 
             <div>
-                <label className="text-sm font-medium text-slate-600 mb-2 block">
+                <label className="text-sm font-semibold text-slate-600 mb-2 block">
                     Quick Filters
                 </label>
 

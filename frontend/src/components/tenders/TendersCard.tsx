@@ -29,11 +29,11 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
     };
 
     const getTenderClosingDays = (endDate: string) => {
-        const diffInDays = Math.ceil(
+        const closingDays = Math.ceil(
             (new Date(endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
         );
 
-        return Math.max(0, diffInDays);
+        return Math.max(0, closingDays);
     };
 
     const getClosingColor = (days: number) => {
@@ -51,7 +51,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                 const refCopyKey = `reference-${tender.id}`;
 
                 return (
-                    <article key={tender.id} className="group
+                    <article key={tender.id} className="group flex h-full flex-col
                         rounded-2xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-200"
                     >
                         <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 
@@ -69,27 +69,25 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             </div>
 
                             <div className="shrink-0 text-center">
-                                <p className="text-xs font-medium text-slate-500">
+                                <p className="text-xs font-semibold text-slate-500">
                                     Closes In
                                 </p>
 
-                                <p
-                                    className={`flex items-end justify-center gap-1 font-semibold ${getClosingColor(
-                                        closingInDays
-                                    )}`}
+                                <p className={`flex items-end justify-center gap-1 font-semibold 
+                                    ${getClosingColor(closingInDays)}`}
                                 >
                                     <span className="text-3xl leading-none">
                                         {closingInDays}
                                     </span>
 
-                                    <span className="mb-1 text-xs font-medium">
+                                    <span className="mb-1 text-xs font-semibold">
                                         days
                                     </span>
                                 </p>
                             </div>
                         </div>
 
-                        <div className="space-y-4 px-3 pt-4">
+                        <div className="flex flex-1 flex-col space-y-4 px-3 pt-4">
                             <div>
                                 <p className="pb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
                                     Title
@@ -103,7 +101,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
 
                             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div className="space-y-1">
-                                    <p className="px-2 text-xs font-medium text-slate-600">
+                                    <p className="px-2 text-xs font-semibold text-slate-600">
                                         Tender ID
                                     </p>
 
@@ -115,7 +113,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
 
                                         <button onClick={() => handleCopy(tender.tender_id, tenderIdCopyKey)}
                                             className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md 
-                                            px-2 py-1 text-xs font-medium text-slate-500 transition-colors 
+                                            px-2 py-1 text-xs font-semibold text-slate-500 transition-colors 
                                             hover:text-indigo-600"
                                             aria-label="Copy tender ID"
                                         >
@@ -135,7 +133,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </div>
 
                                 <div className="space-y-1">
-                                    <p className="px-2 text-xs font-medium text-slate-600">
+                                    <p className="px-2 text-xs font-semibold text-slate-600">
                                         Reference Number
                                     </p>
 
@@ -145,9 +143,9 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                             {tender.reference_number}
                                         </p>
 
-                                        <button onClick={() => handleCopy(tender.reference_number,refCopyKey)}
+                                        <button onClick={() => handleCopy(tender.reference_number, refCopyKey)}
                                             className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md 
-                                            px-2 py-1 text-xs font-medium text-slate-500 transition-colors 
+                                            px-2 py-1 text-xs font-semibold text-slate-500 transition-colors 
                                             hover:text-indigo-600"
                                             aria-label="Copy Reference number"
                                         >
@@ -170,7 +168,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4">
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
-                                        <h3 className="text-xs font-medium text-slate-00">
+                                        <h3 className="text-xs font-semibold text-slate-600">
                                             Tender Value
                                         </h3>
 
@@ -215,7 +213,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-end">
+                            <div className="mt-auto flex items-center justify-end pt-2">
                                 <button
                                     onClick={() => navigate(`/tender/${tender.id}`)}
                                     className="w-full cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 

@@ -20,7 +20,7 @@ export const Footer = () => {
     ];
 
     const categoryList: Category[] = [
-        { name: "Contruction" },
+        { name: "Construction" },
         { name: "IT" },
         { name: "Electrical" },
         { name: "Healthcare" },

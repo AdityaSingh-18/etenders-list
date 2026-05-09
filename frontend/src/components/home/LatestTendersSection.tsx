@@ -38,7 +38,7 @@ export const TendersSection = () => {
     }, []);
 
     return (
-        <section className="flex-1 min-h-screen bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 md:py-6">
+        <section className="flex-1 min-h-screen bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 py-8">
             <div className="max-w-7xl mx-auto">
                 <div className="mb-6 md:mb-10">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
@@ -53,9 +53,9 @@ export const TendersSection = () => {
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
 
-                        <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
-                            items-center gap-1 group text-indigo-500 font-semibold text-sm md:text-lg 
-                            cursor-pointer hover:underline hover:text-indigo-600"
+                        <button type="button" onClick={() => navigate("/tenders")} className="shrink-0 flex 
+                            justify-center items-center gap-1 group text-indigo-500 font-semibold text-sm 
+                            md:text-lg cursor-pointer hover:underline hover:text-indigo-600"
                         >
                             View All
                             <FaArrowRightLong className="size-4 md:size-5 group-hover:translate-x-1 
@@ -67,8 +67,10 @@ export const TendersSection = () => {
                 <div className="shadow bg-white border-t-4 md:border-t-6 border-blue-400 rounded-3xl 
                     shadow-slate-300 md:mx-4 p-4 md:px-6 lg:px-8">
                     {loadingLatestTenders ? (
-                        <div className="max-w-7xl mx-auto flex flex-col justify-center items-center text-center py-16">
-                            <div className="size-12 rounded-full border-4 border-blue-100 border-t-blue-500 animate-spin mb-2" />
+                        <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
+                            text-center py-16">
+                            <div className="size-12 rounded-full border-4 border-blue-100 border-t-blue-500 
+                                animate-spin mb-2" />
 
                             <h3 className="text-xl md:text-2xl font-bold text-slate-700 py-2">
                                 Loading latest tenders
@@ -96,8 +98,9 @@ export const TendersSection = () => {
                         </div>
                     ) : (
                         <>
-                            <LatestTendersTop />
-                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <LatestTendersTop tenders={latestTenders} />
+                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
+                                lg:grid-cols-2 gap-4">
                                 <TendersCard tenders={latestTenders} />
                             </div>
                         </>

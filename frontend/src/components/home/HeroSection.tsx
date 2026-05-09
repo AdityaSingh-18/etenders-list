@@ -3,19 +3,20 @@ import HeroImage from "../../assets/home/HeroImage.jpg";
 
 export const HeroSection = () => {
     return (
-        <section className="h-screen w-full bg-indigo-50 -mt-20 px-4 md:px-8 lg:px-20">
+        <section className="h-screen w-full bg-indigo-50 -mt-20 px-4">
             <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
                 
                 <div className="w-full flex flex-col justify-center text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
                         Discover the Latest{" "}
-                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
+                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
+                            bg-clip-text">
                             Tenders
                         </span>{" "}
                         Across India
                     </h1>
 
-                    <p className="mt-4 text-slate-600 text-sm sm:text-base md:text-lg md:mx-0">
+                    <p className="text-slate-600 text-sm sm:text-base md:text-lg mt-4 md:mx-0">
                         Search, filter, and track government and private tenders
                         in one place.
                     </p>
@@ -24,14 +25,16 @@ export const HeroSection = () => {
                         <SearchBar /> 
                     </div>
 
-                    <div className="flex flex-wrap justify-center justify-center gap-3 mt-5 text-sm">
+                    <div className="flex flex-wrap justify-center justify-center gap-3 mt-4 text-sm">
                         {["Construction", "IT", "Electrical", "Healthcare"].map(
-                            (tag) => (
+                            (category) => (
                                 <button
-                                    key={tag}
-                                    className="px-4 py-2 bg-white rounded-full border border-slate-300 text-slate-600 hover:bg-slate-100 transition"
+                                    key={category}
+                                    type="button"
+                                    className="px-4 py-2 bg-white rounded-full border border-slate-300 
+                                    text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
                                 >
-                                    {tag}
+                                    {category}
                                 </button>
                             )
                         )}

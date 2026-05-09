@@ -7,8 +7,10 @@ export const Pagination = () => {
 
     return (
         <div className="flex justify-center items-center gap-2 text-slate-700 pt-4 pb-3">
-            <button 
-                disabled={currentPage === 1}
+            <button
+                type="button"
+                aria-label="Previous"
+                disabled={currentPage <= 1}
                 onClick={() => setCurrentPage(currentPage - 1)} 
                 className={`px-3 py-1 rounded border-2 border-slate-200 
                     ${currentPage === 1
@@ -27,7 +29,9 @@ export const Pagination = () => {
                     </span>
                 ) : (
                     <button
-                        key={i}
+                        key={`page-${i}`}
+                        type="button"
+                        aria-current={p === currentPage ? "page" : undefined}
                         onClick={() => setCurrentPage(p)}
                         className={`px-3 py-1 rounded border-2 border-slate-200 cursor-pointer 
                             ${p === currentPage 
@@ -42,7 +46,9 @@ export const Pagination = () => {
             )}
 
             <button
-                disabled={currentPage === totalPages}
+                type="button"
+                aria-label="Next"
+                disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage(currentPage + 1)}
                 className={`px-3 py-1 rounded border-2 border-slate-200
                     ${currentPage === totalPages

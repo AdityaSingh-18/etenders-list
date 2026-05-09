@@ -1,5 +1,5 @@
 import axios from "axios";
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 
 export type Tender = {
     id: number;
@@ -91,7 +91,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
         dateType: "",
     });
 
-    const fetchTenders = async (refresh: boolean, tenderFilters?: TenderFilters) => {
+    const fetchTenders = useCallback(async (refresh: boolean, tenderFilters?: TenderFilters) => {
         try {
             if (!refresh)   setLoading(true);
 
@@ -128,7 +128,7 @@ export const TenderProvider = ({ children }: { children: React.ReactNode }) => {
             setRefresh(false);
             setLoading(false);
         }
-    };
+    }, []);
 
     return (
         <TenderContext.Provider

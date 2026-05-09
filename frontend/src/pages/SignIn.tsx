@@ -18,7 +18,8 @@ export const SignIn = () => {
                 <div className="bg-white w-full max-w-md">
                     <h1 className="text-3xl font-bold tracking-tight">
                         Sign In to{" "}
-                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
+                        <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
+                            bg-clip-text">
                             Name
                         </span>
                     </h1>
@@ -31,20 +32,19 @@ export const SignIn = () => {
                         <input
                             type="email"
                             placeholder="Email"
-                            className="w-full px-4 py-2 rounded-xl border border-slate-200 outline-none focus:ring-2 
-                                focus:ring-indigo-400"
+                            className="w-full px-4 py-2 rounded-xl border border-slate-200 outline-none 
+                                focus:ring-2 focus:ring-indigo-400"
                         />
 
                         <input
                             type="password"
                             placeholder="Password"
-                            className="w-full px-4 py-2 rounded-xl border border-slate-200 outline-none focus:ring-2 
-                                focus:ring-indigo-400"
+                            className="w-full px-4 py-2 rounded-xl border border-slate-200 outline-none 
+                                focus:ring-2 focus:ring-indigo-400"
                         />
 
-                        <button
-                            className="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-blue-600 
-                                to-indigo-600 hover:to-indigo-500 transition cursor-pointer"
+                        <button className="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r 
+                            from-blue-600 to-indigo-600 hover:to-indigo-500 transition cursor-pointer"
                         >
                             Sign In
                         </button>
@@ -52,7 +52,8 @@ export const SignIn = () => {
 
                     <p className="mt-4 text-sm text-slate-500 text-center">
                         Don't have an account?{" "}
-                        <span onClick={() => navigate("/signup")} className="text-indigo-600 font-medium cursor-pointer">
+                        <span onClick={() => navigate("/signup")} className="text-indigo-600 font-semibold 
+                            cursor-pointer">
                             Sign Up
                         </span>
                     </p>

@@ -144,13 +144,13 @@ interface FieldProps {
 
 const Field = ({ label, value, icon: Icon, mono, currency }: FieldProps) => (
     <div className="flex items-baseline justify-between gap-4 py-2.5 border-b border-gray-100 last:border-0 text-sm">
-        <span className="flex items-center gap-1.5 text-gray-500 font-medium shrink-0 min-w-[140px] text-xs">
+        <span className="flex items-center gap-1.5 text-gray-500 font-semibold shrink-0 min-w-[140px] text-xs">
             {Icon && <Icon size={12} className="text-gray-400 shrink-0" />}
             {label}
         </span>
         <span
             className={[
-                "font-medium text-right break-words",
+                "font-semibold text-right break-words",
                 currency ? "text-blue-900 font-bold" : "text-gray-800",
                 mono ? "font-mono text-xs" : "",
             ].join(" ")}
@@ -168,7 +168,7 @@ interface BoolFieldProps {
 
 const BoolField = ({ label, value, icon: Icon }: BoolFieldProps) => (
     <div className="flex items-center justify-between gap-2 py-2 border-b border-gray-100 last:border-0 text-sm">
-        <span className="flex items-center gap-1.5 text-gray-500 font-medium text-xs">
+        <span className="flex items-center gap-1.5 text-gray-500 font-semibold text-xs">
             {Icon && <Icon size={12} className="text-gray-400 shrink-0" />}
             {label}
         </span>
@@ -226,7 +226,7 @@ const DateRow = ({ label, value, icon: Icon, highlight }: DateRowProps) => (
             <Icon size={17} />
         </div>
         <div className="flex flex-col">
-            <span className="text-[11px] text-gray-500 font-medium">
+            <span className="text-[11px] text-gray-500 font-semibold">
                 {label}
             </span>
             <span
@@ -251,7 +251,7 @@ const StatCard = ({ label, value, icon: Icon }: StatCardProps) => (
         </div>
         <div>
             <div className="text-lg font-bold text-blue-950">{value}</div>
-            <div className="text-xs text-gray-500 font-medium mt-0.5">
+            <div className="text-xs text-gray-500 font-semibold mt-0.5">
                 {label}
             </div>
         </div>

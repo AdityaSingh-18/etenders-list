@@ -1,58 +1,91 @@
-import { X } from "lucide-react"
+import { Home, Info, ListChecks, Mail, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTender } from "../../context/tenderContext";
 
 export const SideBar = () => {
-
     const { sidebarOpen, setSidebarOpen } = useTender();
-    
     const navigate = useNavigate();
+
     const navItems = [
-        { name: "Home", path: "/" },
-        { name: "Tenders", path: "/tenders" },
-        { name: "About Us", path: "/about" },
-        { name: "Contact Us", path: "/contact" },
+        { name: "Home", path: "/", icon: Home },
+        { name: "Tenders", path: "/tenders", icon: ListChecks },
+        { name: "About Us", path: "/about", icon: Info },
+        { name: "Contact Us", path: "/contact", icon: Mail },
     ];
 
+    const handleNavigate = (path: string) => {
+        navigate(path);
+        setSidebarOpen(false);
+    };
+
     return (
-        <aside className={`lg:hidden fixed top-0 right-0 z-200 w-72 md:w-80 h-screen font-serif bg-white px-2 
-            md:px-4 py-3 border-l-2 border-slate-200 transition-transform ease-in-out duration-300 
-            ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}
+        <aside className={`fixed right-0 top-0 z-50 h-screen w-72 overflow-y-auto border-l border-slate-200 
+            bg-white px-3 py-4 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-in-out 
+            md:w-80 md:px-5 lg:hidden ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-            <div className="flex justify-between items-center px-2">
-                <div className="text-3xl font-bold px-2 tracking-tight text-blue-600">
-                    Name
-                </div>
-                <button aria-label="Close menu" onClick={() => setSidebarOpen(false)}
-                    className="text-slate-500 hover:text-blue-700 cursor-pointer"
+            <div className="flex items-center justify-between px-2">
+                <button
+                    type="button"
+                    onClick={() => handleNavigate("/")}
+                    className="cursor-pointer px-1 text-3xl font-bold tracking-tight"
                 >
-                    <X size={28} />
+                    <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        Name
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    aria-label="Close menu"
+                    onClick={() => setSidebarOpen(false)}
+                    className="flex size-10 cursor-pointer items-center justify-center rounded-full text-slate-500 
+                        transition-colors duration-200 hover:bg-slate-100 hover:text-blue-700"
+                >
+                    <X className="size-5" />
                 </button>
             </div>
 
-            <div className="border-2 border-blue-100 my-4 mx-2" />
+            <div className="my-4 border border-blue-100/80" />
 
-            <nav aria-label="Main navigation" className="px-2 my-4 transition-all duration-100">
-                <ul className="flex flex-col justify-center gap-2 font-bold text-slate-600">
-                    {navItems.map((item, i) => {
-                        return(
-                            <li key={i} onClick={() => navigate(item.path)} className="px-3 py-2 hover:bg-slate-100 
-                                cursor-pointer hover:text-transparent hover:bg-gradient-to-r hover:from-blue-600 
-                                hover:to-indigo-600 hover:bg-clip-text">
-                                {item.name}
+            <nav aria-label="Main navigation" className="px-2">
+                <ul className="flex flex-col gap-2 font-semibold text-slate-600">
+                    {navItems.map((item) => {
+                        const Icon = item.icon;
+
+                        return (
+                            <li key={item.path}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleNavigate(item.path)}
+                                    className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 
+                                        text-left transition-all duration-200 hover:bg-blue-50 hover:text-blue-600"
+                                >
+                                    <Icon className="size-5 text-slate-400 transition-colors duration-200 
+                                        group-hover:text-blue-600" 
+                                    />
+
+                                    <span>
+                                        {item.name}
+                                    </span>
+                                </button>
                             </li>
-                        )
+                        );
                     })}
                 </ul>
             </nav>
 
-            <div  onClick={() => navigate("/signin")} className="flex p-2 font-semibold">
-                <button className="w-full py-3 text-white cursor-pointer rounded-full bg-gradient-to-r 
-                    from-blue-600 to-indigo-600 hover:to-indigo-500 shadow shadow-blue-100 
-                    hover:shadow-md active:scale-95 transition-all duration-100">
+            <div className="mt-6 px-2">
+                <button
+                    type="button"
+                    onClick={() => handleNavigate("/signin")}
+                    className="w-full cursor-pointer rounded-full 
+                        bg-gradient-to-r from-blue-600 to-indigo-600 py-3 font-semibold text-white 
+                        shadow-md shadow-blue-100 transition-all duration-200 hover:from-blue-700 
+                        hover:to-indigo-700 active:scale-95"
+                >
                     Sign In
                 </button>
             </div>
         </aside>
-    )
-}
+    );
+};

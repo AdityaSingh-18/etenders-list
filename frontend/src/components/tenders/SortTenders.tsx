@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTender } from "../../context/tenderContext";
 import { ChevronDown, RefreshCw } from "lucide-react";
 
-export const FilterTenders = () => {
+export const SortTenders = () => {
     const { 
         currentPage,
         totalCount,
@@ -47,7 +47,8 @@ export const FilterTenders = () => {
     };
 
     return (
-        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3 py-2 mt-2 sm:mt-0">
+        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3 py-2 
+            mt-2 sm:mt-0">
             <p className="font-semibold text-slate-600">
                 Showing <span className="text-green-600">{start} - {end}</span> of{" "} 
                 <span className="text-blue-600">{totalCount}</span> tenders
@@ -55,8 +56,8 @@ export const FilterTenders = () => {
 
             <div className="w-full md:w-auto flex justify-between md:justify-center items-center gap-2">
                 <div onClick={() => setShowSortBy(!showSortBy)} className="hover:relative text-gray-700 text-sm">
-                    <div className=" flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-medium border 
-                        border-slate-300 cursor-pointer rounded-lg bg-white">
+                    <div className=" flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-semibold 
+                        border border-slate-300 cursor-pointer rounded-lg bg-white">
                         {getSortLabel()}
                         <ChevronDown size={20} 
                             className={`transition duration-300 ${showSortBy ? "rotate-180" : ""}`}
