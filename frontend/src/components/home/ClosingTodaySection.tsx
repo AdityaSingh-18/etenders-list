@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { Tender } from "../../context/tenderContext"
+import type { Tender } from "../../types/tender";
+import { getClosingTodayTenders } from "../../services/tenderApi";
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
-import axios from "axios";
 import { CalendarX } from "lucide-react";
 
 export const ClosingTodaySection = () => {
@@ -16,10 +16,8 @@ export const ClosingTodaySection = () => {
         const fetchClosingTodayTenders = async () => {
             try {
                 setLoadingClosingTenders(true);
-
-                const res = await axios.get(`http://${window.location.hostname}/api/tenders/closing-today`);
-
-                setClosingTenders(res.data.data ?? []);
+                const data = await getClosingTodayTenders();
+                setClosingTenders(data.data ?? []);
             } 
             catch (err) {
                 console.error("Failed to fetch closing today tenders", err);
@@ -51,7 +49,7 @@ export const ClosingTodaySection = () => {
                             <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
                                 Don't miss these tenders — submissions close today.
                             </p>
-                            <button onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
+                            <button type="button" onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
                                 items-center gap-1 group text-indigo-500 font-semibold text-sm md:text-lg 
                                 cursor-pointer hover:underline hover:text-indigo-600">
                                 View All

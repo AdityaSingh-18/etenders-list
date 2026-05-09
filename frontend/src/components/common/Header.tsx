@@ -1,13 +1,14 @@
-import { Menu } from "lucide-react";
+import { useUiStore } from "../../store/useUIStore";
 import { NavBar } from "./NavBar";
-import { useTender } from "../../context/tenderContext";
+import { Menu } from "lucide-react";
 
 export const Header = () => {
 
-    const { sidebarOpen, setSidebarOpen } = useTender();
+    const sidebarOpen = useUiStore((state) => state.sidebarOpen);
+    const setSidebarOpen = useUiStore((state) => state.setSidebarOpen);
 
     return (
-        <header className="w-full sticky top-0 z-9 font-serif tracking-tight bg-white/95 backdrop-blur-md 
+        <header className="w-full sticky top-0 z-30 font-serif tracking-tight bg-white/95 backdrop-blur-md 
             shadow-md shadow-slate-100">
             <div className="flex justify-between items-center py-4">
                 <div className="flex items-center text-3xl font-bold font-serif tracking-tight px-6 

@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import { TenderProvider } from "./context/tenderContext"
 import { Home } from "./pages/Home"
 import { AboutUs } from "./pages/AboutUs"
 import { ContactUs } from "./pages/ContactUs"
@@ -11,18 +10,16 @@ import { TenderDetails } from "./components/tenders/TenderDetails"
 export const App = () => {
 
     return (
-        <TenderProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/about" element={<AboutUs />} />
-                    <Route path="/contact" element={<ContactUs />} />
-                    <Route path="/signin" element={<SignIn />} />
-                    <Route path="/signup" element={<SignUp />} />
-                    <Route path="/tenders" element={<Tenders />} />
-                    <Route path="/tender/:id" element={<TenderDetails />} />
-                </Routes>
-            </BrowserRouter>
-        </TenderProvider>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<AboutUs />} />
+                <Route path="/contact" element={<ContactUs />} />
+                <Route path="/signin" element={<SignIn />} />
+                <Route path="/signup" element={<SignUp />} />
+                <Route path="/tenders" element={<Tenders />} />
+                <Route path="/tender/:id" element={<TenderDetails />} />
+            </Routes>
+        </BrowserRouter>
     )
 }

@@ -1,25 +1,23 @@
 import { useEffect, useState } from "react";
-import { Building2, IndianRupee, MapPinned } from "lucide-react";
-import { useTender } from "../../context/tenderContext";
-import type { TenderFilters } from "../../context/tenderContext";
-import { ActiveFilters } from "../filters/ActiveFilters";
-import { FilterButton } from "../filters/FilterButton";
-import { FilterDialog } from "../filters/FilterDialog";
-import { QuickFilters } from "../filters/QuickFilters";
+import { useTenderStore } from "../../../store/useTenderStore";
+import type { TenderFilters } from "../../../types/tender";
+import { ActiveFilters } from "./ActiveFilters";
+import { FilterButton } from "./FilterButton";
+import { FilterDialog } from "./FilterDialog";
+import { QuickFilters } from "./QuickFilters";
 import {
     defaultFilters,
     type DialogType,
     type QuickFilterType,
     type RemovableFilterType,
-} from "../filters/filterConfig";
+} from "./filterConfig";
+import { Building2, IndianRupee, MapPinned } from "lucide-react";
 
 export const FilterSection = () => {
-    const {
-        tenderFilters,
-        setTenderFilters,
-        fetchTenders,
-        setCurrentPage,
-    } = useTender();
+    const tenderFilters = useTenderStore((state) => state.tenderFilters);
+    const setTenderFilters = useTenderStore((state) => state.setTenderFilters);
+    const fetchTenders = useTenderStore((state) => state.fetchTenders);
+    const setCurrentPage = useTenderStore((state) => state.setCurrentPage);
 
     const [tempFilters, setTempFilters] = useState<TenderFilters>(tenderFilters);
     const [openDialog, setOpenDialog] = useState<DialogType>(null);
@@ -33,7 +31,12 @@ export const FilterSection = () => {
         setCurrentPage(1);
         setTenderFilters(filters);
         setTempFilters(filters);
-        await fetchTenders(false, filters);
+
+        await fetchTenders({
+            refresh: false,
+            page: 1,
+            tenderFilters: filters,
+        });
     };
 
     const openFilterDialog = (dialog: DialogType) => {

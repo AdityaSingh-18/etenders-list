@@ -1,8 +1,8 @@
-import { X } from "lucide-react";
-import type { TenderFilters } from "../../context/tenderContext";
+import type { TenderFilters } from "../../../types/tender";
 import { AmountFilter } from "./AmountFilter";
 import { OptionSelector } from "./OptionSelector";
 import { orgOptions, stateOptions, type DialogType } from "./filterConfig";
+import { X } from "lucide-react";
 
 type FilterDialogProps = {
     openDialog: DialogType;
@@ -48,11 +48,11 @@ export const FilterDialog = ({
             : tempFilters.state;
 
     return (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-950/50 px-4">
+        <div className="fixed inset-0 flex items-center justify-center bg-slate-950/50 px-4">
             <div
                 role="dialog"
                 aria-modal="true"
-                className="relative z-[10000] w-full max-w-lg rounded-3xl border border-slate-200 bg-white px-8 py-4"
+                className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white px-8 py-4"
             >
                 <div className="flex items-center justify-between">
                     <div>

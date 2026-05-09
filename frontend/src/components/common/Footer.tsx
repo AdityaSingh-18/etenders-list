@@ -9,23 +9,23 @@ type Category = {
     name: string;
 }
 
+const navItems: NavItems[] = [
+    { name: "Home", path: "/" },
+    { name: "Tenders", path: "/tenders" },
+    { name: "About Us", path: "/about" },
+    { name: "Contact Us", path: "/contact" },
+];
+
+const categoryList: Category[] = [
+    { name: "Construction" },
+    { name: "IT" },
+    { name: "Electrical" },
+    { name: "Healthcare" },
+]
+
 export const Footer = () => {
-
     const navigate = useNavigate();
-    const navItems: NavItems[] = [
-        { name: "Home", path: "/" },
-        { name: "Tenders", path: "/tenders" },
-        { name: "About Us", path: "/about" },
-        { name: "Contact Us", path: "/contact" },
-    ];
-
-    const categoryList: Category[] = [
-        { name: "Construction" },
-        { name: "IT" },
-        { name: "Electrical" },
-        { name: "Healthcare" },
-    ]
-
+    
     return (
         <footer className="py-4 md:py-6 px-4 md:px-8 md:mx-2 mt-8 rounded-t-[50px] md:rounded-t-[70px] bg-[rgb(7,40,60)]">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 gap-8 px-4 md:px-6 lg:px-10 py-8">
@@ -36,7 +36,7 @@ export const Footer = () => {
                             Name
                         </span>
                     </div>
-                    <p className="teading-relaxed text-slate-200">
+                    <p className="leading-relaxed text-slate-200">
                         Discover and explore the latest government and private tenders across India.
                         Built to simplify tender search and tracking.
                     </p>
@@ -52,10 +52,14 @@ export const Footer = () => {
                     <ul className="space-y-3 text-slate-200 tracking-wide">
                         {navItems.map((items) =>
                             <li key={items.name} className="flex">
-                                <a onClick={() => navigate(items.path)} className="cursor-pointer hover:underline
-                                    hover:text-blue-500 hover:translate-x-1 transition-transform duration-300">
+                                <button
+                                    type="button"
+                                    onClick={() => navigate(items.path)}
+                                    className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
+                                        transition-transform duration-300"
+                                >
                                     {items.name}
-                                </a>
+                                </button>
                             </li>
                         )}
                     </ul>
@@ -71,10 +75,13 @@ export const Footer = () => {
                     <ul className="space-y-3 text-slate-200 tracking-wide">
                         {categoryList.map((v) => 
                             <li key={v.name} className="flex">
-                                <a className="cursor-pointer hover:text-blue-500 hover:translate-x-1 
-                                    transition-transform duration-300 hover:underline">
+                                <button
+                                    type="button"
+                                    className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
+                                        transition-transform duration-300"
+                                >
                                     {v.name}
-                                </a> 
+                                </button> 
                             </li>
                         )}
                     </ul>

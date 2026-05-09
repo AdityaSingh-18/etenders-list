@@ -1,5 +1,5 @@
-import { CalendarDays } from "lucide-react";
 import type { QuickFilterType } from "./filterConfig";
+import { CalendarDays } from "lucide-react";
 
 type QuickFiltersProps = {
     value: "" | QuickFilterType;

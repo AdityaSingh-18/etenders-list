@@ -1,5 +1,5 @@
-import { Activity, Search, ShieldCheck, ClipboardList } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Activity, Search, ShieldCheck, ClipboardList } from "lucide-react";
 
 const cards = [
     {
@@ -40,10 +40,10 @@ export const WhyUsCard = () => {
     return (
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
         {cards.map((v, i) => (
-            <div key={i} className={`rounded-2xl bg-white flex items-start gap-3 
+            <div key={v.title} className={`rounded-2xl bg-white flex items-start gap-3 
                 ${activeCard === i ? "-translate-y-2 border-indigo-400 shadow-lg shadow-indigo-200" 
                 : "border-transparent shadow-md shadow-slate-200"} 
-                transition-all duration-600 border-t-6 px-4 md:px-6 py-2 md:py-4`}
+                transition-all duration-500 border-t-6 px-4 md:px-6 py-2 md:py-4`}
             >
                 <div className={`shrink-0 flex size-14 items-center justify-center rounded-xl text-indigo-500 
                     transition-all duration-100 ${activeCard === i ? "text-white bg-indigo-500" : "bg-indigo-50"}`}>

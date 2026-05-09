@@ -1,0 +1,143 @@
+import { create } from "zustand";
+import { getTenders } from "../services/tenderApi";
+import type { SortFilters, Tender, TenderFilters } from "../types/tender";
+
+type FetchTendersOptions = {
+    refresh?: boolean;
+    page?: number;
+    tenderFilters?: TenderFilters;
+    sortFilters?: SortFilters;
+};
+
+type TenderStore = {
+    tenders: Tender[];
+
+    currentPage: number;
+    totalPages: number;
+    totalCount: number;
+
+    loading: boolean;
+    refresh: boolean;
+
+    sortFilters: SortFilters;
+    tenderFilters: TenderFilters;
+
+    setTenders: (tenders: Tender[]) => void;
+
+    setCurrentPage: (page: number) => void;
+    setTotalPages: (pages: number) => void;
+    setTotalCount: (count: number) => void;
+
+    setLoading: (value: boolean) => void;
+    setRefresh: (value: boolean) => void;
+
+    setSortFilters: (filters: SortFilters) => void;
+    setTenderFilters: (filters: TenderFilters) => void;
+
+    fetchTenders: (options?: FetchTendersOptions) => Promise<void>;
+};
+
+const limit = 10;
+
+export const defaultTenderFilters: TenderFilters = {
+    organization: [],
+    state: [],
+    minAmount: null,
+    maxAmount: null,
+    dateType: "",
+};
+
+export const defaultSortFilters: SortFilters = {
+    sortBy: "opening_date",
+    orderBy: "latest",
+};
+
+export const useTenderStore = create<TenderStore>((set, get) => ({
+    tenders: [],
+
+    currentPage: 1,
+    totalPages: 1,
+    totalCount: 0,
+
+    loading: false,
+    refresh: false,
+
+    sortFilters: defaultSortFilters,
+    tenderFilters: defaultTenderFilters,
+
+    setTenders: (tenders) => {
+        set({ tenders });
+    },
+
+    setCurrentPage: (page) => {
+        set({ currentPage: page });
+    },
+
+    setTotalPages: (pages) => {
+        set({ totalPages: pages });
+    },
+
+    setTotalCount: (count) => {
+        set({ totalCount: count });
+    },
+
+    setLoading: (value) => {
+        set({ loading: value });
+    },
+
+    setRefresh: (value) => {
+        set({ refresh: value });
+    },
+
+    setSortFilters: (filters) => {
+        set({ sortFilters: filters });
+    },
+
+    setTenderFilters: (filters) => {
+        set({ tenderFilters: filters });
+    },
+
+    fetchTenders: async (options) => {
+        const state = get();
+
+        const refresh = options?.refresh ?? false;
+        const page = options?.page ?? state.currentPage;
+        const tenderFilters = options?.tenderFilters ?? state.tenderFilters;
+        const sortFilters = options?.sortFilters ?? state.sortFilters;
+
+        try {
+            if (refresh) {
+                set({ refresh: true });
+            } else {
+                set({ loading: true });
+            }
+
+            const data = await getTenders({
+                page,
+                tenderFilters,
+                sortFilters,
+            });
+
+            set({
+                tenders: data.data ?? [],
+                totalCount: data.totalCount ?? 0,
+                totalPages: Math.ceil((data.totalCount ?? 0) / limit),
+                currentPage: page,
+            });
+        } 
+        catch {
+            set({
+                currentPage: page,
+                tenders: [],
+                totalCount: 0,
+                totalPages: 1,
+            });
+        } 
+        finally {
+            set({
+                loading: false,
+                refresh: false,
+            });
+        }
+    },
+}));

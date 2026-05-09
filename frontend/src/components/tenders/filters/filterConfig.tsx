@@ -1,4 +1,4 @@
-import type { TenderFilters } from "../../context/tenderContext";
+import type { TenderFilters } from "../../../types/tender";
 
 export const orgOptions = ["Railways", "PWD", "Defence", "Oil", "Municipal"];
 

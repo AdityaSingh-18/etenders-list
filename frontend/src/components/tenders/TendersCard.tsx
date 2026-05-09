@@ -1,9 +1,9 @@
-import { Copy, CopyCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import type { Tender } from "../../context/tenderContext";
+import type { Tender } from "../../types/tender";
 import { formatDate, formatTime } from "../../utils/formatDateAndTime";
 import { formatCurrency } from "../../utils/formatCurrency";
+import { Copy, CopyCheck } from "lucide-react";
 
 type TendersCardProps = {
     tenders: Tender[];
@@ -28,7 +28,9 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
         }
     };
 
-    const getTenderClosingDays = (endDate: string) => {
+    const getTenderClosingDays = (endDate: string | null) => {
+        if (!endDate) return 0;
+
         const closingDays = Math.ceil(
             (new Date(endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
         );
@@ -111,7 +113,9 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                             {tender.tender_id}
                                         </p>
 
-                                        <button onClick={() => handleCopy(tender.tender_id, tenderIdCopyKey)}
+                                        <button 
+                                            type="button" 
+                                            onClick={() => handleCopy(tender.tender_id, tenderIdCopyKey)}
                                             className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md 
                                             px-2 py-1 text-xs font-semibold text-slate-500 transition-colors 
                                             hover:text-indigo-600"
@@ -143,7 +147,9 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                             {tender.reference_number}
                                         </p>
 
-                                        <button onClick={() => handleCopy(tender.reference_number, refCopyKey)}
+                                        <button 
+                                            type="button" 
+                                            onClick={() => handleCopy(tender.reference_number, refCopyKey)}
                                             className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md 
                                             px-2 py-1 text-xs font-semibold text-slate-500 transition-colors 
                                             hover:text-indigo-600"
@@ -215,6 +221,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
 
                             <div className="mt-auto flex items-center justify-end pt-2">
                                 <button
+                                    type="button" 
                                     onClick={() => navigate(`/tender/${tender.id}`)}
                                     className="w-full cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 
                                     to-indigo-600 px-5 py-2 text-[15px] font-semibold text-white transition-all

@@ -5,7 +5,6 @@ export const HeroSection = () => {
     return (
         <section className="h-screen w-full bg-indigo-50 -mt-20 px-4">
             <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
-                
                 <div className="w-full flex flex-col justify-center text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
                         Discover the Latest{" "}

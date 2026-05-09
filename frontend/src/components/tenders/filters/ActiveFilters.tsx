@@ -1,6 +1,6 @@
-import { X } from "lucide-react";
-import type { TenderFilters } from "../../context/tenderContext";
+import type { TenderFilters } from "../../../types/tender";
 import type { RemovableFilterType } from "./filterConfig";
+import { X } from "lucide-react";
 
 type ActiveFiltersProps = {
     filters: TenderFilters;

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useTender } from "../context/tenderContext";
+import { useTenderStore } from "../store/useTenderStore";
 import { Header } from "../components/common/Header";
-import { FilterSection } from "../components/tenders/FilterSection";
+import { FilterSection } from "../components/tenders/filters/FilterSection";
 import { SearchBar } from "../components/common/SearchBar";
 import { SortTenders } from "../components/tenders/SortTenders";
 import { TendersCard } from "../components/tenders/TendersCard";
@@ -11,10 +11,12 @@ import { BlurEffect } from "../components/ui/BlurEffect";
 import { Footer } from "../components/common/Footer";
 
 export const Tenders = () => {
-    const { tenders, fetchTenders, loading } = useTender();
+    const tenders = useTenderStore((state) => state.tenders);
+    const fetchTenders = useTenderStore((state) => state.fetchTenders);
+    const loading = useTenderStore((state) => state.loading);
 
     useEffect(() => {
-        fetchTenders(false);
+        fetchTenders({ page: 1 });
     }, [fetchTenders]);
 
     return (
@@ -29,7 +31,7 @@ export const Tenders = () => {
                         <SearchBar />
                     </div>
 
-                    <div className="flex-1 px-4 border-b-2 border-slate-200 px-3 md:px-4">
+                    <div className="flex-1 border-b-2 border-slate-200 px-3 md:px-4">
                         <div className="mx-auto w-full max-w-7xl">
                             <div className="min-h-[65vh]">
                                 {loading ? (

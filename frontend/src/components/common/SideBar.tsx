@@ -1,18 +1,19 @@
-import { Home, Info, ListChecks, Mail, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useTender } from "../../context/tenderContext";
+import { useUiStore } from "../../store/useUIStore";
+import { Home, Info, ListChecks, Mail, X } from "lucide-react";
+
+const navItems = [
+    { name: "Home", path: "/", icon: Home },
+    { name: "Tenders", path: "/tenders", icon: ListChecks },
+    { name: "About Us", path: "/about", icon: Info },
+    { name: "Contact Us", path: "/contact", icon: Mail },
+];
 
 export const SideBar = () => {
-    const { sidebarOpen, setSidebarOpen } = useTender();
+    const sidebarOpen = useUiStore((state) => state.sidebarOpen);
+    const setSidebarOpen = useUiStore((state) => state.setSidebarOpen);
+    
     const navigate = useNavigate();
-
-    const navItems = [
-        { name: "Home", path: "/", icon: Home },
-        { name: "Tenders", path: "/tenders", icon: ListChecks },
-        { name: "About Us", path: "/about", icon: Info },
-        { name: "Contact Us", path: "/contact", icon: Mail },
-    ];
-
     const handleNavigate = (path: string) => {
         navigate(path);
         setSidebarOpen(false);

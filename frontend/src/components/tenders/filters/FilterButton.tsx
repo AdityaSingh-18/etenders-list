@@ -1,5 +1,5 @@
-import type { LucideIcon } from "lucide-react";
 import { ChevronDown } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type FilterButtonProps = {
     title: string;

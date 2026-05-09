@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import type { Tender } from "../../context/tenderContext";
+import type { Tender } from "../../types/tender";
+import { getLatestTenders } from "../../services/tenderApi";
 import { LatestTendersTop } from "../tenders/LatestTendersTop";
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { SearchX } from "lucide-react";
 
 export const TendersSection = () => {
-
     const navigate = useNavigate();
 
     const [latestTenders, setLatestTenders] = useState<Tender[]>([]);
@@ -18,12 +17,8 @@ export const TendersSection = () => {
         const fetchLatestTenders = async () => {
             try {
                 setLoadingLatestTenders(true);
-
-                const res = await axios.get(
-                    `http://${window.location.hostname}:3000/api/tenders/latest`
-                );
-
-                setLatestTenders(res.data.data ?? []);
+                const data = await getLatestTenders();
+                setLatestTenders(data.data ?? []);
             } 
             catch (err) {
                 console.error("Failed to fetch latest tenders", err);

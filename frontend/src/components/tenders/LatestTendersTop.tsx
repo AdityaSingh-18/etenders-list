@@ -1,20 +1,22 @@
+import type { Tender } from "../../types/tender";
 import { RefreshCcw } from "lucide-react"
-import { useTender } from "../../context/tenderContext"
-import type { Tender } from "../../context/tenderContext"
 
-type TendersCardProps = {
+type LatestTendersTopProps = {
     tenders: Tender[];
+    refreshing?: boolean;
+    onRefresh?: () => void;
 };
 
-export const LatestTendersTop = ({ tenders }: TendersCardProps) => {
+export const LatestTendersTop = ({
+    tenders,
+    refreshing = false,
+    onRefresh,
+}: LatestTendersTopProps) => {
     
-    const { fetchTenders, refresh, setRefresh } = useTender();
-
     const handleRefresh = () => {
-        if(refresh)     return;
-        setRefresh(true); 
-        fetchTenders(false)
-    }
+        if (refreshing) return;
+        onRefresh?.();
+    };
 
     return (
         <div className="flex justify-between items-center gap-3 text-lg px-2 md:px-4 pb-4">
@@ -28,19 +30,20 @@ export const LatestTendersTop = ({ tenders }: TendersCardProps) => {
 
             <div className="flex justify-between items-center gap-3">
                 <button
+                    type="button"
                     onClick={() => handleRefresh()} 
-                    disabled={refresh}
+                    disabled={refreshing}
                     className={`hidden sm:flex justify-center items-center gap-1 group transition-all 
                     duration-200 font-semibold text-base cursor-pointer text-green-600 
-                    ${refresh ? "cursor-not-allowed opacity-75" : `active:scale-95`}`}>
+                    ${refreshing ? "cursor-not-allowed opacity-75" : `active:scale-95`}`}>
                     Refresh
-                    <RefreshCcw className={`size-5 ${refresh ? "animate-spin" : ""}`} />
+                    <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
                 </button>
             </div>
             <RefreshCcw 
                 onClick={() => handleRefresh()} 
                 className={`cursor-pointer text-green-600 sm:hidden size-5 
-                ${refresh ? "animate-spin cursor-not-allowed" : ``}`} 
+                ${refreshing ? "animate-spin cursor-not-allowed" : ``}`} 
             />
         </div>
     )
