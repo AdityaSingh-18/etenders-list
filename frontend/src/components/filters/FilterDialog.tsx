@@ -9,6 +9,8 @@ type FilterDialogProps = {
     tempFilters: TenderFilters;
     setTempFilters: React.Dispatch<React.SetStateAction<TenderFilters>>;
     onClose: () => void;
+    amountError: string;
+    setAmountError: React.Dispatch<React.SetStateAction<string>>;
     onClear: () => void;
     onApply: () => void;
     onToggleSelect: (type: "organization" | "state", value: string) => void;
@@ -20,6 +22,8 @@ export const FilterDialog = ({
     tempFilters,
     setTempFilters,
     onClose,
+    amountError,
+    setAmountError,
     onClear,
     onApply,
     onToggleSelect,
@@ -88,12 +92,15 @@ export const FilterDialog = ({
                         <AmountFilter
                             minAmount={tempFilters.minAmount}
                             maxAmount={tempFilters.maxAmount}
-                            onChange={(value) =>
+                            error={amountError}
+                            onChange={(value) => {
+                                setAmountError("");
+
                                 setTempFilters((prev) => ({
                                     ...prev,
                                     ...value,
-                                }))
-                            }
+                                }));
+                            }}
                         />
                     )}
                 </div>

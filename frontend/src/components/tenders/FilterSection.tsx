@@ -23,6 +23,7 @@ export const FilterSection = () => {
 
     const [tempFilters, setTempFilters] = useState<TenderFilters>(tenderFilters);
     const [openDialog, setOpenDialog] = useState<DialogType>(null);
+    const [amountError, setAmountError] = useState("");
 
     useEffect(() => {
         setTempFilters(tenderFilters);
@@ -39,16 +40,28 @@ export const FilterSection = () => {
         const activeElement = document.activeElement as HTMLElement | null;
         activeElement?.blur();
 
+        setAmountError("");
         setTempFilters(tenderFilters);
         setOpenDialog(dialog);
     };
 
     const closeDialog = () => {
+        setAmountError("");
         setTempFilters(tenderFilters);
         setOpenDialog(null);
     };
 
     const applyFilters = async () => {
+        if (
+            tempFilters.minAmount !== null &&
+            tempFilters.maxAmount !== null &&
+            tempFilters.minAmount > tempFilters.maxAmount
+        ) {
+            setAmountError("Min amount should be less than max amount.");
+            return;
+        }
+
+        setAmountError("");
         await fetchWithFilters(tempFilters);
         setOpenDialog(null);
     };
@@ -121,6 +134,8 @@ export const FilterSection = () => {
     };
 
     const handleClear = () => {
+        setAmountError("");
+
         if (openDialog === "org") {
             setTempFilters((prev) => ({
                 ...prev,
@@ -214,6 +229,8 @@ export const FilterSection = () => {
                 openDialog={openDialog}
                 tempFilters={tempFilters}
                 setTempFilters={setTempFilters}
+                amountError={amountError}
+                setAmountError={setAmountError}
                 onClose={closeDialog}
                 onClear={handleClear}
                 onApply={applyFilters}
