@@ -50,7 +50,7 @@ export const insertTenderDetails = async (tender_details) => {
         await pool.query(
             `
             INSERT INTO tender_details (
-                organisation_chain,
+                organisation,
                 reference_number,
                 tender_id,
                 withdrawal_allowed,
@@ -123,7 +123,7 @@ export const insertTenderDetails = async (tender_details) => {
             )
             ON CONFLICT (tender_id) DO NOTHING`,
             [
-                tender_details.organisation_chain,
+                tender_details.organisation,
                 tender_details.reference_number,
                 tender_details.tender_id,
                 tender_details.withdrawal_allowed,
@@ -201,7 +201,7 @@ export const getTenders = async ({
     sortBy = "opening_date",
     orderBy = "latest",
 
-    organization = [],
+    organisation = [],
     state = [],
 
     minAmount = null,
@@ -228,13 +228,13 @@ export const getTenders = async ({
     const conditions = [];
     const values = [];
 
-    // organization filter
-    if (organization?.length > 0) {
+    // organisation filter
+    if (organisation?.length > 0) {
         conditions.push(`
-            organisation_chain = ANY($${values.length + 1})
+            organisation = ANY($${values.length + 1})
         `);
 
-        values.push(organization);
+        values.push(organisation);
     }
 
     // state filter
@@ -266,15 +266,15 @@ export const getTenders = async ({
 
     // quick date filters
     if (dateType === "closing") {
-        conditions.push(`DATE(closing_date) = CURRENT_DATE`);
+        conditions.push(`closing_date::date = CURRENT_DATE`);
     }
 
     if (dateType === "opening") {
-        conditions.push(`DATE(opening_date) = CURRENT_DATE`);
+        conditions.push(`opening_date::date = CURRENT_DATE`);
     }
 
     if (dateType === "published") {
-        conditions.push(`DATE(published_at) = CURRENT_DATE`);
+        conditions.push(`published_at::date = CURRENT_DATE`);
     }
 
     const whereClause =

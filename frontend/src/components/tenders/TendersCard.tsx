@@ -107,8 +107,8 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 rounded-xl border 
-                                        border-slate-200 bg-slate-50 p-2 md:p-3">
+                                    <div className="flex items-center justify-between gap-3 rounded-lg border 
+                                        border-slate-200 bg-slate-50 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.tender_id}
                                         </p>
@@ -141,8 +141,8 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 rounded-xl border 
-                                        border-slate-100 bg-slate-100 p-2 md:p-3">
+                                    <div className="flex items-center justify-between gap-3 rounded-lg border 
+                                        border-slate-200 bg-slate-50 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.reference_number}
                                         </p>
@@ -171,7 +171,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </div>
                             </div>
 
-                            <div className="rounded-2xl border border-slate-200 bg-slate-100 p-4">
+                            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
                                         <h3 className="text-xs font-semibold text-slate-600">

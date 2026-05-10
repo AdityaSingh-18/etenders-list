@@ -13,8 +13,8 @@ type FilterDialogProps = {
     setAmountError: React.Dispatch<React.SetStateAction<string>>;
     onClear: () => void;
     onApply: () => void;
-    onToggleSelect: (type: "organization" | "state", value: string) => void;
-    onSelectAll: (type: "organization" | "state", options: string[]) => void;
+    onToggleSelect: (type: "organisation" | "state", value: string) => void;
+    onSelectAll: (type: "organisation" | "state", options: string[]) => void;
 };
 
 export const FilterDialog = ({
@@ -35,16 +35,16 @@ export const FilterDialog = ({
 
     const dialogTitle =
         openDialog === "org"
-            ? "Select Organizations"
+            ? "Select organisations"
             : openDialog === "state"
                 ? "Select States"
                 : "Enter Amount Range";
 
     const options = openDialog === "org" ? orgOptions : stateOptions;
-    const filterType = openDialog === "org" ? "organization" : "state";
+    const filterType = openDialog === "org" ? "organisation" : "state";
     const selectedValues =
         openDialog === "org"
-            ? tempFilters.organization
+            ? tempFilters.organisation
             : tempFilters.state;
 
     return (

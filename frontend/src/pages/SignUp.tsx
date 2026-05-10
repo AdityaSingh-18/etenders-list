@@ -52,7 +52,7 @@ export const SignUp = () => {
 
                         <input
                             type="text"
-                            placeholder="Organization Name"
+                            placeholder="organisation Name"
                             className="w-full px-4 py-2 rounded-xl border border-slate-200 outline-none 
                                 focus:ring-2 focus:ring-indigo-400"
                         />

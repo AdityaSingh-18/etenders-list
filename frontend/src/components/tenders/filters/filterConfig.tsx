@@ -5,7 +5,7 @@ export const orgOptions = ["Railways", "PWD", "Defence", "Oil", "Municipal"];
 export const stateOptions = ["Rajasthan", "Maharashtra", "UP", "Tamil Nadu"];
 
 export const defaultFilters: TenderFilters = {
-    organization: [],
+    organisation: [],
     state: [],
     minAmount: null,
     maxAmount: null,
@@ -17,7 +17,7 @@ export type DialogType = "org" | "state" | "amount" | null;
 export type QuickFilterType = "published" | "opening" | "closing";
 
 export type RemovableFilterType =
-    | "organization"
+    | "organisation"
     | "state"
     | "dateType"
     | "minAmount"

@@ -18,7 +18,7 @@ export type SortFilters = {
 };
 
 export type TenderFilters = {
-    organization: string[];
+    organisation: string[];
     state: string[];
     minAmount: number | null;
     maxAmount: number | null;

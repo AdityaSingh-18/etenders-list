@@ -70,7 +70,7 @@ export const FilterSection = () => {
     };
 
     const toggleSelect = (
-        type: "organization" | "state",
+        type: "organisation" | "state",
         value: string
     ) => {
         setTempFilters((prev) => {
@@ -86,7 +86,7 @@ export const FilterSection = () => {
     };
 
     const selectAll = (
-        type: "organization" | "state",
+        type: "organisation" | "state",
         options: string[]
     ) => {
         setTempFilters((prev) => ({
@@ -105,7 +105,7 @@ export const FilterSection = () => {
     ) => {
         let updatedFilters: TenderFilters = tenderFilters;
 
-        if (type === "organization" || type === "state") {
+        if (type === "organisation" || type === "state") {
             updatedFilters = {
                 ...tenderFilters,
                 [type]: tenderFilters[type].filter((item) => item !== value),
@@ -142,7 +142,7 @@ export const FilterSection = () => {
         if (openDialog === "org") {
             setTempFilters((prev) => ({
                 ...prev,
-                organization: [],
+                organisation: [],
             }));
         }
 
@@ -187,11 +187,11 @@ export const FilterSection = () => {
 
             <div className="space-y-3">
                 <FilterButton
-                    title="Organization"
+                    title="organisation"
                     value={
-                        tenderFilters.organization.length > 0
-                            ? `${tenderFilters.organization.length} selected`
-                            : "Select organizations"
+                        tenderFilters.organisation.length > 0
+                            ? `${tenderFilters.organisation.length} selected`
+                            : "Select organisations"
                     }
                     icon={Building2}
                     color="blue"

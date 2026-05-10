@@ -14,7 +14,7 @@ export const ActiveFilters = ({
     onRemove,
 }: ActiveFiltersProps) => {
     const hasActiveFilters =
-        filters.organization.length > 0 ||
+        filters.organisation.length > 0 ||
         filters.state.length > 0 ||
         filters.dateType ||
         filters.minAmount !== null ||
@@ -41,11 +41,11 @@ export const ActiveFilters = ({
             </div>
 
             <div className="flex flex-wrap gap-2">
-                {filters.organization.map((item) => (
+                {filters.organisation.map((item) => (
                     <button
                         key={item}
                         type="button"
-                        onClick={() => onRemove("organization", item)}
+                        onClick={() => onRemove("organisation", item)}
                         className="flex cursor-pointer items-center gap-1 rounded-lg bg-blue-50 px-2 py-1.5 
                             text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
                     >

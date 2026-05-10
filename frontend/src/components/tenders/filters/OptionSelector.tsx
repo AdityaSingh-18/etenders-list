@@ -1,9 +1,9 @@
 type OptionSelectorProps = {
     options: string[];
     selectedValues: string[];
-    filterType: "organization" | "state";
-    onToggle: (type: "organization" | "state", value: string) => void;
-    onSelectAll: (type: "organization" | "state", options: string[]) => void;
+    filterType: "organisation" | "state";
+    onToggle: (type: "organisation" | "state", value: string) => void;
+    onSelectAll: (type: "organisation" | "state", options: string[]) => void;
 };
 
 export const OptionSelector = ({

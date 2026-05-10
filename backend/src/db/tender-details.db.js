@@ -7,7 +7,7 @@ export const tenderDetailsDB = async () => {
         CREATE TABLE IF NOT EXISTS tender_details (
             id SERIAL PRIMARY KEY,
             
-            organisation_chain TEXT,
+            organisation TEXT,
             reference_number TEXT,
             tender_id TEXT UNIQUE,
             withdrawal_allowed BOOLEAN,

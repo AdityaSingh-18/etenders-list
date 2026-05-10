@@ -37,8 +37,8 @@ export const AmountFilter = ({
                             [&::-webkit-inner-spin-button]:appearance-none 
                             [&::-webkit-outer-spin-button]:appearance-none
                             ${error
-                                ? "border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100"
-                                : "border-slate-200 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                                ? "border-red-300 focus:border-red-400"
+                                : "border-blue-300 focus:border-blue-400"
                             }`}
                     />
                 </div>
@@ -63,8 +63,8 @@ export const AmountFilter = ({
                             [&::-webkit-inner-spin-button]:appearance-none 
                             [&::-webkit-outer-spin-button]:appearance-none
                             ${error
-                                ? "border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100"
-                                : "border-slate-200 focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                                ? "border-red-300 focus:border-red-400"
+                                : "border-blue-300 focus:border-blue-400"
                             }`}
                     />
                 </div>

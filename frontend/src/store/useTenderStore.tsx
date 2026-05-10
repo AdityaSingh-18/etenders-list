@@ -40,7 +40,7 @@ type TenderStore = {
 const limit = 10;
 
 export const defaultTenderFilters: TenderFilters = {
-    organization: [],
+    organisation: [],
     state: [],
     minAmount: null,
     maxAmount: null,

@@ -13,7 +13,7 @@ export const fetchTenders = async (req, reply) => {
             sortBy = "opening_date",
             orderBy = "latest",
             
-            organization = "",
+            organisation = "",
             state = "",
 
             minAmount = null,
@@ -28,8 +28,8 @@ export const fetchTenders = async (req, reply) => {
             sortBy,
             orderBy,
 
-            organization: organization
-                ? organization.split(",")
+            organisation: organisation
+                ? organisation.split(",")
                 : [],
 
             state: state

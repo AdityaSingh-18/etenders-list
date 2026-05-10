@@ -39,7 +39,7 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 interface TenderDetails {
     // General
-    organisation_chain: string;
+    organisation: string;
     reference_number: string;
     tender_id: string;
     withdrawal_allowed: boolean;
@@ -343,7 +343,7 @@ export const TenderDetails = () => {
 
                     <div className="flex items-start gap-2 text-sm text-white/60 mb-8">
                         <Building2 size={15} className="shrink-0 mt-0.5" />
-                        <span>{fmt(details.organisation_chain)}</span>
+                        <span>{fmt(details.organisation)}</span>
                     </div>
 
                     <div className="flex flex-wrap items-stretch divide-x divide-white/10 border border-white/15 rounded-xl w-fit overflow-hidden bg-white/5 backdrop-blur-sm">
@@ -441,7 +441,7 @@ export const TenderDetails = () => {
                                 />
                                 <Field
                                     label="Organisation"
-                                    value={details.organisation_chain}
+                                    value={details.organisation}
                                     icon={Building2}
                                 />
                                 <Field
