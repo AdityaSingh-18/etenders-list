@@ -35,7 +35,7 @@ export const FilterDialog = ({
 
     const dialogTitle =
         openDialog === "org"
-            ? "Select organisations"
+            ? "Select Organisations"
             : openDialog === "state"
                 ? "Select States"
                 : "Enter Amount Range";

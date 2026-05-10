@@ -41,7 +41,7 @@ export const Tenders = () => {
                                         <SimpleSkeleton />
                                     </div>
                                 ) : tenders.length > 0 ? (
-                                    <div className="space-y-4">
+                                    <div className="space-y-2">
                                         <SortTenders />
 
                                         <section aria-label="Tender results" className="grid grid-cols-1 gap-4">

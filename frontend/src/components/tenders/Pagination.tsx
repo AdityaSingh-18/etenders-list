@@ -14,6 +14,11 @@ export const Pagination = () => {
 
         setCurrentPage(page);
         await fetchTenders({ page });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+        });
     };
 
     if (totalPages <= 1) return null;

@@ -187,7 +187,7 @@ export const FilterSection = () => {
 
             <div className="space-y-3">
                 <FilterButton
-                    title="organisation"
+                    title="Organisation"
                     value={
                         tenderFilters.organisation.length > 0
                             ? `${tenderFilters.organisation.length} selected`

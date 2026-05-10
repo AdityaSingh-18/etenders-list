@@ -70,7 +70,7 @@ export const SortTenders = () => {
     };
 
     return (
-        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3 py-2 
+        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3
             mt-2 sm:mt-0">
             <p className="font-semibold text-slate-600">
                 Showing{" "}
@@ -140,18 +140,18 @@ export const SortTenders = () => {
                         onClick={handleRefresh}
                         disabled={refresh}
                         aria-label="Refresh tenders"
-                        className={`${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
+                        className={`py-2 ${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
                     >
                         <RefreshCw
                             size={24}
                             className={`text-green-500 ${refresh ? "animate-spin" : ""}`}
                         />
                     </button>
-                        <span className="absolute top-9 -right-5 px-3 py-2 bg-gray-900 text-white text-sm 
-                            font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity 
-                            whitespace-nowrap pointer-events-none">
-                            Refresh
-                        </span>
+                    <span className="absolute top-9 -right-5 px-3 py-2 bg-gray-900 text-white text-sm 
+                        font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity 
+                        whitespace-nowrap pointer-events-none">
+                        Refresh
+                    </span>
                 </div>
             </div>
         </div>
