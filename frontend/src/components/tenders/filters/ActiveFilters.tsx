@@ -52,7 +52,7 @@ export const ActiveFilters = ({
                             text-xs font-semibold text-green-600 transition-colors hover:bg-green-100"
                     >
                         {item}
-                        <X size={14} />
+                        <X size={14} className="shrink-0"/>
                     </button>
                 ))}
 
@@ -65,7 +65,7 @@ export const ActiveFilters = ({
                             text-xs font-semibold text-teal-600 transition-colors hover:bg-teal-100"
                     >
                         {item}
-                        <X size={14} />
+                        <X size={14} className="shrink-0"/>
                     </button>
                 ))}
 
@@ -78,7 +78,7 @@ export const ActiveFilters = ({
                             text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
                     >
                         {item}
-                        <X size={14} />
+                        <X size={14} className="shrink-0"/>
                     </button>
                 ))}
 
@@ -90,7 +90,7 @@ export const ActiveFilters = ({
                             text-xs font-semibold text-purple-600 transition-colors hover:bg-purple-100"
                     >
                         {filters.dateType} today
-                        <X size={14} />
+                        <X size={14} className="shrink-0"/>
                     </button>
                 )}
 
@@ -102,7 +102,7 @@ export const ActiveFilters = ({
                             text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-100"
                     >
                        `₹${filters.minAmount ?? 0} - ₹${filters.maxAmount ?? "Any"}`
-                        <X size={14} />
+                        <X size={14} className="shrink-0"/>
                     </button>
                 )}
             </div>

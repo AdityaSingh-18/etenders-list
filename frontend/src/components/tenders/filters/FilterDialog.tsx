@@ -64,7 +64,7 @@ export const FilterDialog = ({
             <div
                 role="dialog"
                 aria-modal="true"
-                className="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white px-8 py-4"
+                className="relative w-full max-w-2xl rounded-3xl border border-slate-200 bg-white px-8 py-4"
             >
                 <div className="flex items-center justify-between">
                     <div>

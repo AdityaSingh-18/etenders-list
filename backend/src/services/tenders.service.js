@@ -244,7 +244,7 @@ export const getTenders = async ({
     // state filter
     if (state?.length > 0) {
         conditions.push(`
-            state = ANY($${values.length + 1})
+            TRIM(state) ILIKE ANY($${values.length + 1})
         `);
 
         values.push(state);
@@ -253,7 +253,7 @@ export const getTenders = async ({
     // department filter
     if (department?.length > 0) {
         conditions.push(`
-            department = ANY($${values.length + 1})
+            TRIM(department) ILIKE ANY($${values.length + 1})
         `);
 
         values.push(department);
@@ -262,7 +262,7 @@ export const getTenders = async ({
     // category filter
     if (category?.length > 0) {
         conditions.push(`
-            product_category = ANY($${values.length + 1})
+            TRIM(product_category) ILIKE ANY($${values.length + 1})
         `);
 
         values.push(category);

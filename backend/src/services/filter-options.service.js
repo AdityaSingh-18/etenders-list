@@ -32,7 +32,6 @@ const getOptions = async (tableName) => {
         ORDER BY tender_count DESC, name ASC
     `);
 
-    console.log(res);
     return res.rows;
 };
 
