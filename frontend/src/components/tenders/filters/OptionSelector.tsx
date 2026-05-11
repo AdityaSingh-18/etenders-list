@@ -17,7 +17,6 @@ export const OptionSelector = ({
 }: OptionSelectorProps) => {
 
     const optionNames = options.map((item) => item.name);
-    
     const allSelected = optionNames.length > 0 && selectedValues.length === options.length;
 
     return (

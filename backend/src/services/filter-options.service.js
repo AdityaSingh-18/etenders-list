@@ -1,7 +1,7 @@
 import { pool } from "../db/pool.js";
 
 const insertFilterOption = async (tableName, name) => {
-    if (!name) return;
+    if (!name)   return;
 
     const value = String(name).trim().toUpperCase();
 
@@ -32,6 +32,7 @@ const getOptions = async (tableName) => {
         ORDER BY tender_count DESC, name ASC
     `);
 
+    console.log(res);
     return res.rows;
 };
 

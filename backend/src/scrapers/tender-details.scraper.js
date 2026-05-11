@@ -74,10 +74,13 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
         
         const state = pincodeData?.[0]?.state ?? null;
 
+        const organisation = getValue("Organisation Chain");
+        const department = getDepartment(organisation);
+
         return {
             // Basic details
-            organisation: getValue("Organisation Chain"),
-            department: getDepartment(organisation),
+            organisation,
+            department,
             reference_number: getValue("Tender Reference Number"),
             tender_id: getValue("Tender ID"),
             withdrawal_allowed: parseBoolean(getValue("Withdrawal Allowed")),

@@ -215,9 +215,9 @@ export const FilterSection = () => {
     };
 
     const getCurrentOptions = () => {
-        if (openDialog === "state") return stateOptions;
-        if (openDialog === "department") return departmentOptions;
-        if (openDialog === "category") return categoryOptions;
+        if (openDialog === "state")     return stateOptions;
+        if (openDialog === "department")    return departmentOptions;
+        if (openDialog === "category")  return categoryOptions;
 
         return [];
     };

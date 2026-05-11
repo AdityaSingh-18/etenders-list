@@ -441,8 +441,8 @@ export const TenderDetails = () => {
                                     mono
                                 />
                                 <Field
-                                    label="Organisation"
-                                    value={details.organisation}
+                                    label="Department"
+                                    value={details.department}
                                     icon={Building2}
                                 />
                                 <Field

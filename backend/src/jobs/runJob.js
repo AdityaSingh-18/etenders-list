@@ -3,8 +3,6 @@ import pLimit from "p-limit";
 import { tenderUrls } from "../config/tenders.config.js";
 import { processTenders } from "../processors/tenders.processor.js";
 
-let isJobRunning = false;
-
 const formatJobTime = () => {
     return new Date()
         .toLocaleString("en-IN", {

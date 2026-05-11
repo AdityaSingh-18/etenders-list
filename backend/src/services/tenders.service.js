@@ -1,10 +1,11 @@
 import { pool } from "../db/pool.js";
+import { insertFilterOptions } from "./filter-options.service.js";
 
 // insert new tenders in table
 export const insertTenders = async (tender_details) => {
     try{ 
         // insert data in tenders table
-        await pool.query(
+        const res = await pool.query(
             `INSERT INTO tenders (
                 tender_type,
                 source,
@@ -23,7 +24,8 @@ export const insertTenders = async (tender_details) => {
                 published_date
             )
             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
-            ON CONFLICT (tender_id) DO NOTHING`,
+            ON CONFLICT (tender_id) DO NOTHING
+            RETURNING tender_id`,
             [
                 tender_details.tender_type,
                 tender_details.source,
@@ -42,6 +44,10 @@ export const insertTenders = async (tender_details) => {
                 tender_details.published_date
             ],
         );
+
+        if (res.rowCount > 0) {
+            await insertFilterOptions(tender_details);
+        }
     }
     catch(err) {
         console.error("Insert failed for tender:", tender_details.tender_id);
