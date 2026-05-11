@@ -8,6 +8,7 @@ export const tenderDetailsDB = async () => {
             id SERIAL PRIMARY KEY,
             
             organisation TEXT,
+            department TEXT,
             reference_number TEXT,
             tender_id TEXT UNIQUE,
             withdrawal_allowed BOOLEAN,
@@ -55,7 +56,7 @@ export const tenderDetailsDB = async () => {
             nda_allowed BOOLEAN,
             preferential_allowed BOOLEAN,
 
-            published_at TIMESTAMP,
+            published_date TIMESTAMP,
             bid_opening TIMESTAMP,
             doc_download_sale_start TIMESTAMP,
             doc_download_sale_end TIMESTAMP,

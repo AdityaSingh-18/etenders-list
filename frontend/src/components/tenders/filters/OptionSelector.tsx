@@ -1,9 +1,11 @@
+import type { FilterOption } from "../../../services/filterOptionsApi";
+
 type OptionSelectorProps = {
-    options: string[];
+    options: FilterOption[];
     selectedValues: string[];
-    filterType: "organisation" | "state";
-    onToggle: (type: "organisation" | "state", value: string) => void;
-    onSelectAll: (type: "organisation" | "state", options: string[]) => void;
+    filterType: "state" | "department" | "category";
+    onToggle: (type: "state" | "department" | "category", value: string) => void;
+    onSelectAll: (type: "state" | "department" | "category", options: string[]) => void;
 };
 
 export const OptionSelector = ({
@@ -13,7 +15,10 @@ export const OptionSelector = ({
     onToggle,
     onSelectAll,
 }: OptionSelectorProps) => {
-    const allSelected = selectedValues.length === options.length;
+
+    const optionNames = options.map((item) => item.name);
+    
+    const allSelected = optionNames.length > 0 && selectedValues.length === options.length;
 
     return (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -32,17 +37,17 @@ export const OptionSelector = ({
                 <input
                     type="checkbox"
                     checked={allSelected}
-                    onChange={() => onSelectAll(filterType, options)}
+                    onChange={() => onSelectAll(filterType, optionNames)}
                     className="size-4 cursor-pointer accent-blue-600"
                 />
             </label>
 
             {options.map((item) => {
-                const checked = selectedValues.includes(item);
+                const checked = selectedValues.includes(item.name);
 
                 return (
                     <label
-                        key={item}
+                        key={item.id}
                         className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 
                             text-sm font-semibold transition-colors
                             ${checked
@@ -51,15 +56,26 @@ export const OptionSelector = ({
                             }`}
                     >
                         <span>
-                            {item}
+                            {item.name}
                         </span>
 
-                        <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => onToggle(filterType, item)}
-                            className="size-4 cursor-pointer accent-blue-600"
-                        />
+                        <div className="flex shrink-0 items-center gap-2">
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-semibold
+                                ${checked
+                                    ? "bg-blue-100 text-blue-700"
+                                    : "bg-slate-100 text-slate-500"
+                                }`
+                            }>
+                                {item.tender_count}
+                            </span>
+
+                            <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => onToggle(filterType, item.name)}
+                                className="size-4 cursor-pointer accent-blue-600"
+                            />
+                        </div>
                     </label>
                 );
             })}

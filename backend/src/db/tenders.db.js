@@ -9,17 +9,37 @@ export const tendersDB = async () => {
             
             tender_type TEXT,
             source TEXT,
-            
-            tender_id TEXT UNIQUE,
+
             title TEXT,
+            tender_id TEXT UNIQUE,
             reference_number TEXT,
-            
+
             tender_value NUMERIC,
             opening_date TIMESTAMP,
             closing_date TIMESTAMP,
             
+            state TEXT,
+            department TEXT,
             product_category TEXT,
-            state TEXT
-        )
+            published_date TIMESTAMP
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_state
+        ON tenders(state);
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_department
+        ON tenders(department);
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_product_category
+        ON tenders(product_category);
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_published_date
+        ON tenders(published_date);
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_opening_date
+        ON tenders(opening_date);
+
+        CREATE INDEX IF NOT EXISTS idx_tenders_closing_date
+        ON tenders(closing_date);
     `);
-}
+};

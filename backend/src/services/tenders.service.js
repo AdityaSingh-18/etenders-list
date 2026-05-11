@@ -9,33 +9,37 @@ export const insertTenders = async (tender_details) => {
                 tender_type,
                 source,
 
-                tender_id,
                 title,
+                tender_id,
                 reference_number,
 
                 tender_value,
                 opening_date,
                 closing_date,
 
+                state,
+                department,
                 product_category,
-                state
+                published_date
             )
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
             ON CONFLICT (tender_id) DO NOTHING`,
             [
                 tender_details.tender_type,
                 tender_details.source,
 
-                tender_details.tender_id,
                 tender_details.title,
+                tender_details.tender_id,
                 tender_details.reference_number,
 
                 tender_details.tender_value,
                 tender_details.opening_date,
                 tender_details.closing_date,
                 
+                tender_details.state,
+                tender_details.department,
                 tender_details.product_category,
-                tender_details.state
+                tender_details.published_date
             ],
         );
     }
@@ -51,6 +55,7 @@ export const insertTenderDetails = async (tender_details) => {
             `
             INSERT INTO tender_details (
                 organisation,
+                department,
                 reference_number,
                 tender_id,
                 withdrawal_allowed,
@@ -98,7 +103,7 @@ export const insertTenderDetails = async (tender_details) => {
                 nda_allowed,
                 preferential_allowed,
 
-                published_at,
+                published_date,
                 bid_opening,
                 doc_download_sale_start,
                 doc_download_sale_end,
@@ -119,11 +124,12 @@ export const insertTenderDetails = async (tender_details) => {
                 $21,$22,$23,$24,$25,$26,$27,$28,$29,$30,
                 $31,$32,$33,$34,$35,$36,$37,$38,$39,$40,
                 $41,$42,$43,$44,$45,$46,$47,$48,$49,$50,
-                $51,$52,$53,$54,$55,$56
+                $51,$52,$53,$54,$55,$56,$57
             )
             ON CONFLICT (tender_id) DO NOTHING`,
             [
                 tender_details.organisation,
+                tender_details.department,
                 tender_details.reference_number,
                 tender_details.tender_id,
                 tender_details.withdrawal_allowed,
@@ -171,7 +177,7 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.nda_allowed,
                 tender_details.preferential_allowed,
 
-                tender_details.published_at,
+                tender_details.published_date,
                 tender_details.bid_opening,
                 tender_details.doc_download_sale_start,
                 tender_details.doc_download_sale_end,
@@ -201,8 +207,9 @@ export const getTenders = async ({
     sortBy = "opening_date",
     orderBy = "latest",
 
-    organisation = [],
     state = [],
+    department = [],
+    category = [],
 
     minAmount = null,
     maxAmount = null,
@@ -228,15 +235,6 @@ export const getTenders = async ({
     const conditions = [];
     const values = [];
 
-    // organisation filter
-    if (organisation?.length > 0) {
-        conditions.push(`
-            organisation = ANY($${values.length + 1})
-        `);
-
-        values.push(organisation);
-    }
-
     // state filter
     if (state?.length > 0) {
         conditions.push(`
@@ -244,6 +242,24 @@ export const getTenders = async ({
         `);
 
         values.push(state);
+    }
+
+    // department filter
+    if (department?.length > 0) {
+        conditions.push(`
+            department = ANY($${values.length + 1})
+        `);
+
+        values.push(department);
+    }
+
+    // category filter
+    if (category?.length > 0) {
+        conditions.push(`
+            product_category = ANY($${values.length + 1})
+        `);
+
+        values.push(category);
     }
 
     // min amount
@@ -266,15 +282,24 @@ export const getTenders = async ({
 
     // quick date filters
     if (dateType === "closing") {
-        conditions.push(`closing_date::date = CURRENT_DATE`);
+        conditions.push(`
+            closing_date >= CURRENT_DATE
+            AND closing_date < CURRENT_DATE + INTERVAL '1 day'
+        `);
     }
 
     if (dateType === "opening") {
-        conditions.push(`opening_date::date = CURRENT_DATE`);
+        conditions.push(`
+            opening_date >= CURRENT_DATE
+            AND opening_date < CURRENT_DATE + INTERVAL '1 day'
+        `);
     }
 
     if (dateType === "published") {
-        conditions.push(`published_at::date = CURRENT_DATE`);
+        conditions.push(`
+            published_date >= CURRENT_DATE
+            AND published_date < CURRENT_DATE + INTERVAL '1 day'
+        `);
     }
 
     const whereClause =
@@ -315,15 +340,15 @@ export const getTenders = async ({
 };
 
 // get tender details
-export const getTenderDetails = async (id) => {
+export const getTenderDetails = async (tenderId) => {
     try {
         const res = await pool.query(
             `
             SELECT *
             FROM tender_details
-            WHERE id = $1
+            WHERE tender_id = $1
             `,
-            [id]
+            [tenderId]
         );
 
         return res.rows[0];
@@ -358,8 +383,9 @@ export const getClosingTodayTenders = async () => {
         const res = await pool.query(`
             SELECT *
             FROM tenders
-            WHERE closing_date::date = CURRENT_DATE
-            ORDER BY closing_date ASC
+            WHERE closing_date >= CURRENT_DATE
+            AND closing_date < CURRENT_DATE + INTERVAL '1 day'
+            ORDER BY published_date DESC NULLS LAST, id DESC
             LIMIT 20
         `);
 

@@ -13,8 +13,9 @@ export const fetchTenders = async (req, reply) => {
             sortBy = "opening_date",
             orderBy = "latest",
             
-            organisation = "",
             state = "",
+            department = "",
+            category = "", 
 
             minAmount = null,
             maxAmount = null,
@@ -28,12 +29,16 @@ export const fetchTenders = async (req, reply) => {
             sortBy,
             orderBy,
 
-            organisation: organisation
-                ? organisation.split(",")
-                : [],
-
             state: state
                 ? state.split(",")
+                : [],
+
+            department: department
+                ? department.split(",")
+                : [],
+            
+            category: category
+                ? category.split(",")
                 : [],
 
             minAmount: minAmount !== null

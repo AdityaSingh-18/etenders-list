@@ -5,11 +5,19 @@ type FilterButtonProps = {
     title: string;
     value: string;
     icon: LucideIcon;
-    color: "blue" | "green" | "orange";
+    color: "orange" | "teal" | "blue" | "green";
     onClick: () => void;
 };
 
 const colorClasses = {
+    orange: {
+        hover: "hover:border-orange-200 hover:bg-orange-50",
+        icon: "bg-orange-50 text-orange-600",
+    },
+    teal: {
+        hover: "hover:border-teal-200 hover:bg-teal-50",
+        icon: "bg-teal-50 text-teal-600",
+    },
     blue: {
         hover: "hover:border-blue-200 hover:bg-blue-50",
         icon: "bg-blue-50 text-blue-600",
@@ -17,10 +25,6 @@ const colorClasses = {
     green: {
         hover: "hover:border-green-200 hover:bg-green-50",
         icon: "bg-green-50 text-green-600",
-    },
-    orange: {
-        hover: "hover:border-orange-200 hover:bg-orange-50",
-        icon: "bg-orange-50 text-orange-600",
     },
 };
 

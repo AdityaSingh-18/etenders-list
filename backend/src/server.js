@@ -1,8 +1,9 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { tendersDB } from "./db/tenders.db.js";
-import { tenderDetailsDB } from "./db/tender-details.db.js";
 import { tendersRoute } from "./routes/tenders.route.js";
+import { tenderDetailsDB } from "./db/tender-details.db.js";
+import { filterOptionsRoute } from "./routes/filter-options.route.js";
 import { runJob } from "./jobs/runJob.js";
 // import { getTenders } from "./services/tenders.service.js";
 
@@ -11,6 +12,8 @@ const fastify = Fastify();
 fastify.register(cors, { origin: ["*"] });
 
 fastify.register(tendersRoute, { prefix: "/api" });
+
+fastify.register(filterOptionsRoute, { prefix: "/api" });
 
 const start = async () => {
     try {

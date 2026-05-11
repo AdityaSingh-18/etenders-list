@@ -19,12 +19,16 @@ export const getTenders = async ({
             sortBy: sortFilters.sortBy,
             orderBy: sortFilters.orderBy,
 
-            organisation: tenderFilters.organisation.length > 0
-                ? tenderFilters.organisation.join(",")
-                : undefined,
-
             state: tenderFilters.state.length > 0
                 ? tenderFilters.state.join(",")
+                : undefined,
+
+            department: tenderFilters.department.length > 0
+                ? tenderFilters.department.join(",")
+                : undefined,
+
+            category: tenderFilters.category.length > 0
+                ? tenderFilters.category.join(",")
                 : undefined,
 
             minAmount: tenderFilters.minAmount ?? undefined,

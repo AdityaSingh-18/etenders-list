@@ -11,7 +11,13 @@ import {
     type QuickFilterType,
     type RemovableFilterType,
 } from "./filterConfig";
-import { Building2, IndianRupee, MapPinned } from "lucide-react";
+import { Building2, IndianRupee, Layers3, MapPinned } from "lucide-react";
+import {
+    getCategoryOptions,
+    getDepartmentOptions,
+    getStateOptions,
+    type FilterOption,
+} from "../../../services/filterOptionsApi";
 
 export const FilterSection = () => {
     const tenderFilters = useTenderStore((state) => state.tenderFilters);
@@ -23,9 +29,43 @@ export const FilterSection = () => {
     const [openDialog, setOpenDialog] = useState<DialogType>(null);
     const [amountError, setAmountError] = useState("");
 
+    const [departmentOptions, setDepartmentOptions] = useState<FilterOption[]>([]);
+    const [stateOptions, setStateOptions] = useState<FilterOption[]>([]);
+    const [categoryOptions, setCategoryOptions] = useState<FilterOption[]>([]);
+    const [loadingOptions, setLoadingOptions] = useState(false);
+    
     useEffect(() => {
         setTempFilters(tenderFilters);
     }, [tenderFilters]);
+
+    const fetchOptionsByDialog = async (dialog: DialogType) => {
+        if (!dialog || dialog === "amount") return;
+
+        try {
+            setLoadingOptions(true);
+
+            if (dialog === "state") {
+                const data = await getStateOptions();
+                setStateOptions(data);
+            }
+
+            if (dialog === "department") {
+                const data = await getDepartmentOptions();
+                setDepartmentOptions(data);
+            }
+
+            if (dialog === "category") {
+                const data = await getCategoryOptions();
+                setCategoryOptions(data);
+            }
+        } 
+        catch (err) {
+            console.error("Failed to fetch filter options", err);
+        } 
+        finally {
+            setLoadingOptions(false);
+        }
+    };
 
     const fetchWithFilters = async (filters: TenderFilters) => {
         setCurrentPage(1);
@@ -39,13 +79,15 @@ export const FilterSection = () => {
         });
     };
 
-    const openFilterDialog = (dialog: DialogType) => {
+    const openFilterDialog = async (dialog: DialogType) => {
         const activeElement = document.activeElement as HTMLElement | null;
         activeElement?.blur();
 
         setAmountError("");
         setTempFilters(tenderFilters);
         setOpenDialog(dialog);
+
+        await fetchOptionsByDialog(dialog);
     };
 
     const closeDialog = () => {
@@ -70,7 +112,7 @@ export const FilterSection = () => {
     };
 
     const toggleSelect = (
-        type: "organisation" | "state",
+        type: "state" | "department" | "category",
         value: string
     ) => {
         setTempFilters((prev) => {
@@ -86,7 +128,7 @@ export const FilterSection = () => {
     };
 
     const selectAll = (
-        type: "organisation" | "state",
+        type: "state" | "department" | "category",
         options: string[]
     ) => {
         setTempFilters((prev) => ({
@@ -105,7 +147,7 @@ export const FilterSection = () => {
     ) => {
         let updatedFilters: TenderFilters = tenderFilters;
 
-        if (type === "organisation" || type === "state") {
+        if (type === "state" || type === "department" || type === "category") {
             updatedFilters = {
                 ...tenderFilters,
                 [type]: tenderFilters[type].filter((item) => item !== value),
@@ -139,17 +181,24 @@ export const FilterSection = () => {
     const handleClear = () => {
         setAmountError("");
 
-        if (openDialog === "org") {
-            setTempFilters((prev) => ({
-                ...prev,
-                organisation: [],
-            }));
-        }
-
         if (openDialog === "state") {
             setTempFilters((prev) => ({
                 ...prev,
                 state: [],
+            }));
+        }
+
+        if (openDialog === "department") {
+            setTempFilters((prev) => ({
+                ...prev,
+                department: [],
+            }));
+        }
+
+        if (openDialog === "category") {
+            setTempFilters((prev) => ({
+                ...prev,
+                category: [],
             }));
         }
 
@@ -171,6 +220,14 @@ export const FilterSection = () => {
         await fetchWithFilters(updatedFilters);
     };
 
+    const getCurrentOptions = () => {
+        if (openDialog === "state") return stateOptions;
+        if (openDialog === "department") return departmentOptions;
+        if (openDialog === "category") return categoryOptions;
+
+        return [];
+    };
+
     return (
         <section className="hidden lg:flex sticky top-16 z-50 h-[90vh] w-72 shrink-0 flex-col gap-4 
             self-start overflow-y-auto border-r border-slate-200 bg-white px-5 py-5 shadow-sm"
@@ -186,17 +243,6 @@ export const FilterSection = () => {
             />
 
             <div className="space-y-3">
-                <FilterButton
-                    title="Organisation"
-                    value={
-                        tenderFilters.organisation.length > 0
-                            ? `${tenderFilters.organisation.length} selected`
-                            : "Select organisations"
-                    }
-                    icon={Building2}
-                    color="blue"
-                    onClick={() => openFilterDialog("org")}
-                />
 
                 <FilterButton
                     title="State"
@@ -206,8 +252,32 @@ export const FilterSection = () => {
                             : "Select states"
                     }
                     icon={MapPinned}
-                    color="green"
+                    color="orange"
                     onClick={() => openFilterDialog("state")}
+                />
+
+                <FilterButton
+                    title="Department"
+                    value={
+                        tenderFilters.department.length > 0
+                            ? `${tenderFilters.department.length} selected`
+                            : "Select departments"
+                    }
+                    icon={Building2}
+                    color="teal"
+                    onClick={() => openFilterDialog("department")}
+                />
+
+                <FilterButton
+                    title="Category"
+                    value={
+                        tenderFilters.category.length > 0
+                            ? `${tenderFilters.category.length} selected`
+                            : "Select categories"
+                    }
+                    icon={Layers3}
+                    color="blue"
+                    onClick={() => openFilterDialog("category")}
                 />
 
                 <FilterButton
@@ -218,7 +288,7 @@ export const FilterSection = () => {
                             : "Enter amount range"
                     }
                     icon={IndianRupee}
-                    color="orange"
+                    color="green"
                     onClick={() => openFilterDialog("amount")}
                 />
             </div>
@@ -234,6 +304,8 @@ export const FilterSection = () => {
                 setTempFilters={setTempFilters}
                 amountError={amountError}
                 setAmountError={setAmountError}
+                loadingOptions={loadingOptions}
+                options={getCurrentOptions()}
                 onClose={closeDialog}
                 onClear={handleClear}
                 onApply={applyFilters}

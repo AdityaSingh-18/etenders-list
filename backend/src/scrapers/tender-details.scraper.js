@@ -32,6 +32,43 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
             return parseText(val);
         };
 
+        const getDepartment = (organisation) => {
+            if (!organisation) return null;
+
+            const parts = String(organisation)
+                .split("||")
+                .map((part) => part.trim())
+                .filter((part) => part && part.toUpperCase() !== "NA");
+
+            if (parts.length === 0)     return null;
+
+            const departmentKeywords = [
+                "DEPARTMENT",
+                "MINISTRY",
+                "BOARD",
+                "CORPORATION",
+                "AUTHORITY",
+                "COMMISSION",
+                "DIRECTORATE",
+                "COUNCIL",
+                "NIGAM",
+                "PARISHAD",
+                "PWD",
+                "RAILWAY",
+                "MUNICIPAL",
+                "PANCHAYAT",
+                "PANCHAYATI",
+            ];
+
+            const matchedDepartment = parts.find((part) =>
+                departmentKeywords.some((keyword) =>
+                    part.toUpperCase().includes(keyword)
+                )
+            );
+
+            return (matchedDepartment ?? parts[0]).toUpperCase();
+        };
+
         const pincode = getValue("Pincode");
         const pincodeData = search(pincode);
         
@@ -40,6 +77,7 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
         return {
             // Basic details
             organisation: getValue("Organisation Chain"),
+            department: getDepartment(organisation),
             reference_number: getValue("Tender Reference Number"),
             tender_id: getValue("Tender ID"),
             withdrawal_allowed: parseBoolean(getValue("Withdrawal Allowed")),
@@ -91,7 +129,7 @@ export const scrapeTenderDetails = async (page, detail_url, source) => {
             preferential_allowed: parseBoolean(getValue("Allow Preferential Bidder")),
 
             // Dates
-            published_at: parseDate(getValue("Published Date")),
+            published_date: parseDate(getValue("Published Date")),
             bid_opening: parseDate(getValue("Bid Opening Date")),
             doc_download_sale_start: parseDate(getValue("Document Download / Sale Start Date")),
             doc_download_sale_end: parseDate(getValue("Document Download / Sale End Date")),
