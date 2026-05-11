@@ -102,7 +102,7 @@ export const FilterSection = () => {
             tempFilters.maxAmount !== null &&
             tempFilters.minAmount > tempFilters.maxAmount
         ) {
-            setAmountError("Min amount should be less than max amount.");
+            setAmountError("Max amount should be greater than min amount.");
             return;
         }
 
@@ -161,16 +161,10 @@ export const FilterSection = () => {
             };
         }
 
-        if (type === "minAmount") {
+        if (type === "amount") {
             updatedFilters = {
                 ...tenderFilters,
                 minAmount: null,
-            };
-        }
-
-        if (type === "maxAmount") {
-            updatedFilters = {
-                ...tenderFilters,
                 maxAmount: null,
             };
         }
@@ -230,7 +224,7 @@ export const FilterSection = () => {
 
     return (
         <section className="hidden lg:flex sticky top-16 z-50 h-[90vh] w-72 shrink-0 flex-col gap-4 
-            self-start overflow-y-auto border-r border-slate-200 bg-white px-5 py-5 shadow-sm"
+            self-start overflow-y-auto border-r border-slate-200 bg-white px-5 py-4 shadow-sm"
         >
             <h2 className="text-2xl font-bold text-slate-700">
                 Filter By

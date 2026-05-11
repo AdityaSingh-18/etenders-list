@@ -37,7 +37,7 @@ export const Tenders = () => {
                         <div className="mx-auto flex min-h-[70vh] w-full max-w-7xl flex-col">
                             <div className="flex flex-1 flex-col">
                                 {loading ? (
-                                    <div className="space-y-4 pt-4">
+                                    <div className="space-y-4">
                                         <SimpleSkeleton />
                                     </div>
                                 ) : tenders.length > 0 ? (
@@ -50,7 +50,7 @@ export const Tenders = () => {
                                     </div>
                                 ) : (
                                     <div className="flex flex-1 w-full items-center justify-center rounded-3xl border border-slate-200 
-                                        bg-white px-6 py-10 text-center shadow-md shadow-slate-200"
+                                        bg-white px-6 py-10 mt-2 text-center shadow-lg shadow-slate-200"
                                     >
                                             <div className="flex max-w-md flex-col items-center justify-center">
                                                 <div className="mb-4 flex size-16 items-center justify-center rounded-full border 

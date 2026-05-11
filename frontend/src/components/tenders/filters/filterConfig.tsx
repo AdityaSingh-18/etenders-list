@@ -17,6 +17,5 @@ export type RemovableFilterType =
     | "state"
     | "department"
     | "category"
-    | "dateType"
-    | "minAmount"
-    | "maxAmount";
+    | "amount"
+    | "dateType";

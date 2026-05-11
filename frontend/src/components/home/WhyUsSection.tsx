@@ -1,5 +1,4 @@
 import { WhyUsCard } from "../common/WhyUsCard";
-import { SimpleSkeleton } from "../skeletons/TendersSkeleton";
 
 export const WhyUsSection = () => {
     return (
@@ -16,7 +15,6 @@ export const WhyUsSection = () => {
 
                 <WhyUsCard />
             </div>
-            <SimpleSkeleton />
         </section>
     );
 };
