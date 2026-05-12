@@ -1,12 +1,10 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
 
 type NavItems = {
     name: string,
     path: string,
-}
-
-type Category = {
-    name: string;
 }
 
 const navItems: NavItems[] = [
@@ -16,15 +14,24 @@ const navItems: NavItems[] = [
     { name: "Contact Us", path: "/contact" },
 ];
 
-const categoryList: Category[] = [
-    { name: "Construction" },
-    { name: "IT" },
-    { name: "Electrical" },
-    { name: "Healthcare" },
-]
-
 export const Footer = () => {
     const navigate = useNavigate();
+
+    const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
+    
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const data = await getCategoryOptions();
+                setTopCategories(data);
+            } 
+            catch (error) {
+                console.error("Failed to fetch categories", error);
+            }
+        };
+
+        fetchCategories();
+    }, []);
     
     return (
         <footer className="py-4 md:py-6 px-4 md:px-8 md:mx-2 mt-8 rounded-t-[50px] md:rounded-t-[70px] bg-[rgb(7,40,60)]">
@@ -72,13 +79,13 @@ export const Footer = () => {
                         </span>
                     </h3>
 
-                    <ul className="space-y-3 text-slate-200 tracking-wide">
-                        {categoryList.map((v) => 
+                    <ul className="space-y-3 text-slate-200 tracking-wide lowercase">
+                        {topCategories.slice(0, 5).map((v) => 
                             <li key={v.name} className="flex">
                                 <button
                                     type="button"
                                     className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
-                                        transition-transform duration-300"
+                                        transition-transform duration-300 capitalize"
                                 >
                                     {v.name}
                                 </button> 

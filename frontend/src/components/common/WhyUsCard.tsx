@@ -41,7 +41,7 @@ export const WhyUsCard = () => {
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
         {cards.map((v, i) => (
             <div key={v.title} className={`rounded-2xl bg-white flex items-start gap-3 
-                ${activeCard === i ? "-translate-y-2 border-indigo-400 shadow-lg shadow-indigo-200" 
+                ${activeCard === i ? "-translate-y-2 border-indigo-400 shadow-lg shadow-indigo-300" 
                 : "border-transparent shadow-md shadow-slate-200"} 
                 transition-all duration-500 border-t-6 px-4 md:px-6 py-2 md:py-4`}
             >

@@ -3,7 +3,7 @@ import { pool } from "../db/pool.js";
 const insertFilterOption = async (tableName, name) => {
     if (!name)   return;
 
-    const value = String(name).trim().toUpperCase();
+    const value = String(name).trim().toLowerCase();
 
     if (!value || value === "NA") return;
 

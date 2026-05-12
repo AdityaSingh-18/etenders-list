@@ -20,7 +20,7 @@ export const SideBar = () => {
     };
 
     return (
-        <aside className={`fixed right-0 top-0 z-50 h-screen w-72 overflow-y-auto border-l border-slate-200 
+        <aside className={`fixed left-0 top-0 z-50 h-screen w-72 overflow-y-auto border-l border-slate-200 
             bg-white px-3 py-4 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-in-out 
             md:w-80 md:px-5 lg:hidden ${sidebarOpen ? "translate-x-0" : "translate-x-full"}`}
         >

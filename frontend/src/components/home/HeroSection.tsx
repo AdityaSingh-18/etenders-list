@@ -1,9 +1,27 @@
 import { SearchBar } from "../common/SearchBar";
 import HeroImage from "../../assets/home/HeroImage.jpg";
+import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
+import { useEffect, useState } from "react";
 
 export const HeroSection = () => {
+    const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
+
+    useEffect(() => {
+        const fetchCategories = async () => {
+            try {
+                const data = await getCategoryOptions();
+                setTopCategories(data);
+            } 
+            catch (error) {
+                console.error("Failed to fetch categories", error);
+            }
+        };
+
+        fetchCategories();
+    }, []);
+
     return (
-        <section className="h-screen w-full bg-indigo-50 -mt-20 px-4">
+        <section className="h-screen w-full bg-gradient-to-b from-indigo-50 via-white to-indigo-50 -mt-20 px-4">
             <div className="h-full max-w-7xl mx-auto flex items-center justify-between gap-4">
                 <div className="w-full flex flex-col justify-center text-center">
                     <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
@@ -15,25 +33,25 @@ export const HeroSection = () => {
                         Across India
                     </h1>
 
-                    <p className="text-slate-600 text-sm sm:text-base md:text-lg mt-4 md:mx-0">
+                    <p className="text-slate-600 text-sm sm:text-base md:text-lg mt-2 mb-4">
                         Search, filter, and track government and private tenders
                         in one place.
                     </p>
 
-                    <div className="w-full max-w-xl mx-auto flex flex-col gap-3 py-3">
+                    <div className="w-full max-w-2xl mx-auto flex flex-col gap-3 mt-2">
                         <SearchBar /> 
                     </div>
 
-                    <div className="flex flex-wrap justify-center justify-center gap-3 mt-4 text-sm">
-                        {["Construction", "IT", "Electrical", "Healthcare"].map(
+                    <div className="max-w-lg mx-auto flex flex-wrap justify-center justify-center gap-3 mt-4 text-xs">
+                        {topCategories.slice(0, 5).map(
                             (category) => (
                                 <button
-                                    key={category}
+                                    key={category.name}
                                     type="button"
-                                    className="px-4 py-2 bg-white rounded-full border border-slate-300 
+                                    className="px-3 py-1.5 bg-white rounded-full border border-slate-300 capitalize 
                                     text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
                                 >
-                                    {category}
+                                    {category.name}
                                 </button>
                             )
                         )}

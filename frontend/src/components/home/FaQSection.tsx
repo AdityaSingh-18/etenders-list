@@ -28,7 +28,7 @@ export const FAQSection = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
     return (
-        <section className="bg-white px-4 py-8 md:py-12">
+        <section className="bg-white px-4 md:px-8 py-8 md:py-12">
             <div className="mx-auto max-w-4xl">
                 <div className="mb-10 text-center md:mb-12">
                     <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 
