@@ -39,6 +39,9 @@ type TenderStore = {
     setSortFilters: (filters: SortFilters) => void;
     setTenderFilters: (filters: TenderFilters) => void;
 
+    clearSearchQuery: () => void;
+    clearFilters: () => void;
+
     fetchTenders: (options?: FetchTendersOptions) => Promise<void>;
 };
 
@@ -107,6 +110,14 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
     setTenderFilters: (filters) => {
         set({ tenderFilters: filters });
+    },
+
+    clearSearchQuery: () => {
+        set({ searchQuery: "" });
+    },
+
+    clearFilters: () => {
+        set({ tenderFilters: defaultTenderFilters });
     },
 
     fetchTenders: async (options) => {

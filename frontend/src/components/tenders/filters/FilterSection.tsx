@@ -22,6 +22,7 @@ import {
 export const FilterSection = () => {
     const tenderFilters = useTenderStore((state) => state.tenderFilters);
     const setTenderFilters = useTenderStore((state) => state.setTenderFilters);
+    const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const setCurrentPage = useTenderStore((state) => state.setCurrentPage);
 
@@ -68,10 +69,12 @@ export const FilterSection = () => {
     };
 
     const fetchWithFilters = async (filters: TenderFilters) => {
+        
         setCurrentPage(1);
         setTenderFilters(filters);
         setTempFilters(filters);
-
+        clearSearchQuery();
+        
         await fetchTenders({
             refresh: false,
             page: 1,

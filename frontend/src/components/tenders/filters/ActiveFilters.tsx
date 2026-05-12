@@ -49,7 +49,7 @@ export const ActiveFilters = ({
                         type="button"
                         onClick={() => onRemove("state", item)}
                         className="flex cursor-pointer items-center gap-1 rounded-md bg-green-100 px-2 py-1.5 
-                            text-xs font-semibold text-green-600 transition-colors hover:bg-green-100"
+                            text-xs font-semibold text-green-600 capitalize transition-colors hover:bg-green-100"
                     >
                         {item}
                         <X size={14} className="shrink-0"/>
@@ -62,7 +62,7 @@ export const ActiveFilters = ({
                         type="button"
                         onClick={() => onRemove("department", item)}
                         className="flex cursor-pointer items-center gap-1 rounded-md bg-teal-100 px-2 py-1.5 
-                            text-xs font-semibold text-teal-600 transition-colors hover:bg-teal-100"
+                            text-xs font-semibold text-teal-600 capitalize transition-colors hover:bg-teal-100"
                     >
                         {item}
                         <X size={14} className="shrink-0"/>
@@ -75,7 +75,7 @@ export const ActiveFilters = ({
                         type="button"
                         onClick={() => onRemove("category", item)}
                         className="flex cursor-pointer items-center gap-1 rounded-md bg-blue-100 px-2 py-1.5 
-                            text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-100"
+                            text-xs font-semibold text-blue-600 capitalize transition-colors hover:bg-blue-100"
                     >
                         {item}
                         <X size={14} className="shrink-0"/>
@@ -87,7 +87,7 @@ export const ActiveFilters = ({
                         type="button"
                         onClick={() => onRemove("dateType")}
                         className="flex cursor-pointer items-center gap-1 rounded-md bg-purple-100 px-2 py-1.5 
-                            text-xs font-semibold text-purple-600 transition-colors hover:bg-purple-100"
+                            text-xs font-semibold text-purple-600 capitalize transition-colors hover:bg-purple-100"
                     >
                         {filters.dateType} today
                         <X size={14} className="shrink-0"/>
