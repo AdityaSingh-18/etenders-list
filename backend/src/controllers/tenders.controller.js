@@ -9,6 +9,8 @@ export const fetchTenders = async (req, reply) => {
     try {
         const {
             page = 1,
+
+            q = "",
             
             sortBy = "opening_date",
             orderBy = "latest",
@@ -25,6 +27,8 @@ export const fetchTenders = async (req, reply) => {
 
         const tenders = await getTenders({
             page: Number(page),
+
+            q,
 
             sortBy,
             orderBy,

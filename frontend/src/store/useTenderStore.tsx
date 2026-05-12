@@ -5,6 +5,7 @@ import type { SortFilters, Tender, TenderFilters } from "../types/tender";
 type FetchTendersOptions = {
     refresh?: boolean;
     page?: number;
+    searchQuery?: string;
     tenderFilters?: TenderFilters;
     sortFilters?: SortFilters;
 };
@@ -19,6 +20,8 @@ type TenderStore = {
     loading: boolean;
     refresh: boolean;
 
+    searchQuery: string;
+    
     sortFilters: SortFilters;
     tenderFilters: TenderFilters;
 
@@ -27,10 +30,12 @@ type TenderStore = {
     setCurrentPage: (page: number) => void;
     setTotalPages: (pages: number) => void;
     setTotalCount: (count: number) => void;
-
+    
     setLoading: (value: boolean) => void;
     setRefresh: (value: boolean) => void;
-
+    
+    setSearchQuery: (query: string) => void;
+    
     setSortFilters: (filters: SortFilters) => void;
     setTenderFilters: (filters: TenderFilters) => void;
 
@@ -63,6 +68,8 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
     loading: false,
     refresh: false,
 
+    searchQuery: "",
+    
     sortFilters: defaultSortFilters,
     tenderFilters: defaultTenderFilters,
 
@@ -90,6 +97,10 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         set({ refresh: value });
     },
 
+    setSearchQuery: (query) => {
+        set({ searchQuery: query });
+    },
+    
     setSortFilters: (filters) => {
         set({ sortFilters: filters });
     },
@@ -103,8 +114,15 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
         const refresh = options?.refresh ?? false;
         const page = options?.page ?? state.currentPage;
-        const tenderFilters = options?.tenderFilters ?? state.tenderFilters;
-        const sortFilters = options?.sortFilters ?? state.sortFilters;
+
+        const tenderFilters =
+            options?.tenderFilters ?? state.tenderFilters;
+
+        const sortFilters =
+            options?.sortFilters ?? state.sortFilters;
+
+        const searchQuery =
+            options?.searchQuery ?? state.searchQuery;
 
         try {
             if (refresh) {
@@ -115,6 +133,7 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
             const data = await getTenders({
                 page,
+                searchQuery,
                 tenderFilters,
                 sortFilters,
             });

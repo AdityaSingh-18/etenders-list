@@ -210,6 +210,8 @@ export const insertTenderDetails = async (tender_details) => {
 export const getTenders = async ({
     page = 1,
 
+    q = "",
+
     sortBy = "opening_date",
     orderBy = "latest",
 
@@ -240,6 +242,20 @@ export const getTenders = async ({
 
     const conditions = [];
     const values = [];
+
+    // search query
+    if (q.trim()) {
+        conditions.push(`(
+            tender_id ILIKE $${values.length + 1}
+            OR reference_number ILIKE $${values.length + 1}
+            OR department ILIKE $${values.length + 1}
+            OR state ILIKE $${values.length + 1}
+            OR product_category ILIKE $${values.length + 1}
+            OR title ILIKE $${values.length + 1}
+        )`);
+
+        values.push(`%${q.trim()}%`);
+    }
 
     // state filter
     if (state?.length > 0) {

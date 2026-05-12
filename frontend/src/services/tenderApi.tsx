@@ -3,18 +3,22 @@ import type { GetTendersResponse, SortFilters, Tender, TenderFilters } from "../
 
 type GetTendersParams = {
     page: number;
+    searchQuery?: string;
     sortFilters: SortFilters;
     tenderFilters: TenderFilters;
 };
 
 export const getTenders = async ({
     page,
+    searchQuery,
     sortFilters,
     tenderFilters,
 }: GetTendersParams) => {
     const res = await api.get<GetTendersResponse>("/tenders", {
         params: {
             page,
+
+            q: searchQuery || undefined,
 
             sortBy: sortFilters.sortBy,
             orderBy: sortFilters.orderBy,
