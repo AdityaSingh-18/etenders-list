@@ -15,7 +15,10 @@ export const LatestTendersTop = ({
     
     const handleRefresh = () => {
         if (refreshing)     return;
-        onRefresh?.();
+        
+        setTimeout(() => {
+            onRefresh?.();
+        }, 600);
     };
 
     return (

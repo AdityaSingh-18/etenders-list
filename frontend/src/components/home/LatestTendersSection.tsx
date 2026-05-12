@@ -18,12 +18,12 @@ export const TendersSection = () => {
         try {
             if (refresh) {
                 setRefreshingLatestTenders(true);
-            } else {
+            } 
+            else {
                 setLoadingLatestTenders(true);
             }
 
             const data = await getLatestTenders();
-
             setLatestTenders(data.data ?? []);
         } 
         catch (err) {

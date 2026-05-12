@@ -50,10 +50,12 @@ export const SortTenders = () => {
 
         setRefresh(true);
 
-        await fetchTenders({
-            refresh: true,
-            page: currentPage,
-        });
+        setTimeout(async () => {
+            await fetchTenders({
+                refresh: true,
+                page: currentPage,
+            });
+        }, 600);
     };
 
     const getSortLabel = () => {
