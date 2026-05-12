@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
+import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
 
 type NavItems = {
     name: string,
@@ -17,6 +18,10 @@ const navItems: NavItems[] = [
 export const Footer = () => {
     const navigate = useNavigate();
 
+    const fetchTenders = useTenderStore((state) => state.fetchTenders);
+    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+    const clearFilters = useTenderStore((state) => state.clearFilters);
+
     const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
     
     useEffect(() => {
@@ -32,6 +37,19 @@ export const Footer = () => {
 
         fetchCategories();
     }, []);
+
+    const onClick = async (category: string) => {
+        clearFilters();
+        setSearchQuery(category);
+
+        await fetchTenders({
+            page: 1,
+            searchQuery: category,
+            tenderFilters: defaultTenderFilters,
+        });
+
+        navigate("/tenders");
+    };
     
     return (
         <footer className="py-4 md:py-6 px-4 md:px-8 md:mx-2 mt-8 rounded-t-[50px] md:rounded-t-[70px] bg-[rgb(7,40,60)]">
@@ -84,6 +102,7 @@ export const Footer = () => {
                             <li key={v.name} className="flex">
                                 <button
                                     type="button"
+                                    onClick={() => onClick(v.name)}
                                     className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
                                         transition-transform duration-300 capitalize"
                                 >

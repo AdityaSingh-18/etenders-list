@@ -1,18 +1,15 @@
-import { useState } from "react";
 import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const SearchBar = () => {
     const navigate = useNavigate();
 
-    const [search, setSearch] = useState("");
-
-    const searchQuery = useTenderStore((state) => state.searchQuery);
+    const search = useTenderStore((state) => state.search);
+    const setSearch = useTenderStore((state) => state.setSearch);
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
     const clearFilters = useTenderStore((state) => state.clearFilters);
-    const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
 
     const handleSearch = async () => {
         const query = search.trim();
@@ -36,12 +33,6 @@ export const SearchBar = () => {
             await handleSearch();
         }
     };
-
-    const handleClear = () => {
-        clearSearchQuery();
-        setSearch("");
-        fetchTenders();
-    }
 
     return (
         <>
@@ -86,29 +77,6 @@ export const SearchBar = () => {
                 Search
                 <Search size={20} />
             </button>
-
-            {searchQuery && (
-                <div
-                    className="flex items-start justify-between gap-3 rounded-lg border border-indigo-100 
-                        bg-indigo-50 px-4 py-2"
-                >
-                    <p className="line-clamp-1 break-words text-sm text-indigo-600">
-                        Showing results for{" "}
-                        <span className="font-semibold text-base text-indigo-700">
-                            "{searchQuery}"
-                        </span>
-                    </p>
-
-                    <button
-                        type="button"
-                        onClick={() => handleClear()}
-                        className="shrink-0 rounded-full p-1 text-indigo-600 transition-colors 
-                            hover:bg-indigo-200 cursor-pointer"
-                    >
-                        <X size={16} />
-                    </button>
-                </div>
-            )}
         </>
     );
 };

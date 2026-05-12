@@ -226,7 +226,7 @@ export const TenderDetails = () => {
 
     if (error)
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-gray-500">
+            <div className="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-500">
                 <XCircle size={40} className="text-red-500" />
                 <p className="text-sm">Failed to load tender details.</p>
             </div>
@@ -260,7 +260,7 @@ export const TenderDetails = () => {
                         )}
                     </div>
 
-                    <h1 className="text-2xl md:text-3xl font-bold text-white leading-snug mb-3 max-w-4xl">
+                    <h1 className="text-2xl md:text-2xl font-bold text-white leading-snug mb-3 max-w-4xl">
                         {fmt(details.title)}
                     </h1>
 

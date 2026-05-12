@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTenderStore } from "../store/useTenderStore";
 import { Header } from "../components/common/Header";
 import { FilterSection } from "../components/tenders/filters/FilterSection";
@@ -10,16 +11,42 @@ import { Pagination } from "../components/tenders/Pagination";
 import { SideBar } from "../components/common/SideBar";
 import { BlurEffect } from "../components/ui/BlurEffect";
 import { Footer } from "../components/common/Footer";
-import { SearchX } from "lucide-react";
+import { SearchX, X } from "lucide-react";
 
 export const Tenders = () => {
+
+    const [searchParams] = useSearchParams();
+    const queryFromUrl = searchParams.get("q") || "";
+
     const tenders = useTenderStore((state) => state.tenders);
+    const searchQuery = useTenderStore((state) => state.searchQuery);
+    const setSearch = useTenderStore((state) => state.setSearch);
+    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+    const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
+
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const loading = useTenderStore((state) => state.loading);
 
     useEffect(() => {
         fetchTenders({ page: 1 });
     }, [fetchTenders]);
+
+    useEffect(() => {
+        if (queryFromUrl) {
+            setSearchQuery(queryFromUrl);
+
+            fetchTenders({
+                page: 1,
+                searchQuery: queryFromUrl,
+            });
+        }
+    }, [queryFromUrl]);
+
+    const handleClear = () => {
+        clearSearchQuery();
+        setSearch("");
+        fetchTenders();
+    }
 
     return (
         <div className="min-h-screen flex flex-col">
@@ -31,6 +58,28 @@ export const Tenders = () => {
                 <div className="flex-1 flex flex-col bg-gray-100/70">
                     <div className="w-full max-w-3xl mx-auto flex flex-col gap-3 p-3">
                         <SearchBar />
+                        {searchQuery && (
+                            <div
+                                className="flex items-start justify-between gap-3 rounded-lg border border-indigo-100 
+                                    bg-indigo-50 px-4 py-2"
+                            >
+                                <p className="line-clamp-1 break-words text-sm text-indigo-600">
+                                    Showing results for{" "}
+                                    <span className="font-semibold text-base text-indigo-700">
+                                        "{searchQuery}"
+                                    </span>
+                                </p>
+
+                                <button
+                                    type="button"
+                                    onClick={() => handleClear()}
+                                    className="shrink-0 rounded-full p-1 text-indigo-600 transition-colors 
+                                        hover:bg-indigo-200 cursor-pointer"
+                                >
+                                    <X size={16} />
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     <div className="flex-1 border-b-2 border-slate-200 px-3 md:px-4">

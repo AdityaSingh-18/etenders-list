@@ -2,8 +2,16 @@ import { SearchBar } from "../common/SearchBar";
 import HeroImage from "../../assets/home/HeroImage.jpg";
 import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
 
 export const HeroSection = () => {
+    const navigate = useNavigate();
+
+    const fetchTenders = useTenderStore((state) => state.fetchTenders);
+    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+    const clearFilters = useTenderStore((state) => state.clearFilters);
+    
     const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
 
     useEffect(() => {
@@ -19,6 +27,19 @@ export const HeroSection = () => {
 
         fetchCategories();
     }, []);
+
+    const onClick = async (category: string) => {
+        clearFilters();
+        setSearchQuery(category);
+
+        await fetchTenders({
+            page: 1,
+            searchQuery: category,
+            tenderFilters: defaultTenderFilters,
+        });
+
+        navigate("/tenders");
+    };
 
     return (
         <section className="h-screen w-full bg-gradient-to-b from-indigo-50 via-white to-indigo-50 -mt-20 px-4">
@@ -48,6 +69,7 @@ export const HeroSection = () => {
                                 <button
                                     key={category.name}
                                     type="button"
+                                    onClick={() => onClick(category.name)}
                                     className="px-3 py-1.5 bg-white rounded-full border border-slate-300 capitalize 
                                     text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
                                 >
