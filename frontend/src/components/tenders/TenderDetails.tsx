@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios";
 import {
     Building2,
     FileText,
@@ -22,7 +21,6 @@ import {
     Clock,
     CheckCircle2,
     XCircle,
-    ChevronRight,
     Landmark,
     ClipboardList,
     ScrollText,
@@ -34,76 +32,8 @@ import {
 } from "lucide-react";
 
 import type { LucideIcon } from "lucide-react";
-
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-
-interface TenderDetails {
-    // General
-    organisation: string;
-    department: string;
-    reference_number: string;
-    tender_id: string;
-    withdrawal_allowed: boolean;
-    tender_type: string;
-    form_contract: string;
-    category: string;
-    covers: number;
-    general_eval_allowed: boolean;
-    itemwise_eval_allowed: boolean;
-    payment_mode: string;
-    multi_currency_boq_allowed: boolean;
-    multi_currency_fee_allowed: boolean;
-    two_stage_allowed: boolean;
-
-    // Tender Fees
-    tender_fee: number;
-    processing_fee: number;
-    fee_payable_to: string;
-    fee_payable_at: string;
-    fee_exemption_allowed: boolean;
-
-    // EMD
-    emd_amount: number;
-    emd_exemption: boolean;
-    emd_fee_type: string;
-    emd_percentage: number;
-    emd_payable_to: string;
-    emd_payable_at: string;
-
-    // Work Details
-    title: string;
-    work_description: string;
-    nda: string;
-    remarks: string;
-    tender_value: number;
-    product_category: string;
-    sub_category: string;
-    contract_type: string;
-    bid_validity: number;
-    work_period: number;
-    location: string;
-    pincode: string;
-    prebid_meeting_place: string;
-    prebid_meeting_address: string;
-    prebid_meeting_date: string;
-    bid_opening_place: string;
-    nda_allowed: boolean;
-    preferential_allowed: boolean;
-
-    // Dates
-    published: string;
-    bid_opening: string;
-    doc_download_sale_start: string;
-    doc_download_sale_end: string;
-    clarification_start: string;
-    clarification_end: string;
-    opening_date: string;
-    closing_date: string;
-
-    // Authority
-    name: string;
-    address: string;
-}
+import { getTenderDetails } from "../../services/tenderApi";
+import type { TenderDetailsType } from "../../types/tender";
 
 const fmt = (val: string | number | null | undefined): string =>
     val == null || val === "" ? "—" : String(val);
@@ -275,24 +205,24 @@ const DescBlock = ({ label, icon: Icon, text }: DescBlockProps) => (
 );
 
 export const TenderDetails = () => {
-    const { id } = useParams<{ id: string }>();
-    const [details, setDetails] = useState<TenderDetails | null>(null);
+    const { tender_id } = useParams<{ tender_id: string }>();
+    const [details, setDetails] = useState<TenderDetailsType | null>(null);
     const [error, setError] = useState(false);
 
+    
     useEffect(() => {
         const fetchDetails = async () => {
             try {
-                const res = await axios.get<TenderDetails>(
-                    `${BACKEND_URL}/api/tender/${id}`,
-                );
-                setDetails(res.data);
+                const decodedTenderId = decodeURIComponent(tender_id ?? "");
+                const data = await getTenderDetails(decodedTenderId);
+                setDetails(data);
             } catch (err) {
                 console.error("Error fetching details", err);
                 setError(true);
             }
         };
         fetchDetails();
-    }, [id]);
+    }, [tender_id]);
 
     if (error)
         return (
@@ -314,14 +244,6 @@ export const TenderDetails = () => {
         <div className="min-h-screen bg-slate-100">
             <div className="bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-6 py-10">
                 <div className="max-w-6xl mx-auto">
-                    <div className="flex items-center gap-1.5 text-xs text-white/50 mb-5">
-                        <span>Tenders</span>
-                        <ChevronRight size={13} />
-                        <span>Rajasthan</span>
-                        <ChevronRight size={13} />
-                        <span className="text-white/80">Details</span>
-                    </div>
-
                     <div className="flex flex-wrap gap-2 mb-4">
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/20">
                             <Hash size={11} /> {fmt(details.reference_number)}

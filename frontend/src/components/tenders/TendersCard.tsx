@@ -222,7 +222,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             <div className="mt-auto flex items-center justify-end pt-2">
                                 <button
                                     type="button" 
-                                    onClick={() => navigate(`/tender/${tender.id}`)}
+                                    onClick={() => navigate(`/tenders/${encodeURIComponent(tender.tender_id)}`)}
                                     className="w-full cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 
                                     to-indigo-600 px-5 py-2 text-[15px] font-semibold text-white transition-all
                                     duration-100 hover:to-indigo-700 active:scale-95 sm:w-auto"

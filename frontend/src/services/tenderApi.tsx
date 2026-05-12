@@ -1,5 +1,5 @@
 import { api } from "./api";
-import type { GetTendersResponse, SortFilters, Tender, TenderFilters } from "../types/tender";
+import type { GetTendersResponse, SortFilters, Tender, TenderDetailsType, TenderFilters } from "../types/tender";
 
 type GetTendersParams = {
     page: number;
@@ -44,6 +44,16 @@ export const getTenders = async ({
 
     return res.data;
 };
+
+export const getTenderDetails = async (
+    tenderId: string
+): Promise<TenderDetailsType> => {
+    const res = await api.get<TenderDetailsType>(
+        `/tenders/${encodeURIComponent(tenderId)}`
+    );
+
+    return res.data;
+}
 
 export const getLatestTenders = async () => {
     const res = await api.get<{ data: Tender[] }>("/tenders/latest");

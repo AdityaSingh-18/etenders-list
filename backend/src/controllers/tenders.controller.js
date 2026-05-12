@@ -93,13 +93,13 @@ export const fetchClosingTodayTenders = async (req, reply) => {
 
 export const fetchTenderDetails = async (req, reply) => {
     try {
-        const id = Number(req.params.id);
+        const { tender_id } = req.params;
 
-        if (!id) {
+        if (!tender_id) {
             return reply.status(400).send({ error: "Invalid tender id" });
         }
 
-        const tender = await getTenderDetails(id);
+        const tender = await getTenderDetails(tender_id);
 
         if (!tender) {
             return reply.status(404).send({ error: "Tender not found" });

@@ -362,7 +362,7 @@ export const getTenders = async ({
 };
 
 // get tender details
-export const getTenderDetails = async (tenderId) => {
+export const getTenderDetails = async (tender_id) => {
     try {
         const res = await pool.query(
             `
@@ -370,7 +370,7 @@ export const getTenderDetails = async (tenderId) => {
             FROM tender_details
             WHERE tender_id = $1
             `,
-            [tenderId]
+            [tender_id]
         );
 
         return res.rows[0];
@@ -399,7 +399,7 @@ export const getLatestTenders = async () => {
     }
 };
 
-// tenders whoose closing date is today
+// tenders whose closing date is today
 export const getClosingTodayTenders = async () => {
     try {
         const res = await pool.query(`

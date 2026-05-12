@@ -12,5 +12,5 @@ export const tendersRoute = async (fastify) => {
     
     fastify.get("/tenders/closing-today", fetchClosingTodayTenders);
 
-    fastify.get("/tender/:id", fetchTenderDetails);
+    fastify.get("/tenders/:tender_id", fetchTenderDetails);
 };
