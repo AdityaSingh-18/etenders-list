@@ -234,7 +234,7 @@ export const TenderDetails = () => {
 
     if (!details)
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3 text-gray-500">
+            <div className="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-500">
                 <div className="w-9 h-9 border-[3px] border-gray-200 border-t-blue-700 rounded-full animate-spin" />
                 <p className="text-sm">Loading tender details…</p>
             </div>

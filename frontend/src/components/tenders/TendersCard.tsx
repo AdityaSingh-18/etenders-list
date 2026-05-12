@@ -71,21 +71,30 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             </div>
 
                             <div className="shrink-0 text-center">
-                                <p className="text-xs font-semibold text-slate-500">
-                                    Closes In
-                                </p>
+                                {closingInDays === 0 
+                                    ? 
+                                    <p className="px-2 py-1 bg-red-200 border border-red-300 rounded-lg text-lg 
+                                        font-semibold text-red-500">
+                                        Closed
+                                    </p>
+                                    :
+                                    <>
+                                        <p className="text-xs font-semibold text-slate-500">
+                                            Closes In
+                                        </p>
+                                        <p className={`flex items-end justify-center gap-1 font-semibold 
+                                            ${getClosingColor(closingInDays)}`}
+                                        >
+                                            <span className="text-3xl leading-none">
+                                                {closingInDays}
+                                            </span>
 
-                                <p className={`flex items-end justify-center gap-1 font-semibold 
-                                    ${getClosingColor(closingInDays)}`}
-                                >
-                                    <span className="text-3xl leading-none">
-                                        {closingInDays}
-                                    </span>
-
-                                    <span className="mb-1 text-xs font-semibold">
-                                        days
-                                    </span>
-                                </p>
+                                            <span className="mb-1 text-xs font-semibold">
+                                                days
+                                            </span>
+                                        </p>
+                                    </>
+                                }
                             </div>
                         </div>
 
@@ -108,7 +117,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                     </p>
 
                                     <div className="flex items-center justify-between gap-3 rounded-lg border 
-                                        border-slate-200 bg-slate-50 px-2 py-1 md:px-3 md:py-2">
+                                        border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.tender_id}
                                         </p>
@@ -142,7 +151,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                     </p>
 
                                     <div className="flex items-center justify-between gap-3 rounded-lg border 
-                                        border-slate-200 bg-slate-50 px-2 py-1 md:px-3 md:py-2">
+                                        border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.reference_number}
                                         </p>
@@ -171,7 +180,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                            <div className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3">
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
                                         <h3 className="text-xs font-semibold text-slate-600">

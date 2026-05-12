@@ -10,7 +10,7 @@ const quickFilters: QuickFilterType[] = ["published", "opening", "closing"];
 
 export const QuickFilters = ({ value, onChange }: QuickFiltersProps) => {
     return (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div className="rounded-xl border border-slate-200 bg-gray-100 p-4">
             <div className="mb-2 flex items-center gap-2">
                 <CalendarDays className="size-4 text-purple-600" />
 

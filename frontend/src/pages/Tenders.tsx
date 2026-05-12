@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useTenderStore } from "../store/useTenderStore";
+import { defaultTenderFilters, useTenderStore } from "../store/useTenderStore";
 import { Header } from "../components/common/Header";
 import { FilterSection } from "../components/tenders/filters/FilterSection";
 import { SimpleSkeleton } from "../components/skeletons/TendersSkeleton";
@@ -45,7 +45,10 @@ export const Tenders = () => {
     const handleClear = () => {
         clearSearchQuery();
         setSearch("");
-        fetchTenders();
+        fetchTenders({
+            page: 1,
+            tenderFilters: defaultTenderFilters,
+        });
     }
 
     return (

@@ -77,7 +77,7 @@ export const SortTenders = () => {
             <p className="font-semibold text-slate-600">
                 Showing{" "}
                 <span className="text-green-600">
-                    {start} - {end}
+                    {start}-{end}
                 </span> 
                 {" "}of{" "} 
                 <span className="text-blue-600">
