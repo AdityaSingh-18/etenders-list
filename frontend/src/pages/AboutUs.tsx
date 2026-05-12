@@ -12,7 +12,7 @@ export const AboutUs = () => {
             <Header />
 
             <main className="flex-1 bg-white">
-                <section className="px-4 pt-8 md:pt-12 bg-gradient-to-b from-indigo-50 to-white">
+                <section className="px-8 pt-8 md:pt-12 bg-gradient-to-b from-indigo-50 to-white">
                     <div className="mx-auto max-w-5xl text-center">
                         <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 
                             text-sm font-semibold text-blue-600 shadow-sm">
@@ -69,7 +69,7 @@ export const AboutUs = () => {
                         </div>
 
                         <div className="group rounded-2xl border border-green-100 bg-green-50 p-4 text-center 
-                            transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-100">
+                            transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-green-100">
                             <div className="mx-auto mb-2 flex size-14 items-center justify-center rounded-2xl 
                                 bg-green-100 text-green-600 transition-transform duration-300 group-hover:scale-110">
                                 <Clock className="size-8" />
@@ -86,7 +86,7 @@ export const AboutUs = () => {
                     </div>
                 </section>
 
-                <section className="px-4 py-12 md:py-24">
+                <section className="px-8 py-12 md:py-24">
                     <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
                         <div>
                             <p className="font-bold uppercase tracking-wide text-blue-600">
@@ -126,7 +126,7 @@ export const AboutUs = () => {
                     </div>
                 </section>
 
-                <section className="px-4 pb-12 bg-gradient-to-b from-white via-indigo-100/80 to-white">
+                <section className="px-8 pb-12 bg-gradient-to-b from-white via-indigo-100/80 to-white">
                     <div className="mx-auto max-w-6xl">
                         <div className="mb-8 text-center">
                             <p className="text-2xl font-bold uppercase tracking-wide text-blue-600">

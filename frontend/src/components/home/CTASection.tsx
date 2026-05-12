@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import CTABackground from "../../assets/home/CTABackground.jpg"
+import CTABackground from "../../assets/home/CTABackground.webp"
 
 export const CTASection = () => {
     

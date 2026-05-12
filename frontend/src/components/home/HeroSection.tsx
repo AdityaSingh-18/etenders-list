@@ -1,12 +1,14 @@
-import { SearchBar } from "../common/SearchBar";
-import HeroImage from "../../assets/home/HeroImage.jpg";
-import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
 import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
+import { SearchBar } from "../common/SearchBar";
+import HeroImage from "../../assets/home/HeroImage.webp";
 
 export const HeroSection = () => {
     const navigate = useNavigate();
+
+    const [loadingCategory, setLoadingCategory] = useState<boolean>(false);
 
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
@@ -15,6 +17,7 @@ export const HeroSection = () => {
     const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
 
     useEffect(() => {
+        setLoadingCategory(true);
         const fetchCategories = async () => {
             try {
                 const data = await getCategoryOptions();
@@ -22,6 +25,9 @@ export const HeroSection = () => {
             } 
             catch (error) {
                 console.error("Failed to fetch categories", error);
+            }
+            finally{
+                setLoadingCategory(false);
             }
         };
 
@@ -64,19 +70,37 @@ export const HeroSection = () => {
                     </div>
 
                     <div className="max-w-lg mx-auto flex flex-wrap justify-center justify-center gap-3 mt-4 text-xs">
-                        {topCategories.slice(0, 5).map(
-                            (category) => (
-                                <button
-                                    key={category.name}
-                                    type="button"
-                                    onClick={() => onClick(category.name)}
-                                    className="px-3 py-1.5 bg-white rounded-full border border-slate-300 capitalize 
-                                    text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
-                                >
-                                    {category.name}
-                                </button>
-                            )
-                        )}
+                        {loadingCategory 
+                            ?
+                            <>                                
+                                <div className="w-32 h-6 bg-slate-300 rounded-full border border-slate-300 hover:bg-blue-50 
+                                    cursor-pointer transition" /> 
+                                <div className="w-32 h-6 bg-slate-300 rounded-full border border-slate-300 hover:bg-blue-50 
+                                    cursor-pointer transition" /> 
+                                <div className="w-32 h-6 bg-slate-300 rounded-full border border-slate-300 hover:bg-blue-50 
+                                    cursor-pointer transition" /> 
+                                <div className="w-32 h-6 bg-slate-300 rounded-full border border-slate-300 hover:bg-blue-50 
+                                    cursor-pointer transition" /> 
+                                <div className="w-32 h-6 bg-slate-300 rounded-full border border-slate-300 hover:bg-blue-50 
+                                    cursor-pointer transition" />
+                            </> 
+                            :
+                            <>  
+                                {topCategories.slice(0, 5).map(
+                                    (category) => (
+                                        <button
+                                            key={category.name}
+                                            type="button"
+                                            onClick={() => onClick(category.name)}
+                                            className="px-3 py-1.5 bg-white rounded-2xl border border-slate-300 capitalize 
+                                            text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
+                                        >
+                                            {category.name}
+                                        </button>
+                                    ))
+                                }
+                            </>
+                        }
                     </div>
                 </div>
 

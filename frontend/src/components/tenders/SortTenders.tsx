@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTenderStore } from "../../store/useTenderStore";
 import type { SortFilters } from "../../types/tender";
-import { ChevronDown, RefreshCw } from "lucide-react";
+import { ChevronDown, RefreshCw, SlidersHorizontalIcon } from "lucide-react";
 
 export const SortTenders = () => {
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const sortFilters = useTenderStore((state) => state.sortFilters);
     const setSortFilters = useTenderStore((state) => state.setSortFilters);
+    const setOpenFilter = useTenderStore((state) => state.setOpenFilter); 
     const currentPage = useTenderStore((state) => state.currentPage);
     const setCurrentPage = useTenderStore((state) => state.setCurrentPage);
     const refresh = useTenderStore((state) => state.refresh);
@@ -87,11 +88,18 @@ export const SortTenders = () => {
             </p>
 
             <div className="w-full md:w-auto flex justify-between md:justify-center items-center gap-2">
+                <button
+                    type="button"
+                    onClick={() => setOpenFilter(true)} 
+                    className="lg:hidden flex items-center bg-slate-200 border border-slate-300 p-1.5 mx-1
+                    rounded-lg text-slate-600 hover:text-blue-500 cursor-pointer">
+                    <SlidersHorizontalIcon className="size-5"/>
+                </button>
                 <div className="hover:relative text-gray-700 text-sm">
                     <button 
                         type="button"
                         onClick={() => setShowSortBy(!showSortBy)}
-                        className=" flex justify-center items-center gap-1 px-4 py-2 text-[14px] font-semibold 
+                        className=" flex justify-center items-center gap-1 px-4 py-1.5 text-[14px] font-semibold 
                         border border-slate-300 cursor-pointer rounded-lg bg-white">
                         {getSortLabel()}
                         <ChevronDown 
@@ -142,7 +150,7 @@ export const SortTenders = () => {
                         onClick={handleRefresh}
                         disabled={refresh}
                         aria-label="Refresh tenders"
-                        className={`py-2 ${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
+                        className={`py-1 ${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
                     >
                         <RefreshCw
                             size={24}

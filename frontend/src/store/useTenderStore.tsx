@@ -22,9 +22,10 @@ type TenderStore = {
 
     search: string,
     searchQuery: string;
-    
+
     sortFilters: SortFilters;
     tenderFilters: TenderFilters;
+    openFilter: boolean;
 
     setTenders: (tenders: Tender[]) => void;
 
@@ -40,6 +41,8 @@ type TenderStore = {
     
     setSortFilters: (filters: SortFilters) => void;
     setTenderFilters: (filters: TenderFilters) => void;
+
+    setOpenFilter: (value:boolean) => void;
 
     clearSearchQuery: () => void;
     clearFilters: () => void;
@@ -78,6 +81,7 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
     
     sortFilters: defaultSortFilters,
     tenderFilters: defaultTenderFilters,
+    openFilter: false,
 
     setTenders: (tenders) => {
         set({ tenders });
@@ -117,6 +121,10 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
     setTenderFilters: (filters) => {
         set({ tenderFilters: filters });
+    },
+
+    setOpenFilter: (value) => {
+        set({ openFilter: value})
     },
 
     clearSearchQuery: () => {

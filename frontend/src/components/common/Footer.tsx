@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { getCategoryOptions, type FilterOption } from "../../services/filterOptionsApi";
 import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
 
@@ -16,7 +16,6 @@ const navItems: NavItems[] = [
 ];
 
 export const Footer = () => {
-    const navigate = useNavigate();
 
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
     const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
@@ -47,8 +46,6 @@ export const Footer = () => {
             searchQuery: category,
             tenderFilters: defaultTenderFilters,
         });
-
-        navigate("/tenders");
     };
     
     return (
@@ -77,14 +74,14 @@ export const Footer = () => {
                     <ul className="space-y-3 text-slate-200 tracking-wide">
                         {navItems.map((items) =>
                             <li key={items.name} className="flex">
-                                <button
-                                    type="button"
-                                    onClick={() => navigate(items.path)}
+                                <Link
+                                    to={items.path}
+                                    onClick={() => onClick(items.name)}
                                     className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
                                         transition-transform duration-300"
                                 >
                                     {items.name}
-                                </button>
+                                </Link>
                             </li>
                         )}
                     </ul>
@@ -100,14 +97,14 @@ export const Footer = () => {
                     <ul className="space-y-3 text-slate-200 tracking-wide lowercase">
                         {topCategories.slice(0, 5).map((v) => 
                             <li key={v.name} className="flex">
-                                <button
-                                    type="button"
+                                <Link
+                                    to="/tenders"
                                     onClick={() => onClick(v.name)}
                                     className="cursor-pointer text-left hover:translate-x-1 hover:text-blue-500 hover:underline 
                                         transition-transform duration-300 capitalize"
                                 >
                                     {v.name}
-                                </button> 
+                                </Link> 
                             </li>
                         )}
                     </ul>

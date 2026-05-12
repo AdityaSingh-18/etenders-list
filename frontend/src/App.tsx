@@ -6,11 +6,13 @@ import { SignIn } from "./pages/SignIn"
 import { SignUp } from "./pages/SignUp"
 import { Tenders } from "./pages/Tenders"
 import { TenderDetails } from "./components/tenders/TenderDetails"
+import { ScrollToTop } from "./components/common/ScrollToTop"
 
 export const App = () => {
 
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<AboutUs />} />

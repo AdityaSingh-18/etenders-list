@@ -39,29 +39,29 @@ export const WhyUsCard = () => {
 
     return (
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-        {cards.map((v, i) => (
-            <div key={v.title} className={`rounded-2xl bg-white flex items-start gap-3 
-                ${activeCard === i ? "-translate-y-2 border-indigo-400 shadow-lg shadow-indigo-300" 
-                : "border-transparent shadow-md shadow-slate-200"} 
-                transition-all duration-500 border-t-6 px-4 md:px-6 py-2 md:py-4`}
-            >
-                <div className={`shrink-0 flex size-14 items-center justify-center rounded-xl text-indigo-500 
-                    transition-all duration-100 ${activeCard === i ? "text-white bg-indigo-500" : "bg-indigo-50"}`}>
-                    {v.icon}
-                </div>
+            {cards.map((v, i) => (
+                <div key={v.title} className={`rounded-2xl bg-white flex items-start gap-4 
+                    ${activeCard === i ? "-translate-y-2 border-indigo-400 shadow-lg shadow-indigo-300" 
+                    : "border-transparent shadow-md shadow-slate-200"} 
+                    transition-all duration-500 border-t-6 px-4 md:px-6 py-3 md:py-4`}
+                >
+                    <div className={`shrink-0 flex size-14 items-center justify-center rounded-xl text-indigo-500 
+                        transition-all duration-100 ${activeCard === i ? "text-white bg-indigo-500" : "bg-indigo-50"}`}>
+                        {v.icon}
+                    </div>
 
-                <div>
-                    <h3 className={`font-semibold tracking-tight text-lg md:text-2xl font-[Poppins] 
-                        transition-colors duration-300 ${activeCard === i ? "text-indigo-500" : "text-gray-700"}`}>
-                        {v.title}
-                    </h3>
-                    
-                    <p className="mt-2 text-sm md:text-[15px] leading-relaxed text-slate-500">
-                        {v.desc}
-                    </p>
+                    <div>
+                        <h3 className={`font-semibold tracking-tight text-xl md:text-2xl font-[Poppins] 
+                            transition-colors duration-300 ${activeCard === i ? "text-indigo-500" : "text-gray-700"}`}>
+                            {v.title}
+                        </h3>
+                        
+                        <p className="mt-1 md:mt-2 text-sm md:text-[15px] leading-relaxed text-slate-500">
+                            {v.desc}
+                        </p>
+                    </div>
                 </div>
-            </div>
-        ))}
-    </div>
+            ))}
+        </div>
     )
 }
