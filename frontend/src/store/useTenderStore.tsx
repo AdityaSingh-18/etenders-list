@@ -21,7 +21,8 @@ type TenderStore = {
     loading: boolean;
     refresh: boolean;
 
-    search: string,
+    homeSearch: string,
+    tenderSearch: string,
     searchQuery: string;
 
     sortFilters: SortFilters;
@@ -37,7 +38,8 @@ type TenderStore = {
     setLoading: (value: boolean) => void;
     setRefresh: (value: boolean) => void;
     
-    setSearch: (query: string) => void,
+    setHomeSearch: (query: string) => void,
+    setTenderSearch: (query: string) => void,
     setSearchQuery: (query: string) => void;
     
     setSortFilters: (filters: SortFilters) => void;
@@ -79,7 +81,8 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
     loading: false,
     refresh: false,
 
-    search: "",
+    homeSearch: "",
+    tenderSearch: "",
     searchQuery: "",
     
     sortFilters: defaultSortFilters,
@@ -110,8 +113,12 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         set({ refresh: value });
     },
 
-    setSearch: (query) => {
-        set({ search: query});
+    setHomeSearch: (query) => {
+        set({ homeSearch: query});
+    },
+
+    setTenderSearch: (query) => {
+        set({ tenderSearch: query});
     },
 
     setSearchQuery: (query) => {

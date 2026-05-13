@@ -6,7 +6,7 @@ type QuickFiltersProps = {
     onChange: (value: QuickFilterType) => void;
 };
 
-const quickFilters: QuickFilterType[] = ["published", "opening", "closing"];
+const quickFilters: QuickFilterType[] = ["latest", "opening", "closing"];
 
 export const QuickFilters = ({ value, onChange }: QuickFiltersProps) => {
     return (
@@ -23,8 +23,8 @@ export const QuickFilters = ({ value, onChange }: QuickFiltersProps) => {
                 {quickFilters.map((filter) => (
                     <label
                         key={filter}
-                        className="flex cursor-pointer items-center justify-between rounded-lg bg-white px-3 py-2 
-                            text-slate-700 transition-colors hover:bg-purple-100"
+                        className="flex cursor-pointer items-center justify-between rounded-lg bg-white 
+                            px-3 py-2 text-slate-700 transition-colors hover:bg-purple-100"
                     >
                         <span className="text-sm font-semibold capitalize">
                             {filter} today

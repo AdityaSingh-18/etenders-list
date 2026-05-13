@@ -6,9 +6,12 @@ import { LatestTendersTop } from "../tenders/LatestTendersTop";
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { SearchX } from "lucide-react";
+import { useTenderStore } from "../../store/useTenderStore";
 
 export const TendersSection = () => {
     const navigate = useNavigate();
+
+    const handleQuickFilter = useTenderStore((state) => state.handleQuickFilter);
 
     const [latestTenders, setLatestTenders] = useState<Tender[]>([]);
     const [loadingLatestTenders, setLoadingLatestTenders] = useState<boolean>(true);
@@ -18,6 +21,9 @@ export const TendersSection = () => {
         try {
             if (refresh) {
                 setRefreshingLatestTenders(true);
+                await new Promise((resolve) => {
+                    setTimeout(resolve, 600);
+                });
             } 
             else {
                 setLoadingLatestTenders(true);
@@ -40,6 +46,11 @@ export const TendersSection = () => {
         fetchLatestTenders();
     }, []);
 
+    const showAllLatest = async () => {
+        handleQuickFilter("latest");
+        navigate("/tenders");
+    }
+
     return (
         <section className="flex-1 bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 py-8">
             <div className="max-w-7xl mx-auto">
@@ -56,7 +67,10 @@ export const TendersSection = () => {
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
 
-                        <button type="button" onClick={() => navigate("/tenders")} className="shrink-0 flex 
+                        <button 
+                            type="button" 
+                            onClick={() => showAllLatest()} 
+                            className="shrink-0 flex 
                             justify-center items-center gap-1 group text-indigo-500 font-semibold text-sm 
                             md:text-lg cursor-pointer hover:underline hover:text-indigo-600"
                         >
@@ -107,7 +121,14 @@ export const TendersSection = () => {
                                 onRefresh={() => fetchLatestTenders(true)}
                             />
                             <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
-                                lg:grid-cols-2 gap-4">
+                                lg:grid-cols-2 gap-4 [&::-webkit-scrollbar]:w-1 
+                                [&::-webkit-scrollbar]:md:w-1.5 
+                                [&::-webkit-scrollbar-track]:bg-transparent
+                                [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
+                                [&::-webkit-scrollbar-thumb]:from-blue-600
+                                [&::-webkit-scrollbar-thumb]:to-indigo-600 
+                                [&::-webkit-scrollbar-thumb]:rounded-full
+                                hover:[&::-webkit-scrollbar-thumb]:to-indigo-700">
                                 <TendersCard tenders={latestTenders} />
                             </div>
                         </>

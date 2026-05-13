@@ -229,13 +229,13 @@ export const getTenders = async ({
     const offset = (page - 1) * limit;
 
     // valid sort fields
-    const validSortFields = ["opening_date", "closing_date"];
+    const validSortFields = ["opening_date", "closing_date", "id"];
 
-    const finalSortBy = validSortFields.includes(sortBy)
+    let finalSortBy = validSortFields.includes(sortBy)
         ? sortBy
         : "opening_date";
 
-    const finalOrderBy =
+    let finalOrderBy =
         orderBy === "oldest"
             ? "ASC"
             : "DESC";
@@ -303,11 +303,9 @@ export const getTenders = async ({
     }
 
     // quick date filters
-    if (dateType === "closing") {
-        conditions.push(`
-            closing_date >= CURRENT_DATE
-            AND closing_date < CURRENT_DATE + INTERVAL '1 day'
-        `);
+    if (dateType === "latest") {
+        finalSortBy = "id";
+        finalOrderBy = "DESC";
     }
 
     if (dateType === "opening") {
@@ -317,10 +315,10 @@ export const getTenders = async ({
         `);
     }
 
-    if (dateType === "published") {
+    if (dateType === "closing") {
         conditions.push(`
-            published_date >= CURRENT_DATE
-            AND published_date < CURRENT_DATE + INTERVAL '1 day'
+            closing_date >= CURRENT_DATE
+            AND closing_date < CURRENT_DATE + INTERVAL '1 day'
         `);
     }
 

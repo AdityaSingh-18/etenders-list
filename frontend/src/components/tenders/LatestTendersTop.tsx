@@ -1,5 +1,5 @@
 import type { Tender } from "../../types/tender";
-import { RefreshCcw } from "lucide-react"
+import { RefreshCw } from "lucide-react"
 
 type LatestTendersTopProps = {
     tenders: Tender[];
@@ -15,17 +15,15 @@ export const LatestTendersTop = ({
     
     const handleRefresh = () => {
         if (refreshing)     return;
-        
-        setTimeout(() => {
-            onRefresh?.();
-        }, 600);
+
+        onRefresh?.();
     };
 
     return (
         <div className="flex justify-between items-center gap-3 text-lg px-2 md:px-4 pb-4">
             <h2 className="md:text-xl text-slate-600 font-semibold">
                 Showing{" "}
-                <span className="text-indigo-600">
+                <span className="text-blue-600">
                     {tenders.length}
                 </span>
                 {" "}latest tenders
@@ -40,7 +38,7 @@ export const LatestTendersTop = ({
                     duration-200 font-semibold text-base cursor-pointer text-green-600 
                     ${refreshing ? "cursor-not-allowed" : ""}`}>
                     Refresh
-                    <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
+                    <RefreshCw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
                 </button>
             </div>
             <button
@@ -51,7 +49,7 @@ export const LatestTendersTop = ({
                 className={`sm:hidden text-green-600 
                     ${refreshing ? "cursor-not-allowed" : "cursor-pointer"}`}
             >
-                <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
+                <RefreshCw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
             </button>
         </div>
     )

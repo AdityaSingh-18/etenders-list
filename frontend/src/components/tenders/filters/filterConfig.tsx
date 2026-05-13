@@ -11,7 +11,7 @@ export const defaultFilters: TenderFilters = {
 
 export type DialogType = "state" | "department" | "category" | "amount" | null;
 
-export type QuickFilterType = "published" | "opening" | "closing" | "";
+export type QuickFilterType = "latest" | "opening" | "closing" | "";
 
 export type RemovableFilterType =
     | "state"

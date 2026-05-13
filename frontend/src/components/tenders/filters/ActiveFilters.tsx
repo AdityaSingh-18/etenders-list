@@ -24,7 +24,7 @@ export const ActiveFilters = ({
     if (!hasActiveFilters) return null;
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-gray-100 p-3">
+        <div className="rounded-xl border border-slate-200 bg-gray-50 p-3">
             <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm font-semibold text-slate-700">
                     Active Filters

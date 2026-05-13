@@ -245,10 +245,19 @@ export const TenderDetails = () => {
 
     return (
         <div className="min-h-screen bg-slate-100">
-            <div className="bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-4 py-8">
+            <div className="relative bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-4 py-8">
+                <button
+                    type="button"
+                    onClick={() => naviagte("/tenders")}
+                    className="group absolute right-4 sm:right-8 top-8 text-slate-200 cursor-pointer"
+                >
+                    <FaArrowLeftLong size={20} />
+                    <Tooltip text="Back" />
+                </button>
+
                 <div className="max-w-6xl mx-auto">
                     <div className="flex justify-between items-start gap-4 mb-4">
-                        <div className="flex items-center flex-wrap gap-2">
+                        <div className="flex items-center flex-wrap gap-2 pr-4">
                             <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide 
                                 px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20">
                                 <Hash size={11} /> 
@@ -267,15 +276,9 @@ export const TenderDetails = () => {
                                 </span>
                             )}
                         </div>
-                        <div
-                            onClick={() => naviagte("/tenders")} 
-                            className="group relative text-slate-200 cursor-pointer">
-                            <FaArrowLeftLong size={20} />
-                            <Tooltip text="Back" />
-                        </div>
                     </div>
 
-                    <h1 className="text-2xl md:text-2xl font-bold text-white leading-snug mb-3 max-w-4xl">
+                    <h1 className="text-lg md:text-2xl font-bold text-white leading-snug mb-3 max-w-4xl">
                         {fmt(details.title)}
                     </h1>
 
@@ -695,13 +698,6 @@ export const TenderDetails = () => {
                         </Section>
                     </div>
                 </div>
-            </div>
-
-            <div className="text-center text-xs text-gray-400 py-6 border-t border-gray-200 bg-white">
-                Tender ID:{" "}
-                <span className="font-mono">{fmt(details.tender_id)}</span>
-                {" · "}Data sourced from Rajasthan Government e-Procurement
-                Portal
             </div>
         </div>
     );

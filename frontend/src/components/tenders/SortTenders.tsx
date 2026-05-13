@@ -75,9 +75,9 @@ export const SortTenders = () => {
 
     return (
         <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-2 md:px-3
-            mt-4">
+            mt-6 md:mt-4">
             {totalCount ? 
-                <p className="font-semibold text-slate-600">
+                <p className="md:text-lg font-semibold text-slate-600">
                     Showing{" "}
                     <span className="text-green-600">
                         {totalCount < 10 ? `${totalCount}` : `${start}-${end}`}
@@ -104,7 +104,7 @@ export const SortTenders = () => {
                         <button 
                             type="button"
                             onClick={() => setShowSortBy(!showSortBy)}
-                            className=" flex justify-center items-center gap-1 px-4 py-1.5 text-[14px] font-semibold 
+                            className=" flex justify-center items-center gap-1 px-3 py-1.5 text-[14px] font-semibold 
                             border border-slate-300 cursor-pointer rounded-lg bg-white">
                             {getSortLabel()}
                             <ChevronDown 

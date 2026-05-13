@@ -20,7 +20,7 @@ export const Tenders = () => {
 
     const tenders = useTenderStore((state) => state.tenders);
     const searchQuery = useTenderStore((state) => state.searchQuery);
-    const setSearch = useTenderStore((state) => state.setSearch);
+    const setTenderSearch = useTenderStore((state) => state.setTenderSearch);
     const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
     const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
 
@@ -44,7 +44,7 @@ export const Tenders = () => {
 
     const handleClear = () => {
         clearSearchQuery();
-        setSearch("");
+        setTenderSearch("");
         fetchTenders({
             page: 1,
             tenderFilters: defaultTenderFilters,
@@ -63,8 +63,8 @@ export const Tenders = () => {
                         <SearchBar />
                         {searchQuery && (
                             <div
-                                className="flex items-start justify-between gap-3 rounded-lg border border-indigo-100 
-                                    bg-indigo-50 px-4 py-2"
+                                className="flex items-start justify-between gap-3 rounded-lg border 
+                                    border-indigo-100 bg-indigo-100 px-4 py-1"
                             >
                                 <p className="line-clamp-1 break-words text-sm text-indigo-600">
                                     Showing results for{" "}
@@ -79,7 +79,7 @@ export const Tenders = () => {
                                     className="shrink-0 rounded-full p-1 text-indigo-600 transition-colors 
                                         hover:bg-indigo-200 cursor-pointer"
                                 >
-                                    <X size={16} />
+                                    <X size={18} />
                                 </button>
                             </div>
                         )}
@@ -99,16 +99,18 @@ export const Tenders = () => {
                                         </div>
                                         {tenders.length > 0 
                                         ? 
-                                            (<section aria-label="Tender results" className="grid grid-cols-1 gap-4">
+                                            (<section aria-label="Tender results" className="grid 
+                                                grid-cols-1 gap-4">
                                                 <TendersCard tenders={tenders} />
                                             </section>)
                                         : 
-                                            (<div className="flex flex-1 w-full items-center justify-center rounded-3xl border border-slate-200 
-                                                bg-white px-6 py-10 text-center shadow-lg shadow-slate-200"
+                                            (<div className="flex flex-1 w-full items-center justify-center 
+                                                rounded-3xl border border-slate-200 bg-white px-6 py-10 text-center 
+                                                shadow-lg shadow-slate-200"
                                             >
                                                 <div className="flex max-w-md flex-col items-center justify-center">
-                                                    <div className="mb-4 flex size-16 items-center justify-center rounded-full border 
-                                                        border-blue-100 bg-blue-50"
+                                                    <div className="mb-4 flex size-16 items-center justify-center 
+                                                        rounded-full border border-blue-100 bg-blue-50"
                                                     >
                                                         <SearchX className="size-8 text-blue-500" />
                                                     </div>
@@ -117,7 +119,8 @@ export const Tenders = () => {
                                                         No tenders found
                                                     </h3>
 
-                                                    <p className="mt-2 text-sm leading-relaxed text-slate-500 md:text-base">
+                                                    <p className="mt-2 text-sm leading-relaxed text-slate-500 
+                                                        md:text-base">
                                                         We couldn't find any tenders matching your current filters. Try adjusting your search or clearing filters.
                                                     </p>
                                                 </div>

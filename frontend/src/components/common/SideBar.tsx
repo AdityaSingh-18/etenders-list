@@ -24,7 +24,7 @@ export const SideBar = () => {
             bg-white px-3 py-4 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-in-out 
             md:w-80 md:px-5 lg:hidden ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
         >
-            <div className="flex items-center justify-between px-2">
+            <div className="flex items-center justify-between pl-2">
                 <button
                     type="button"
                     onClick={() => handleNavigate("/")}

@@ -105,7 +105,15 @@ export const ClosingTodaySection = () => {
                                 </p>
                             </div>
                         ) : (
-                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
+                                lg:grid-cols-2 gap-4 [&::-webkit-scrollbar]:w-1 
+                                [&::-webkit-scrollbar]:md:w-1.5 
+                                [&::-webkit-scrollbar-track]:bg-transparent
+                                [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
+                                [&::-webkit-scrollbar-thumb]:from-red-600
+                                [&::-webkit-scrollbar-thumb]:to-orange-600 
+                                [&::-webkit-scrollbar-thumb]:rounded-full
+                                hover:[&::-webkit-scrollbar-thumb]:to-orange-700">
                                 <TendersCard tenders={closingTenders} />
                             </div>
                         )}
