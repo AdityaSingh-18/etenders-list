@@ -68,7 +68,7 @@ export const TendersSection = () => {
                 </div>
 
                 <div className="shadow bg-white border-t-4 md:border-t-6 border-blue-400 rounded-3xl 
-                    shadow-slate-300 md:mx-4 p-4 md:px-6 lg:px-8">
+                    shadow-slate-300 p-3 md:p-6 lg:p-8">
                     {loadingLatestTenders ? (
                         <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
                             text-center py-16">

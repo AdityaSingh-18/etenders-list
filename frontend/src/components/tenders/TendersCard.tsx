@@ -53,11 +53,11 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                 const refCopyKey = `reference-${tender.id}`;
 
                 return (
-                    <article key={tender.id} className="group flex h-full flex-col
-                        rounded-2xl border border-slate-200 bg-white p-4 shadow-lg shadow-slate-200"
+                    <article key={tender.id} className="group flex h-full flex-col rounded-2xl border 
+                        border-slate-200 bg-white px-2 py-4 md:p-4 shadow-lg shadow-slate-200"
                     >
                         <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 
-                            px-3 pb-2">
+                            px-1 md:px-3 pb-2">
                             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                                 <span className="rounded-md border border-orange-200 bg-orange-100 px-2 py-1 
                                     text-orange-600">
@@ -98,13 +98,13 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             </div>
                         </div>
 
-                        <div className="flex flex-1 flex-col space-y-4 px-3 pt-4">
+                        <div className="flex flex-1 flex-col space-y-4 px-2 md:px-3 pt-4">
                             <div>
                                 <p className="pb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
                                     Title
                                 </p>
 
-                                <h2 className="line-clamp-3 text-[17px] font-semibold leading-snug text-slate-700 
+                                <h2 className="line-clamp-3 md:text-lg font-semibold leading-snug text-slate-700 
                                     transition-colors group-hover:text-blue-600">
                                     {tender.title}
                                 </h2>
@@ -193,7 +193,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                     </div>
 
                                     <div>
-                                        <h3 className="text-xs text-slate-600">
+                                        <h3 className="text-xs font-semibold text-slate-600">
                                             Opening Date
                                         </h3>
 
@@ -210,7 +210,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                     </div>
 
                                     <div>
-                                        <h3 className="text-xs text-slate-600">
+                                        <h3 className="text-xs font-semibold text-slate-600">
                                             Closing Date
                                         </h3>
 

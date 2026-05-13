@@ -5,10 +5,13 @@ import { getClosingTodayTenders } from "../../services/tenderApi";
 import { TendersCard } from "../tenders/TendersCard";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { CalendarX } from "lucide-react";
+import { useTenderStore } from "../../store/useTenderStore";
 
 export const ClosingTodaySection = () => {
     const navigate = useNavigate();  
     
+    const handleQuickFilter = useTenderStore((state) => state.handleQuickFilter);
+
     const [closingTenders, setClosingTenders] = useState<Tender[]>([]);
     const [loadingClosingTenders, setLoadingClosingTenders] = useState<boolean>(true);
 
@@ -30,6 +33,11 @@ export const ClosingTodaySection = () => {
 
         fetchClosingTodayTenders();
     }, []);
+
+    const showAllClosing = async () => {
+        handleQuickFilter("closing");
+        navigate("/tenders");
+    }
     
     return (
         <section>
@@ -49,7 +57,11 @@ export const ClosingTodaySection = () => {
                             <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
                                 Don't miss these tenders — submissions close today.
                             </p>
-                            <button type="button" onClick={() => navigate("/tenders")} className="shrink-0 flex justify-center 
+                            
+                            <button 
+                                type="button" 
+                                onClick={() => showAllClosing()} 
+                                className="shrink-0 flex justify-center 
                                 items-center gap-1 group text-indigo-500 font-semibold text-sm md:text-lg 
                                 cursor-pointer hover:underline hover:text-indigo-600">
                                 View All
@@ -60,7 +72,7 @@ export const ClosingTodaySection = () => {
                     </div>
 
                     <div className="shadow bg-white border-t-4 md:border-t-6 border-orange-500 rounded-3xl 
-                        shadow-slate-300 md:mx-4 p-4 md:p-6 lg:p-8">
+                        shadow-slate-300 p-3 md:p-6 lg:p-8 ">
                         {loadingClosingTenders ? (
                             <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
                                 text-center py-16">

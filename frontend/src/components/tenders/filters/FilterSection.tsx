@@ -230,7 +230,11 @@ export const FilterSection = () => {
     return (
         <>
             <section className="hidden lg:flex sticky top-16 z-50 h-[90vh] w-xs shrink-0 flex-col gap-4 
-                self-start overflow-y-auto border-r border-slate-200 bg-white px-5 py-4 shadow-sm"
+                self-start overflow-y-auto border-r border-slate-200 bg-white pr-3 pl-5 py-4 shadow-sm 
+                [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent
+                [&::-webkit-scrollbar-thumb]:bg-gradient-to-b [&::-webkit-scrollbar-thumb]:from-blue-600
+                [&::-webkit-scrollbar-thumb]:to-indigo-600 [&::-webkit-scrollbar-thumb]:rounded-full
+                hover:[&::-webkit-scrollbar-thumb]:to-indigo-700"
             >
                 <h2 className="text-2xl font-bold text-slate-700">
                     Filter By
@@ -316,14 +320,14 @@ export const FilterSection = () => {
             {openFilter &&
                 <>
                     <div
-                        className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+                        className="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-40 lg:hidden"
                         onClick={() => setOpenFilter(false)}
                     />
-                ``    <section className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 max-w-lg 
-                        max-h-[80vh] bg-white border border-slate-200 rounded-2xl shadow-xl z-50 flex 
-                        flex-col w-[90%] pl-5 py-4 gap-4">
-                        <div className="space-y-4 overflow-y-auto"> 
-                            <div className="mx-2 flex justify-between items-center">
+                    <section className="lg:hidden fixed inset-x-0 bottom-0 z-50 mx-auto flex
+                        h-[80vh] w-full max-w-lg flex-col rounded-t-3xl border
+                        border-slate-200 bg-white shadow-xl">
+                        <div className="flex min-h-0 flex-1 flex-col gap-4 pl-4 pt-4 pr-2"> 
+                            <div className="flex justify-between items-center px-2">
                                 <h2 className="text-2xl font-bold text-slate-700">
                                     Filter By
                                 </h2>
@@ -335,82 +339,90 @@ export const FilterSection = () => {
                                     <X className="size-4" />
                                 </button>
                             </div>
-
-                            <ActiveFilters
-                                filters={tenderFilters}
-                                onClearAll={resetFilters}
-                                onRemove={removeFilter}
-                            />
-
-                            <div className="space-y-3">
-                                <FilterButton
-                                    title="State"
-                                    value={
-                                        tenderFilters.state.length > 0
-                                            ? `${tenderFilters.state.length} selected`
-                                            : "Select states"
-                                    }
-                                    icon={MapPinned}
-                                    color="orange"
-                                    onClick={() => openFilterDialog("state")}
+                            <div className="space-y-3 min-h-0 flex-1 overflow-y-auto pr-2
+                                overscroll-contain [&::-webkit-scrollbar]:w-1.5
+                                [&::-webkit-scrollbar-track]:bg-transparent 
+                                [&::-webkit-scrollbar-thumb]:rounded-full
+                                [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
+                                [&::-webkit-scrollbar-thumb]:from-blue-600
+                                [&::-webkit-scrollbar-thumb]:to-indigo-600 
+                                hover:[&::-webkit-scrollbar-thumb]:to-indigo-700">
+                                <ActiveFilters
+                                    filters={tenderFilters}
+                                    onClearAll={resetFilters}
+                                    onRemove={removeFilter}
                                 />
 
-                                <FilterButton
-                                    title="Department"
-                                    value={
-                                        tenderFilters.department.length > 0
-                                            ? `${tenderFilters.department.length} selected`
-                                            : "Select departments"
-                                    }
-                                    icon={Building2}
-                                    color="teal"
-                                    onClick={() => openFilterDialog("department")}
+                                <div className="space-y-3">
+                                    <FilterButton
+                                        title="State"
+                                        value={
+                                            tenderFilters.state.length > 0
+                                                ? `${tenderFilters.state.length} selected`
+                                                : "Select states"
+                                        }
+                                        icon={MapPinned}
+                                        color="orange"
+                                        onClick={() => openFilterDialog("state")}
+                                    />
+
+                                    <FilterButton
+                                        title="Department"
+                                        value={
+                                            tenderFilters.department.length > 0
+                                                ? `${tenderFilters.department.length} selected`
+                                                : "Select departments"
+                                        }
+                                        icon={Building2}
+                                        color="teal"
+                                        onClick={() => openFilterDialog("department")}
+                                    />
+
+                                    <FilterButton
+                                        title="Category"
+                                        value={
+                                            tenderFilters.category.length > 0
+                                                ? `${tenderFilters.category.length} selected`
+                                                : "Select categories"
+                                        }
+                                        icon={Layers3}
+                                        color="blue"
+                                        onClick={() => openFilterDialog("category")}
+                                    />
+
+                                    <FilterButton
+                                        title="Amount"
+                                        value={
+                                            tenderFilters.minAmount !== null || tenderFilters.maxAmount !== null
+                                                ? `₹${tenderFilters.minAmount ?? 0} - ₹${tenderFilters.maxAmount ?? "Any"}`
+                                                : "Enter amount range"
+                                        }
+                                        icon={IndianRupee}
+                                        color="green"
+                                        onClick={() => openFilterDialog("amount")}
+                                    />
+                                </div>
+
+                                <QuickFilters
+                                    value={tenderFilters.dateType}
+                                    onChange={handleQuickFilter}
                                 />
 
-                                <FilterButton
-                                    title="Category"
-                                    value={
-                                        tenderFilters.category.length > 0
-                                            ? `${tenderFilters.category.length} selected`
-                                            : "Select categories"
-                                    }
-                                    icon={Layers3}
-                                    color="blue"
-                                    onClick={() => openFilterDialog("category")}
-                                />
-
-                                <FilterButton
-                                    title="Amount"
-                                    value={
-                                        tenderFilters.minAmount !== null || tenderFilters.maxAmount !== null
-                                            ? `₹${tenderFilters.minAmount ?? 0} - ₹${tenderFilters.maxAmount ?? "Any"}`
-                                            : "Enter amount range"
-                                    }
-                                    icon={IndianRupee}
-                                    color="green"
-                                    onClick={() => openFilterDialog("amount")}
+                                <FilterDialog
+                                    openDialog={openDialog}
+                                    tempFilters={tempFilters}
+                                    setTempFilters={setTempFilters}
+                                    amountError={amountError}
+                                    setAmountError={setAmountError}
+                                    loadingOptions={loadingOptions}
+                                    options={getCurrentOptions()}
+                                    onClose={closeDialog}
+                                    onClear={handleClear}
+                                    onApply={applyFilters}
+                                    onToggleSelect={toggleSelect}
+                                    onSelectAll={selectAll}
                                 />
                             </div>
-
-                            <QuickFilters
-                                value={tenderFilters.dateType}
-                                onChange={handleQuickFilter}
-                            />
-
-                            <FilterDialog
-                                openDialog={openDialog}
-                                tempFilters={tempFilters}
-                                setTempFilters={setTempFilters}
-                                amountError={amountError}
-                                setAmountError={setAmountError}
-                                loadingOptions={loadingOptions}
-                                options={getCurrentOptions()}
-                                onClose={closeDialog}
-                                onClear={handleClear}
-                                onApply={applyFilters}
-                                onToggleSelect={toggleSelect}
-                                onSelectAll={selectAll}
-                            />
                         </div>
                     </section>
                 </>

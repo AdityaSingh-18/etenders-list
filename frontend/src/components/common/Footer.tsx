@@ -49,8 +49,8 @@ export const Footer = () => {
     };
     
     return (
-        <footer className="py-4 md:py-6 px-4 md:px-8 md:mx-2 mt-8 rounded-t-[50px] md:rounded-t-[70px] bg-[rgb(7,40,60)]">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 gap-8 px-4 md:px-6 lg:px-10 py-8">
+        <footer className="py-4 md:py-6 px-3 md:px-8 md:mx-2 mt-8 rounded-t-4xl md:rounded-t-[70px] bg-[rgb(7,40,60)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-9 gap-8 px-3 md:px-6 lg:px-10 py-6 md:py-8">
                 <div className="lg:col-span-3 mb-2">
                     <div className="text-4xl font-serif font-bold tracking-tight mb-4">
                         <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text 

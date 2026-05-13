@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTenderStore } from "../../store/useTenderStore";
 import type { SortFilters } from "../../types/tender";
 import { ChevronDown, RefreshCw, SlidersHorizontalIcon } from "lucide-react";
+import { Tooltip } from "../ui/Tooltip";
 
 export const SortTenders = () => {
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
@@ -73,95 +74,96 @@ export const SortTenders = () => {
     };
 
     return (
-        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-3
-            mt-2 sm:mt-0">
-            <p className="font-semibold text-slate-600">
-                Showing{" "}
-                <span className="text-green-600">
-                    {start}-{end}
-                </span> 
-                {" "}of{" "} 
-                <span className="text-blue-600">
-                    {totalCount}
-                </span>
-                {" "}tenders
-            </p>
+        <div className="flex flex-col md:flex-row items-start md:items-end md:justify-between gap-2 px-2 md:px-3
+            mt-4">
+            {totalCount ? 
+                <p className="font-semibold text-slate-600">
+                    Showing{" "}
+                    <span className="text-green-600">
+                        {totalCount < 10 ? `${totalCount}` : `${start}-${end}`}
+                    </span> 
+                    {" "}of{" "} 
+                    <span className="text-blue-600">
+                        {totalCount}
+                    </span>
+                    {" "}tenders
+                </p>
+            :
+                <div />}
 
             <div className="w-full md:w-auto flex justify-between md:justify-center items-center gap-2">
                 <button
                     type="button"
                     onClick={() => setOpenFilter(true)} 
-                    className="lg:hidden flex items-center bg-slate-200 border border-slate-300 p-1.5 mx-1
-                    rounded-lg text-slate-600 hover:text-blue-500 cursor-pointer">
+                    className="lg:hidden flex items-center bg-white border border-slate-300 px-2 py-1.5
+                    rounded-lg text-slate-900 hover:text-blue-500 cursor-pointer">
                     <SlidersHorizontalIcon className="size-5"/>
                 </button>
-                <div className="hover:relative text-gray-700 text-sm">
-                    <button 
-                        type="button"
-                        onClick={() => setShowSortBy(!showSortBy)}
-                        className=" flex justify-center items-center gap-1 px-4 py-1.5 text-[14px] font-semibold 
-                        border border-slate-300 cursor-pointer rounded-lg bg-white">
-                        {getSortLabel()}
-                        <ChevronDown 
-                            size={20} 
-                            className={`transition duration-300 ${showSortBy ? "rotate-180" : ""}`}
-                        />
-                    </button>
-                    
-                    {showSortBy && (
-                        <div className="absolute w-50 px-3 pb-3 bg-white border border-slate-200 rounded-xl 
-                            shadow-lg shadow-slate-200 z-10">
-                            <p className="text-slate-600 font-semibold pt-2 pb-1 px-1">
-                                Sort By
-                            </p>
-                            <button 
-                                type="button"
-                                onClick={() => handleSort("opening_date", "latest")} 
-                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
-                                Start Date: Latest
-                            </button>
+                <div className="flex gap-1">
+                    <div className="hover:relative text-gray-700 text-sm">
+                        <button 
+                            type="button"
+                            onClick={() => setShowSortBy(!showSortBy)}
+                            className=" flex justify-center items-center gap-1 px-4 py-1.5 text-[14px] font-semibold 
+                            border border-slate-300 cursor-pointer rounded-lg bg-white">
+                            {getSortLabel()}
+                            <ChevronDown 
+                                size={20} 
+                                className={`transition duration-300 ${showSortBy ? "rotate-180" : ""}`}
+                            />
+                        </button>
+                        
+                        {showSortBy && (
+                            <div className="absolute w-50 px-3 pb-3 bg-white border border-slate-200 rounded-xl 
+                                shadow-lg shadow-slate-200 z-10">
+                                <p className="text-slate-600 font-semibold pt-2 pb-1 px-1">
+                                    Sort By
+                                </p>
+                                <button 
+                                    type="button"
+                                    onClick={() => handleSort("opening_date", "latest")} 
+                                    className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
+                                    Start Date: Latest
+                                </button>
 
-                            <button 
-                                type="button"
-                                onClick={() => handleSort("opening_date", "oldest")} 
-                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
-                                Start Date: Oldest
-                            </button>
+                                <button 
+                                    type="button"
+                                    onClick={() => handleSort("opening_date", "oldest")} 
+                                    className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
+                                    Start Date: Oldest
+                                </button>
 
-                            <button 
-                                type="button"
-                                onClick={() => handleSort("closing_date", "latest")} 
-                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
-                                End Date: Latest
-                            </button>
+                                <button 
+                                    type="button"
+                                    onClick={() => handleSort("closing_date", "latest")} 
+                                    className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
+                                    End Date: Latest
+                                </button>
 
-                            <button 
-                                type="button"
-                                onClick={() => handleSort("closing_date", "oldest")}
-                                className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
-                                End Date: Oldest
-                            </button>
-                        </div>
-                    )}
-                </div>
-                <div className="relative group">
-                    <button
-                        type="button"
-                        onClick={handleRefresh}
-                        disabled={refresh}
-                        aria-label="Refresh tenders"
-                        className={`py-1 ${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
-                    >
-                        <RefreshCw
-                            size={24}
-                            className={`text-green-500 ${refresh ? "animate-spin" : ""}`}
-                        />
-                    </button>
-                    <span className="absolute top-9 -right-5 px-3 py-2 bg-gray-900 text-white text-sm 
-                        font-semibold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity 
-                        whitespace-nowrap pointer-events-none">
-                        Refresh
-                    </span>
+                                <button 
+                                    type="button"
+                                    onClick={() => handleSort("closing_date", "oldest")}
+                                    className="w-full text-left p-2 rounded-md cursor-pointer hover:bg-slate-100">
+                                    End Date: Oldest
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                    <div className="relative group">
+                        <button
+                            type="button"
+                            onClick={handleRefresh}
+                            disabled={refresh}
+                            aria-label="Refresh tenders"
+                            className={`py-1 ${refresh ? "cursor-not-allowed" : "cursor-pointer"}`}
+                        >
+                            <RefreshCw
+                                size={24}
+                                className={`text-green-500 ${refresh ? "animate-spin" : ""}`}
+                            />
+                        </button>
+                        <Tooltip text="Refresh" />
+                    </div>
                 </div>
             </div>
         </div>

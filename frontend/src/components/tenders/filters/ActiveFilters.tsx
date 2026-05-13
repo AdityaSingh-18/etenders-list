@@ -24,7 +24,7 @@ export const ActiveFilters = ({
     if (!hasActiveFilters) return null;
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div className="rounded-xl border border-slate-200 bg-gray-100 p-3">
             <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm font-semibold text-slate-700">
                     Active Filters
@@ -33,11 +33,11 @@ export const ActiveFilters = ({
                 <button
                     type="button"
                     onClick={onClearAll}
-                    className="flex cursor-pointer items-center rounded-md bg-red-100 px-2 py-1 
-                        text-[11px] font-semibold text-red-500 transition-colors hover:bg-red-100"
+                    className="flex cursor-pointer items-center gap-1 rounded-md bg-red-100 px-2 py-1.5 
+                        text-xs font-semibold text-red-500 transition-colors hover:bg-red-100"
                 >
                     Clear All
-                    <X size={12} />
+                    <X size={14} className="shrink-0" />
                 </button>
             </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
     Building2,
     FileText,
@@ -34,6 +34,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { getTenderDetails } from "../../services/tenderApi";
 import type { TenderDetailsType } from "../../types/tender";
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { Tooltip } from "../ui/Tooltip";
 
 const fmt = (val: string | number | null | undefined): string =>
     val == null || val === "" ? "—" : String(val);
@@ -209,7 +211,8 @@ export const TenderDetails = () => {
     const [details, setDetails] = useState<TenderDetailsType | null>(null);
     const [error, setError] = useState(false);
 
-    
+    const naviagte = useNavigate();
+
     useEffect(() => {
         const fetchDetails = async () => {
             try {
@@ -242,22 +245,34 @@ export const TenderDetails = () => {
 
     return (
         <div className="min-h-screen bg-slate-100">
-            <div className="bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-6 py-10">
+            <div className="bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-4 py-8">
                 <div className="max-w-6xl mx-auto">
-                    <div className="flex flex-wrap gap-2 mb-4">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/20">
-                            <Hash size={11} /> {fmt(details.reference_number)}
-                        </span>
-                        {details.tender_type && (
-                            <span className="text-[11px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                                {details.tender_type}
+                    <div className="flex justify-between items-start gap-4 mb-4">
+                        <div className="flex items-center flex-wrap gap-2">
+                            <span className="flex items-center gap-1.5 text-xs font-semibold tracking-wide 
+                                px-3 py-1 rounded-full bg-white/10 text-white/90 border border-white/20">
+                                <Hash size={11} /> 
+                                {fmt(details.reference_number)}
                             </span>
-                        )}
-                        {details.category && (
-                            <span className="text-[11px] font-semibold uppercase tracking-wide px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30">
-                                {details.category}
-                            </span>
-                        )}
+                            {details.tender_type && (
+                                <span className="text-xs font-semibold uppercase tracking-wide px-3 py-1 
+                                    rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                                    {details.tender_type}
+                                </span>
+                            )}
+                            {details.category && (
+                                <span className="text-xs font-semibold uppercase tracking-wide px-3 py-1 
+                                    rounded-full bg-sky-400/20 text-sky-300 border border-sky-400/30">
+                                    {details.category}
+                                </span>
+                            )}
+                        </div>
+                        <div
+                            onClick={() => naviagte("/tenders")} 
+                            className="group relative text-slate-200 cursor-pointer">
+                            <FaArrowLeftLong size={20} />
+                            <Tooltip text="Back" />
+                        </div>
                     </div>
 
                     <h1 className="text-2xl md:text-2xl font-bold text-white leading-snug mb-3 max-w-4xl">

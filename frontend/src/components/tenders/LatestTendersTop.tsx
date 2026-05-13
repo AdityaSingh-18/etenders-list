@@ -38,7 +38,7 @@ export const LatestTendersTop = ({
                     disabled={refreshing}
                     className={`hidden sm:flex justify-center items-center gap-1 group transition-all 
                     duration-200 font-semibold text-base cursor-pointer text-green-600 
-                    ${refreshing ? "cursor-not-allowed" : `active:scale-95`}`}>
+                    ${refreshing ? "cursor-not-allowed" : ""}`}>
                     Refresh
                     <RefreshCcw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
                 </button>

@@ -388,7 +388,7 @@ export const getLatestTenders = async () => {
             SELECT *
             FROM tenders
             ORDER BY id DESC
-            LIMIT 20
+            LIMIT 10
         `);
 
         return res.rows;
@@ -408,7 +408,7 @@ export const getClosingTodayTenders = async () => {
             WHERE closing_date >= CURRENT_DATE
             AND closing_date < CURRENT_DATE + INTERVAL '1 day'
             ORDER BY published_date DESC NULLS LAST, id DESC
-            LIMIT 20
+            LIMIT 10
         `);
 
         return res.rows;

@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { getTenders } from "../services/tenderApi";
 import type { SortFilters, Tender, TenderFilters } from "../types/tender";
+import type { QuickFilterType } from "../components/tenders/filters/filterConfig";
 
 type FetchTendersOptions = {
     refresh?: boolean;
@@ -41,6 +42,8 @@ type TenderStore = {
     
     setSortFilters: (filters: SortFilters) => void;
     setTenderFilters: (filters: TenderFilters) => void;
+
+    handleQuickFilter: (value: string) => Promise<void>;
 
     setOpenFilter: (value:boolean) => void;
 
@@ -121,6 +124,25 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
     setTenderFilters: (filters) => {
         set({ tenderFilters: filters });
+    },
+
+    handleQuickFilter: async (value: QuickFilterType) => {
+        const state = get();
+
+        const updatedFilters: TenderFilters = {
+            ...state.tenderFilters,
+            dateType: value,
+        };
+
+        set({
+            tenderFilters: updatedFilters,
+        });
+
+        await state.fetchTenders({
+            refresh: false,
+            page: 1,
+            tenderFilters: updatedFilters,
+        });
     },
 
     setOpenFilter: (value) => {

@@ -64,11 +64,12 @@ export const FilterDialog = ({
             <div
                 role="dialog"
                 aria-modal="true"
-                className="relative w-full max-w-2xl rounded-3xl border border-slate-200 bg-white px-8 py-4"
+                className="relative w-full max-w-2xl rounded-3xl border border-slate-200 bg-white px-4 
+                    py-4 md:px-8"
             >
                 <div className="flex items-center justify-between">
                     <div>
-                        <h3 className="text-lg font-bold text-slate-800">
+                        <h3 className="text-xl font-bold text-slate-800">
                             {dialogTitle}
                         </h3>
 
@@ -89,7 +90,11 @@ export const FilterDialog = ({
 
                 <div className="border-b border-slate-200 py-2" />
 
-                <div className="max-h-72 overflow-y-auto py-5 text-slate-700">
+                <div className="max-h-72 overflow-y-auto py-5 pr-1 text-slate-700 [&::-webkit-scrollbar]:w-1 
+                    [&::-webkit-scrollbar]:md:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent
+                    [&::-webkit-scrollbar-thumb]:bg-gradient-to-b [&::-webkit-scrollbar-thumb]:from-blue-600
+                    [&::-webkit-scrollbar-thumb]:to-indigo-600 [&::-webkit-scrollbar-thumb]:rounded-full
+                    hover:[&::-webkit-scrollbar-thumb]:to-indigo-700">
                     {loadingOptions && isOptionDialog && (
                         <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-8 text-center">
                             <p className="text-sm font-semibold text-slate-500">

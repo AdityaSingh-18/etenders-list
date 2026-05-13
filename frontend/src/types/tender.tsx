@@ -1,3 +1,5 @@
+import type { QuickFilterType } from "../components/tenders/filters/filterConfig";
+
 export type Tender = {
     id: number;
 
@@ -97,7 +99,7 @@ export type TenderFilters = {
     category: string[];
     minAmount: number | null;
     maxAmount: number | null;
-    dateType: "published" | "opening" | "closing" | "";
+    dateType: QuickFilterType;
 };
 
 export type GetTendersResponse = {
