@@ -405,7 +405,7 @@ export const getClosingTodayTenders = async () => {
             FROM tenders
             WHERE closing_date >= CURRENT_DATE
             AND closing_date < CURRENT_DATE + INTERVAL '1 day'
-            ORDER BY published_date DESC NULLS LAST, id DESC
+            ORDER BY closing_date ASC
             LIMIT 10
         `);
 

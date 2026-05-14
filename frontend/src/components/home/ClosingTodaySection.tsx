@@ -42,9 +42,9 @@ export const ClosingTodaySection = () => {
     return (
         <section>
             <div className="inset-0 h-20 bg-gradient-to-b from-white to-red-50" />
-            <div className="bg-gradient-to-b from-red-50 to-white px-4 md:px-8 lg:px-20 pb-8 md:pb-12">
+            <div className="bg-gradient-to-b from-red-50 to-white md:px-8 lg:px-20 pb-8 md:pb-12">
                 <div className="max-w-7xl mx-auto">
-                    <div className="mb-6 md:mb-10">
+                    <div className="px-4 mb-6 md:mb-10">
                         <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
                             Closing{" "}
                             <span className="text-transparent bg-gradient-to-r from-red-500 to-orange-500 
@@ -72,7 +72,7 @@ export const ClosingTodaySection = () => {
                     </div>
 
                     <div className="shadow bg-white border-t-4 md:border-t-6 border-orange-500 rounded-3xl 
-                        shadow-slate-300 p-3 md:p-6 lg:p-8 ">
+                        shadow-slate-300 p-3 md:p-6 lg:p-8">
                         {loadingClosingTenders ? (
                             <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
                                 text-center py-16">
@@ -106,12 +106,10 @@ export const ClosingTodaySection = () => {
                             </div>
                         ) : (
                             <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
-                                lg:grid-cols-2 gap-4 [&::-webkit-scrollbar]:w-1 
+                                lg:grid-cols-2 gap-4 pb-2 [&::-webkit-scrollbar]:w-1 
                                 [&::-webkit-scrollbar]:md:w-1.5 
                                 [&::-webkit-scrollbar-track]:bg-transparent
-                                [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
-                                [&::-webkit-scrollbar-thumb]:from-red-600
-                                [&::-webkit-scrollbar-thumb]:to-orange-600 
+                                [&::-webkit-scrollbar-thumb]:bg-orange-500  
                                 [&::-webkit-scrollbar-thumb]:rounded-full
                                 hover:[&::-webkit-scrollbar-thumb]:to-orange-700">
                                 <TendersCard tenders={closingTenders} />

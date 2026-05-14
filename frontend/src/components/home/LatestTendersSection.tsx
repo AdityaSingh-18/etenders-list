@@ -52,9 +52,9 @@ export const TendersSection = () => {
     }
 
     return (
-        <section className="flex-1 bg-gradient-to-b from-indigo-50 to-white px-4 md:px-8 lg:px-20 py-8">
+        <section className="flex-1 bg-gradient-to-b from-indigo-50 to-white px-2 md:px-8 lg:px-20 py-8">
             <div className="max-w-7xl mx-auto">
-                <div className="mb-6 md:mb-10">
+                <div className="px-4 mb-6 md:mb-10">
                     <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
                         Latest{" "}
                         <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text">
@@ -62,7 +62,7 @@ export const TendersSection = () => {
                         </span>
                     </h2>
 
-                    <div className="flex justify-between items-end mt-1 md:mt-3">
+                    <div className="flex justify-between items-end gap-2 mt-1 md:mt-3">
                         <p className="text-slate-500 max-w-2xl text-sm md:text-lg">
                             Stay updated with the most recent tenders from government procurement portals.
                         </p>
@@ -121,14 +121,13 @@ export const TendersSection = () => {
                                 onRefresh={() => fetchLatestTenders(true)}
                             />
                             <div className="max-h-screen max-w-7xl overflow-y-auto mx-auto grid grid-cols-1 
-                                lg:grid-cols-2 gap-4 [&::-webkit-scrollbar]:w-1 
+                                lg:grid-cols-2 gap-4 pb-2 [&::-webkit-scrollbar]:w-1 
                                 [&::-webkit-scrollbar]:md:w-1.5 
                                 [&::-webkit-scrollbar-track]:bg-transparent
                                 [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
                                 [&::-webkit-scrollbar-thumb]:from-blue-600
                                 [&::-webkit-scrollbar-thumb]:to-indigo-600 
-                                [&::-webkit-scrollbar-thumb]:rounded-full
-                                hover:[&::-webkit-scrollbar-thumb]:to-indigo-700">
+                                [&::-webkit-scrollbar-thumb]:rounded-full">
                                 <TendersCard tenders={latestTenders} />
                             </div>
                         </>

@@ -7,7 +7,7 @@ export const SignIn = () => {
     const navigate = useNavigate();
 
     return (
-        <section className="min-h-screen grid md:grid-cols-2">
+        <section className="min-h-[100dvh] grid md:grid-cols-2">
             <div className="hidden md:block bg-slate-100">
                 <div className="h-screen w-full flex items-center justify-center text-slate-400">
                     <img src={SignUpImage} alt="SignIn Image" className="h-full w-full object-cover" />

@@ -4,6 +4,7 @@ import type { Tender } from "../../types/tender";
 import { formatDate, formatTime } from "../../utils/formatDateAndTime";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { Copy, CopyCheck } from "lucide-react";
+import { Tooltip } from "../ui/Tooltip";
 
 type TendersCardProps = {
     tenders: Tender[];
@@ -28,53 +29,91 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
         }
     };
 
-    const getTenderClosingDays = (endDate: string | null) => {
-        if (!endDate) return 0;
+    const getTenderClosingTime = (endDate: string | null) => {
+        if (!endDate) {
+            return {
+                value: 0,
+                unit: "closed",
+            };
+        }
 
-        const closingDays = Math.ceil(
-            (new Date(endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-        );
+        const diffMs = new Date(endDate).getTime() - Date.now();
+        if (diffMs <= 0) {
+            return {
+                value: 0,
+                unit: "closed",
+            };
+        }
 
-        return Math.max(0, closingDays);
+        const MINUTE = 1000 * 60;
+        const HOUR = MINUTE * 60;
+        const DAY = HOUR * 24;
+
+        const days = Math.floor(diffMs / DAY);
+        const hours = Math.floor((diffMs % DAY) / HOUR);
+        const minutes = Math.floor((diffMs % HOUR) / MINUTE);
+
+        if (days > 0) {
+            return {
+                value: days,
+                unit: days === 1 ? "day" : "days",
+            };
+        }
+
+        if (hours > 0) {
+            return {
+                value: hours,
+                unit: hours === 1 ? "hour" : "hours",
+            };
+        }
+
+        return {
+            value: minutes,
+            unit: minutes === 1 ? "minute" : "minutes",
+        };
     };
 
-    const getClosingColor = (days: number) => {
-        if (days <= 3) return "text-red-500";
-        if (days <= 7) return "text-yellow-500";
+    const getClosingColor = (
+        value: number,
+        unit: string
+    ) => {
+
+        if (unit != "day" && unit != "days")    return "text-red-500";
+        if (value <= 3)    return "text-yellow-500";
         return "text-green-500";
     };
 
     return (
         <>
             {tenders.map((tender) => {
-                const closingInDays = getTenderClosingDays(tender.closing_date);
+                const closingInfo = getTenderClosingTime(tender.closing_date);
 
                 const tenderIdCopyKey = `tender-id-${tender.id}`;
                 const refCopyKey = `reference-${tender.id}`;
 
                 return (
-                    <article key={tender.id} className="group flex h-full flex-col rounded-2xl border 
-                        border-slate-200 bg-white px-2 py-4 md:p-4 shadow-lg shadow-slate-200"
+                    <article key={tender.id} className="group/title flex h-full flex-col rounded-2xl border 
+                        border-slate-200 bg-white px-2 py-4 md:px-4 shadow-md shadow-slate-200"
                     >
                         <div className="flex justify-between items-center gap-4 border-b-2 border-slate-200 
                             px-1 md:px-3 pb-2">
                             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                                <span className="rounded-md border border-orange-200 bg-orange-100 px-2 py-1 
-                                    text-orange-600">
+                                <span className="rounded-md border border-orange-200 bg-orange-100 px-2 
+                                    py-1 text-orange-600">
                                     {tender.tender_type}
                                 </span>
 
-                                <span className="rounded-md border border-purple-200 bg-purple-100 px-2 py-1 
-                                    text-purple-600">
+                                <span className="rounded-md border border-purple-200 bg-purple-100 px-2 
+                                    py-1 text-purple-600">
                                     {tender.source}
                                 </span>
                             </div>
 
                             <div className="shrink-0 text-center">
-                                {closingInDays === 0 
+                                {closingInfo.unit === "closed"
                                     ? 
-                                    <p className="px-2 py-1 bg-red-200 border border-red-300 rounded-lg text-lg 
-                                        font-semibold text-red-500">
+                                    <p className="px-2 py-1 bg-red-200 border border-red-300 rounded-lg 
+                                        text-lg font-semibold text-red-500">
                                         Closed
                                     </p>
                                     :
@@ -82,15 +121,16 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         <p className="text-xs font-semibold text-slate-500">
                                             Closes In
                                         </p>
+
                                         <p className={`flex items-end justify-center gap-1 font-semibold 
-                                            ${getClosingColor(closingInDays)}`}
+                                            ${getClosingColor(closingInfo.value, closingInfo.unit)}`}
                                         >
                                             <span className="text-3xl leading-none">
-                                                {closingInDays}
+                                                {closingInfo.value}
                                             </span>
 
-                                            <span className="mb-1 text-xs font-semibold">
-                                                days
+                                            <span className="text-[13px] font-semibold">
+                                                {closingInfo.unit}
                                             </span>
                                         </p>
                                     </>
@@ -105,7 +145,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </p>
 
                                 <h2 className="line-clamp-3 md:text-lg font-semibold leading-snug text-slate-700 
-                                    transition-colors group-hover:text-blue-600">
+                                    transition-colors group-hover/title:text-blue-600">
                                     {tender.title}
                                 </h2>
                             </div>
@@ -116,12 +156,14 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 rounded-lg border 
-                                        border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
+                                    <div className="relative group flex items-center justify-between gap-3 
+                                        rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.tender_id}
                                         </p>
 
+                                        <Tooltip text={tender.tender_id} />
+                                        
                                         <button 
                                             type="button" 
                                             onClick={() => handleCopy(tender.tender_id, tenderIdCopyKey)}
@@ -150,11 +192,13 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 rounded-lg border 
-                                        border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
+                                    <div className="relative group flex items-center justify-between gap-3 
+                                        rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
                                         <p className="truncate text-xs tracking-wide text-slate-700">
                                             {tender.reference_number}
                                         </p>
+
+                                        <Tooltip text={tender.reference_number} />
 
                                         <button 
                                             type="button" 
@@ -180,7 +224,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3">
+                            <div className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-2">
                                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                     <div>
                                         <h3 className="text-xs font-semibold text-slate-600">
@@ -197,8 +241,8 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                             Opening Date
                                         </h3>
 
-                                        <p className="mt-1 flex flex-wrap items-center gap-1 text-sm font-semibold 
-                                            text-green-600 sm:block">
+                                        <p className="mt-1 flex flex-wrap items-center gap-1 text-sm 
+                                            font-semibold text-green-600 sm:block">
                                             <span>
                                                 {formatDate(tender.opening_date)}
                                             </span>
@@ -214,8 +258,8 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                             Closing Date
                                         </h3>
 
-                                        <p className="mt-1 flex flex-wrap items-center gap-1 text-sm font-semibold 
-                                            text-red-500 sm:block">
+                                        <p className="mt-1 flex flex-wrap items-center gap-1 text-sm 
+                                            font-semibold text-red-500 sm:block">
                                             <span>
                                                 {formatDate(tender.closing_date)}
                                             </span>

@@ -12,7 +12,7 @@ export const ContactUs = () => {
             <Header />
 
             <main className="flex-1 bg-slate-50">
-                <section className="relative overflow-hidden px-8 py-8 md:py-12">
+                <section className="relative overflow-hidden px-4 py-8 md:py-12">
                     <div className="relative mx-auto max-w-6xl">
                         <div className="mx-auto max-w-4xl text-center">
                             <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 

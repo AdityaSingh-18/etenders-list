@@ -12,7 +12,7 @@ export const AboutUs = () => {
             <Header />
 
             <main className="flex-1 bg-white">
-                <section className="px-8 pt-8 md:pt-12 bg-gradient-to-b from-indigo-50 to-white">
+                <section className="px-4 pt-8 md:pt-12 bg-gradient-to-b from-indigo-50 to-white">
                     <div className="mx-auto max-w-5xl text-center">
                         <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 
                             text-sm font-semibold text-blue-600 shadow-sm">

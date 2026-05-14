@@ -340,7 +340,7 @@ export const FilterSection = () => {
                                 </button>
                             </div>
                             <div className="space-y-3 min-h-0 flex-1 overflow-y-auto pr-2
-                                overscroll-contain [&::-webkit-scrollbar]:w-1.5
+                                [&::-webkit-scrollbar]:w-1.5
                                 [&::-webkit-scrollbar-track]:bg-transparent 
                                 [&::-webkit-scrollbar-thumb]:rounded-full
                                 [&::-webkit-scrollbar-thumb]:bg-gradient-to-b 
