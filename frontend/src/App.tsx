@@ -5,8 +5,9 @@ import { ContactUs } from "./pages/ContactUs"
 import { SignIn } from "./pages/SignIn"
 import { SignUp } from "./pages/SignUp"
 import { Tenders } from "./pages/Tenders"
-import { TenderDetails } from "./components/tenders/TenderDetails"
 import { ScrollToTop } from "./components/common/ScrollToTop"
+import { TenderDetails } from "./components/tenders/TenderDetails"
+
 
 export const App = () => {
 
@@ -20,7 +21,7 @@ export const App = () => {
                 <Route path="/signin" element={<SignIn />} />
                 <Route path="/signup" element={<SignUp />} />
                 <Route path="/tenders" element={<Tenders />} />
-                <Route path="/tenders/:tender_id" element={<TenderDetails />} />
+                <Route path="/tender-details/:tender_id" element={<TenderDetails />} />
             </Routes>
         </BrowserRouter>
     )

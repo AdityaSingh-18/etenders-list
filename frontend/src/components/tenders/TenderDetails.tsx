@@ -231,7 +231,7 @@ export const TenderDetails = () => {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-500">
                 <XCircle size={40} className="text-red-500" />
-                <p className="text-sm">Failed to load tender details.</p>
+                <p className="font-semibold">Failed to load tender details.</p>
             </div>
         );
 
@@ -239,7 +239,7 @@ export const TenderDetails = () => {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen gap-3 text-gray-500">
                 <div className="w-9 h-9 border-[3px] border-gray-200 border-t-blue-700 rounded-full animate-spin" />
-                <p className="text-sm">Loading tender details…</p>
+                <p className="font-semibold">Loading tender details…</p>
             </div>
         );
 
@@ -567,7 +567,7 @@ export const TenderDetails = () => {
                             <div className="flex flex-col gap-1">
                                 <DateRow
                                     label="Published"
-                                    value={details.published}
+                                    value={details.published_date}
                                     icon={CalendarCheck}
                                 />
                                 <DateRow

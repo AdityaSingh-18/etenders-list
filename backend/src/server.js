@@ -4,6 +4,7 @@ import { runJob } from "./jobs/runJob.js";
 import { tendersDB } from "./db/tenders.db.js";
 import { filterOptionsDB } from "./db/filter-options.db.js";
 import { tendersRoute } from "./routes/tenders.route.js";
+import { tenderDetailsRoute } from "./routes/tender-details.route.js";
 import { tenderDetailsDB } from "./db/tender-details.db.js";
 import { filterOptionsRoute } from "./routes/filter-options.route.js";
 
@@ -11,6 +12,7 @@ const fastify = Fastify();
 
 fastify.register(cors, { origin: ["*"] });
 fastify.register(tendersRoute, { prefix: "/api" });
+fastify.register(tenderDetailsRoute, { prefix: "/api" });
 fastify.register(filterOptionsRoute, { prefix: "/api" });
 
 const start = async () => {

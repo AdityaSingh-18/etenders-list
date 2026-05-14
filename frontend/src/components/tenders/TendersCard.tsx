@@ -156,13 +156,14 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Tender ID
                                     </p>
 
-                                    <div className="relative group flex items-center justify-between gap-3 
+                                    <div className="flex items-center justify-between gap-3 
                                         rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
-                                        <p className="truncate text-xs tracking-wide text-slate-700">
-                                            {tender.tender_id}
-                                        </p>
-
-                                        <Tooltip text={tender.tender_id} />
+                                        <div className="group relative min-w-0 flex-1">
+                                            <p className="truncate text-xs tracking-wide text-slate-700">
+                                                {tender.tender_id}
+                                            </p>
+                                            <Tooltip text={tender.tender_id} />
+                                        </div>
                                         
                                         <button 
                                             type="button" 
@@ -192,13 +193,15 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Reference Number
                                     </p>
 
-                                    <div className="relative group flex items-center justify-between gap-3 
+                                    <div className="flex items-center justify-between gap-3 
                                         rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
-                                        <p className="truncate text-xs tracking-wide text-slate-700">
-                                            {tender.reference_number}
-                                        </p>
+                                        <div className="group relative min-w-0 flex-1">
+                                            <p className="truncate text-xs tracking-wide text-slate-700">
+                                                {tender.reference_number}
+                                            </p>
+                                            <Tooltip text={tender.reference_number} />
+                                        </div>
 
-                                        <Tooltip text={tender.reference_number} />
 
                                         <button 
                                             type="button" 
@@ -275,7 +278,7 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                             <div className="mt-auto flex items-center justify-end pt-2">
                                 <button
                                     type="button" 
-                                    onClick={() => navigate(`/tenders/${encodeURIComponent(tender.tender_id)}`)}
+                                    onClick={() => navigate(`/tender-details/${encodeURIComponent(tender.tender_id)}`)}
                                     className="w-full cursor-pointer rounded-lg bg-gradient-to-r from-blue-600 
                                     to-indigo-600 px-5 py-2 text-[15px] font-semibold text-white transition-all
                                     duration-100 hover:to-indigo-700 active:scale-95 sm:w-auto"

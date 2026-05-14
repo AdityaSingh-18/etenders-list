@@ -22,71 +22,76 @@ export type Tender = {
 
 export type TenderDetailsType = {
     // General
-    organisation: string;
-    department: string;
-    reference_number: string;
+    organisation: string | null;
+    department: string | null;
+    reference_number: string | null;
     tender_id: string;
-    withdrawal_allowed: boolean;
-    tender_type: string;
-    form_contract: string;
-    category: string;
-    covers: number;
-    general_eval_allowed: boolean;
-    itemwise_eval_allowed: boolean;
-    payment_mode: string;
-    multi_currency_boq_allowed: boolean;
-    multi_currency_fee_allowed: boolean;
-    two_stage_allowed: boolean;
+    withdrawal_allowed: boolean | null;
+    tender_type: string | null;
+    form_contract: string | null;
+    category: string | null;
+    covers: number | null;
+    general_eval_allowed: boolean | null;
+    itemwise_eval_allowed: boolean | null;
+    payment_mode: string | null;
+    multi_currency_boq_allowed: boolean | null;
+    multi_currency_fee_allowed: boolean | null;
+    two_stage_allowed: boolean | null;
 
     // Tender Fees
-    tender_fee: number;
-    processing_fee: number;
-    fee_payable_to: string;
-    fee_payable_at: string;
-    fee_exemption_allowed: boolean;
+    tender_fee: number | null;
+    processing_fee: number | null;
+    fee_payable_to: string | null;
+    fee_payable_at: string | null;
+    fee_exemption_allowed: boolean | null;
 
     // EMD
-    emd_amount: number;
-    emd_exemption: boolean;
-    emd_fee_type: string;
-    emd_percentage: number;
-    emd_payable_to: string;
-    emd_payable_at: string;
+    emd_amount: number | null;
+    emd_exemption: boolean | null;
+    emd_fee_type: string | null;
+    emd_percentage: number | null;
+    emd_payable_to: string | null;
+    emd_payable_at: string | null;
 
     // Work Details
-    title: string;
-    work_description: string;
-    nda: string;
-    remarks: string;
-    tender_value: number;
-    product_category: string;
-    sub_category: string;
-    contract_type: string;
-    bid_validity: number;
-    work_period: number;
-    location: string;
-    pincode: string;
-    prebid_meeting_place: string;
-    prebid_meeting_address: string;
-    prebid_meeting_date: string;
-    bid_opening_place: string;
-    nda_allowed: boolean;
-    preferential_allowed: boolean;
+    title: string | null;
+    work_description: string | null;
+    nda: string | null;
+    remarks: string | null;
+    tender_value: number | null;
+    product_category: string | null;
+    sub_category: string | null;
+    contract_type: string | null;
+    bid_validity: number | null;
+    work_period: number | null;
+    location: string | null;
+    pincode: string | null;
+    state: string | null;
+    prebid_meeting_place: string | null;
+    prebid_meeting_address: string | null;
+    prebid_meeting_date: string | null;
+    bid_opening_place: string | null;
+    nda_allowed: boolean | null;
+    preferential_allowed: boolean | null;
 
     // Dates
-    published: string;
-    bid_opening: string;
-    doc_download_sale_start: string;
-    doc_download_sale_end: string;
-    clarification_start: string;
-    clarification_end: string;
-    opening_date: string;
-    closing_date: string;
+    published_date: string | null;
+    bid_opening: string | null;
+    doc_download_sale_start: string | null;
+    doc_download_sale_end: string | null;
+    clarification_start: string | null;
+    clarification_end: string | null;
+    opening_date: string | null;
+    closing_date: string | null;
 
     // Authority
-    name: string;
-    address: string;
-}
+    name: string | null;
+    address: string | null;
+
+    // Source
+    source: string | null;
+    detail_url: string | null;
+};
 
 export type SortFilters = {
     sortBy: "opening_date" | "closing_date";

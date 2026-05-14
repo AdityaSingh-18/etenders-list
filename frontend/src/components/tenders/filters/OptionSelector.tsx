@@ -47,8 +47,8 @@ export const OptionSelector = ({
                 return (
                     <label
                         key={item.id}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-3 
-                            text-sm font-semibold transition-colors capitalize
+                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl 
+                            border px-4 py-3 text-sm font-semibold transition-colors capitalize
                             ${checked
                                 ? "border-blue-200 bg-blue-50 text-blue-700"
                                 : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
