@@ -101,7 +101,7 @@ export const Tenders = () => {
 
                                         {error ? (
                                             <div className="flex flex-1 w-full items-center justify-center rounded-3xl border 
-                                                border-slate-200 bg-white px-6 py-24 text-center shadow-lg shadow-slate-200"
+                                                border-slate-200 bg-white mt-3 px-6 py-30 text-center shadow-lg shadow-slate-200"
                                             >
                                                 <div className="flex max-w-md flex-col items-center justify-center">
                                                     <div className="mb-4 flex size-16 items-center justify-center rounded-full 
@@ -126,7 +126,7 @@ export const Tenders = () => {
                                         ) : (
                                             <div
                                                 className="flex flex-1 w-full items-center justify-center rounded-3xl border 
-                                                border-slate-200 bg-white px-6 py-28 text-center shadow-lg shadow-slate-200"
+                                                border-slate-200 bg-white mt-3 px-6 py-27 text-center shadow-lg shadow-slate-200"
                                             >
                                                 <div className="flex max-w-md flex-col items-center justify-center">
                                                     <div className="mb-4 flex size-16 items-center justify-center rounded-full 

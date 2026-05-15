@@ -49,8 +49,8 @@ export const HeroSection = () => {
 
     return (
         <section className="h-screen w-full bg-gradient-to-b from-indigo-50 via-white to-indigo-50 -mt-20 px-4">
-            <div className="h-full max-w-6xl mx-auto flex items-center justify-between gap-4">
-                <div className="w-full flex flex-col justify-center text-center">
+            <div className="h-full max-w-6xl mx-auto flex items-center justify-between gap-8">
+                <div className="w-full max-w-3xl mx-auto flex flex-col justify-center text-center">
                     <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
                         Discover the Latest{" "}
                         <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
@@ -105,7 +105,7 @@ export const HeroSection = () => {
                 </div>
 
                 <div className="hidden lg:flex justify-end">
-                    <div className="max-w-3xl rounded-3xl p-3 bg-white shadow-xl shadow-slate-300">
+                    <div className="max-w-xl rounded-3xl p-3 bg-white shadow-xl shadow-slate-300">
                         <img
                             src={HeroImage}
                             alt="Tender Image"
