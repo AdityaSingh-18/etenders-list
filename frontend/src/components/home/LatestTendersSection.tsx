@@ -124,6 +124,15 @@ export const TendersSection = () => {
                             <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
                                 {latestTendersError}
                             </p>
+
+                            <button
+                                type="button"
+                                onClick={() => fetchLatestTenders()}
+                                className="mt-5 rounded-full bg-blue-500 px-5 py-2 text-sm font-semibold text-white 
+                                transition hover:bg-blue-600 cursor-pointer"
+                            >
+                                Try again
+                            </button>
                         </div>
                     ) : latestTenders.length === 0 ? (
                         <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 

@@ -100,13 +100,11 @@ export const Tenders = () => {
                                         </div>
 
                                         {error ? (
-                                            <div
-                                                className="flex flex-1 w-full items-center justify-center rounded-3xl border 
-                                                border-red-200 bg-white px-6 py-10 text-center shadow-lg shadow-slate-200"
+                                            <div className="flex flex-1 w-full items-center justify-center rounded-3xl border 
+                                                border-slate-200 bg-white px-6 py-24 text-center shadow-lg shadow-slate-200"
                                             >
                                                 <div className="flex max-w-md flex-col items-center justify-center">
-                                                    <div
-                                                        className="mb-4 flex size-16 items-center justify-center rounded-full 
+                                                    <div className="mb-4 flex size-16 items-center justify-center rounded-full 
                                                         border border-red-100 bg-red-50"
                                                     >
                                                         <SearchX className="size-8 text-red-500" />
@@ -119,15 +117,6 @@ export const Tenders = () => {
                                                     <p className="mt-2 text-sm leading-relaxed text-slate-500 md:text-base">
                                                         {error}
                                                     </p>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => fetchTenders({ page: 1 })}
-                                                        className="mt-5 rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold 
-                                                        text-white transition hover:bg-indigo-700 cursor-pointer"
-                                                    >
-                                                        Try again
-                                                    </button>
                                                 </div>
                                             </div>
                                         ) : tenders.length > 0 ? (
@@ -137,11 +126,10 @@ export const Tenders = () => {
                                         ) : (
                                             <div
                                                 className="flex flex-1 w-full items-center justify-center rounded-3xl border 
-                                                border-slate-200 bg-white px-6 py-10 text-center shadow-lg shadow-slate-200"
+                                                border-slate-200 bg-white px-6 py-28 text-center shadow-lg shadow-slate-200"
                                             >
                                                 <div className="flex max-w-md flex-col items-center justify-center">
-                                                    <div
-                                                        className="mb-4 flex size-16 items-center justify-center rounded-full 
+                                                    <div className="mb-4 flex size-16 items-center justify-center rounded-full 
                                                         border border-blue-100 bg-blue-50"
                                                     >
                                                         <SearchX className="size-8 text-blue-500" />
@@ -152,7 +140,8 @@ export const Tenders = () => {
                                                     </h3>
 
                                                     <p className="mt-2 text-sm leading-relaxed text-slate-500 md:text-base">
-                                                        We couldn't find any tenders matching your current filters. Try adjusting your search or clearing filters.
+                                                        We couldn't find any tenders matching your current filters. 
+                                                        Try adjusting your search or clearing filters.
                                                     </p>
                                                 </div>
                                             </div>

@@ -222,7 +222,7 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.detail_url
             ]
         );
-        
+
         return true;
     }
     catch (err) {
@@ -344,7 +344,7 @@ export const getTenders = async ({
 
         if (dateType === "closing") {
             conditions.push(`
-                closing_date >= CURRENT_DATE
+                closing_date >= CURRENT_TIMESTAMP
                 AND closing_date < CURRENT_DATE + INTERVAL '1 day'
             `);
         }
@@ -441,7 +441,7 @@ export const getClosingTodayTenders = async () => {
         const res = await pool.query(`
             SELECT *
             FROM tenders
-            WHERE closing_date >= CURRENT_DATE
+            WHERE closing_date >= CURRENT_TIMESTAMP
             AND closing_date < CURRENT_DATE + INTERVAL '1 day'
             ORDER BY closing_date ASC
             LIMIT 10

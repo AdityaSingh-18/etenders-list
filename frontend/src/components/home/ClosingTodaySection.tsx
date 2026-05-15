@@ -16,38 +16,38 @@ export const ClosingTodaySection = () => {
     const [loadingClosingTenders, setLoadingClosingTenders] = useState<boolean>(true);
     const [closingTendersError, setClosingTendersError] = useState<string | null>(null);
 
-   useEffect(() => {
-        const fetchClosingTodayTenders = async () => {
-            try {
-                setLoadingClosingTenders(true);
-                setClosingTendersError(null);
+    const fetchClosingTodayTenders = async () => {
+        try {
+            setLoadingClosingTenders(true);
+            setClosingTendersError(null);
 
-                const response = await getClosingTodayTenders();
+            const response = await getClosingTodayTenders();
 
-                if (!response.success) {
-                    setClosingTenders([]);
-                    setClosingTendersError(
-                        response.message || "Unable to load closing today tenders."
-                    );
-                    return;
-                }
-
-                setClosingTenders(response.data ?? []);
-            } 
-            catch (err) {
-                const message =
-                    err instanceof Error
-                        ? err.message
-                        : "Unable to load closing today tenders right now.";
-
+            if (!response.success) {
                 setClosingTenders([]);
-                setClosingTendersError(message);
-            } 
-            finally {
-                setLoadingClosingTenders(false);
+                setClosingTendersError(
+                    response.message || "Unable to load closing today tenders."
+                );
+                return;
             }
-        };
 
+            setClosingTenders(response.data ?? []);
+        } 
+        catch (err) {
+            const message =
+                err instanceof Error
+                    ? err.message
+                    : "Unable to load closing today tenders right now.";
+
+            setClosingTenders([]);
+            setClosingTendersError(message);
+        } 
+        finally {
+            setLoadingClosingTenders(false);
+        }
+    };
+
+    useEffect(() => {
         fetchClosingTodayTenders();
     }, []);
 
@@ -117,6 +117,15 @@ export const ClosingTodaySection = () => {
                                 <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
                                     {closingTendersError}
                                 </p>
+
+                                 <button
+                                    type="button"
+                                    onClick={() => fetchClosingTodayTenders()}
+                                    className="mt-5 rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white 
+                                    transition hover:bg-orange-600 cursor-pointer"
+                                >
+                                    Try again
+                                </button>
                             </div>
                         ) : closingTenders.length === 0 ? (
                             <div className="max-w-7xl mx-auto flex flex-col justify-center items-center 
