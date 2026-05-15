@@ -13,6 +13,7 @@ type FilterDialogProps = {
     amountError: string;
     setAmountError: React.Dispatch<React.SetStateAction<string>>;
     loadingOptions: boolean;
+    optionsError: string;
     options: FilterOption[];
     onClear: () => void;
     onApply: () => void;
@@ -28,6 +29,7 @@ export const FilterDialog = ({
     amountError,
     setAmountError,
     loadingOptions,
+    optionsError,
     options,
     onClear,
     onApply,
@@ -155,6 +157,11 @@ export const FilterDialog = ({
                     </button>
                 </div>
             </div>
+            {optionsError ? (
+                <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                    {optionsError}
+                </div>
+            ) : null}
         </>
     );
 };

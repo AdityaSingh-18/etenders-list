@@ -22,19 +22,25 @@ import {
 export const FilterSection = () => {
     const tenderFilters = useTenderStore((state) => state.tenderFilters);
     const setTenderFilters = useTenderStore((state) => state.setTenderFilters);
+
     const openFilter = useTenderStore((state) => state.openFilter);
     const setOpenFilter = useTenderStore((state) => state.setOpenFilter);
+
     const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
+
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
+
     const setCurrentPage = useTenderStore((state) => state.setCurrentPage);
 
     const [tempFilters, setTempFilters] = useState<TenderFilters>(tenderFilters);
     const [openDialog, setOpenDialog] = useState<DialogType>(null);
-    const [amountError, setAmountError] = useState("");
+    const [amountError, setAmountError] = useState<string | null>("");
+    const [optionsError, setOptionsError] = useState<string | null>("");
 
     const [departmentOptions, setDepartmentOptions] = useState<FilterOption[]>([]);
     const [stateOptions, setStateOptions] = useState<FilterOption[]>([]);
     const [categoryOptions, setCategoryOptions] = useState<FilterOption[]>([]);
+
     const [loadingOptions, setLoadingOptions] = useState(false);
     
     useEffect(() => {
@@ -63,7 +69,12 @@ export const FilterSection = () => {
             }
         } 
         catch (err) {
-            console.error("Failed to fetch filter options", err);
+            const message =
+                err instanceof Error
+                    ? err.message
+                    : "Unable to load filter options right now.";
+
+            setOptionsError(message);
         } 
         finally {
             setLoadingOptions(false);
@@ -89,6 +100,7 @@ export const FilterSection = () => {
         activeElement?.blur();
 
         setAmountError("");
+        setOptionsError("");
         setTempFilters(tenderFilters);
         setOpenDialog(dialog);
 
@@ -97,6 +109,7 @@ export const FilterSection = () => {
 
     const closeDialog = () => {
         setAmountError("");
+        setOptionsError("");
         setTempFilters(tenderFilters);
         setOpenDialog(null);
     };
@@ -309,6 +322,7 @@ export const FilterSection = () => {
                     amountError={amountError}
                     setAmountError={setAmountError}
                     loadingOptions={loadingOptions}
+                    optionsError={optionsError}
                     options={getCurrentOptions()}
                     onClose={closeDialog}
                     onClear={handleClear}
@@ -415,6 +429,7 @@ export const FilterSection = () => {
                                     amountError={amountError}
                                     setAmountError={setAmountError}
                                     loadingOptions={loadingOptions}
+                                    optionsError={optionsError}
                                     options={getCurrentOptions()}
                                     onClose={closeDialog}
                                     onClear={handleClear}

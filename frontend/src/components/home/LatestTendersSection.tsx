@@ -16,9 +16,12 @@ export const TendersSection = () => {
     const [latestTenders, setLatestTenders] = useState<Tender[]>([]);
     const [loadingLatestTenders, setLoadingLatestTenders] = useState<boolean>(true);
     const [refreshingLatestTenders, setRefreshingLatestTenders] = useState<boolean>(true);
+    const [latestTendersError, setLatestTendersError] = useState<string | null>(null);
 
     const fetchLatestTenders = async (refresh = false) => {
         try {
+            setLatestTendersError(null);
+
             if (refresh) {
                 setRefreshingLatestTenders(true);
                 await new Promise((resolve) => {
@@ -29,12 +32,23 @@ export const TendersSection = () => {
                 setLoadingLatestTenders(true);
             }
 
-            const data = await getLatestTenders();
-            setLatestTenders(data.data ?? []);
+            const response = await getLatestTenders();
+            if (!response.success) {
+                setLatestTenders([]);
+                setLatestTendersError(response.message || "Unable to load latest tenders.");
+                return;
+            }
+
+            setLatestTenders(response.data ?? []);
         } 
         catch (err) {
-            console.error("Failed to fetch latest tenders", err);
+            const message =
+                err instanceof Error
+                    ? err.message
+                    : "Unable to load latest tenders right now.";
+
             setLatestTenders([]);
+            setLatestTendersError(message);
         } 
         finally {
             setLoadingLatestTenders(false);
@@ -95,6 +109,20 @@ export const TendersSection = () => {
 
                             <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
                                 Checking for the most recent tender opportunities.
+                            </p>
+                        </div>
+                    ) : latestTendersError ? (
+                        <div className="max-w-7xl mx-auto flex flex-col justify-center items-center text-center py-16">
+                            <div className="flex items-center justify-center size-16 rounded-full bg-red-50 border border-red-100 mb-2">
+                                <SearchX className="size-8 text-red-500" />
+                            </div>
+
+                            <h3 className="text-xl md:text-2xl font-bold text-slate-700 py-2">
+                                Unable to load latest tenders
+                            </h3>
+
+                            <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
+                                {latestTendersError}
                             </p>
                         </div>
                     ) : latestTenders.length === 0 ? (

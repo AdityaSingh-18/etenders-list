@@ -14,17 +14,34 @@ export const ClosingTodaySection = () => {
 
     const [closingTenders, setClosingTenders] = useState<Tender[]>([]);
     const [loadingClosingTenders, setLoadingClosingTenders] = useState<boolean>(true);
+    const [closingTendersError, setClosingTendersError] = useState<string | null>(null);
 
-    useEffect(() => {
+   useEffect(() => {
         const fetchClosingTodayTenders = async () => {
             try {
                 setLoadingClosingTenders(true);
-                const data = await getClosingTodayTenders();
-                setClosingTenders(data.data ?? []);
+                setClosingTendersError(null);
+
+                const response = await getClosingTodayTenders();
+
+                if (!response.success) {
+                    setClosingTenders([]);
+                    setClosingTendersError(
+                        response.message || "Unable to load closing today tenders."
+                    );
+                    return;
+                }
+
+                setClosingTenders(response.data ?? []);
             } 
             catch (err) {
-                console.error("Failed to fetch closing today tenders", err);
+                const message =
+                    err instanceof Error
+                        ? err.message
+                        : "Unable to load closing today tenders right now.";
+
                 setClosingTenders([]);
+                setClosingTendersError(message);
             } 
             finally {
                 setLoadingClosingTenders(false);
@@ -85,6 +102,20 @@ export const ClosingTodaySection = () => {
 
                                 <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
                                     Please wait while we fetch the latest tenders that are closing today.
+                                </p>
+                            </div>
+                        ) : closingTendersError ? (
+                            <div className="max-w-7xl mx-auto flex flex-col justify-center items-center text-center py-16">
+                                <div className="flex items-center justify-center size-16 rounded-full bg-red-50 border border-red-100 mb-2">
+                                    <CalendarX className="size-8 text-red-500" />
+                                </div>
+
+                                <h3 className="text-xl md:text-2xl font-bold text-slate-700 py-2">
+                                    Unable to load closing tenders
+                                </h3>
+
+                                <p className="max-w-lg text-sm md:text-base text-slate-500 leading-relaxed">
+                                    {closingTendersError}
                                 </p>
                             </div>
                         ) : closingTenders.length === 0 ? (
