@@ -46,8 +46,7 @@ export const LatestTendersTop = ({
                 onClick={() => handleRefresh()}
                 disabled={refreshing}
                 aria-label="Refresh latest tenders"
-                className={`sm:hidden text-green-600 
-                    ${refreshing ? "cursor-not-allowed" : "cursor-pointer"}`}
+                className={`sm:hidden text-green-600 ${refreshing ? "cursor-not-allowed" : "cursor-pointer"}`}
             >
                 <RefreshCw className={`size-5 ${refreshing ? "animate-spin" : ""}`} />
             </button>

@@ -1,6 +1,28 @@
 import { pool } from "../db/pool.js";
 import { insertFilterOptions } from "./filter-options.service.js";
 
+// check if tender_id already exist in db
+export const tenderExists = async (tender_id) => {
+    try {
+        const res = await pool.query(
+            `
+            SELECT 1
+            FROM tenders
+            WHERE tender_id = $1
+            LIMIT 1
+            `,
+            [tender_id]
+        );
+
+        return res.rowCount > 0;
+    } 
+    catch (err) {
+        console.error(err.message);
+        throw err;
+    }
+};
+
+
 // insert new tenders in table
 export const insertTenders = async (tender_details) => {
     try{ 
@@ -45,15 +67,15 @@ export const insertTenders = async (tender_details) => {
             ],
         );
 
-        if (res.rowCount > 0) {
-            await insertFilterOptions(tender_details);
-        }
+        await insertFilterOptions(tender_details);
+        return true;
     }
     catch(err) {
-        console.error("Insert failed for tender:", tender_details.tender_id);
-        console.error(err.message);          
+        console.error(err.message);           
+        throw err;
     }
 };
+
 
 export const insertTenderDetails = async (tender_details) => {
     try {        
@@ -132,7 +154,8 @@ export const insertTenderDetails = async (tender_details) => {
                 $41,$42,$43,$44,$45,$46,$47,$48,$49,$50,
                 $51,$52,$53,$54,$55,$56,$57
             )
-            ON CONFLICT (tender_id) DO NOTHING`,
+            ON CONFLICT (tender_id) DO NOTHING
+            `,
             [
                 tender_details.organisation,
                 tender_details.department,
@@ -199,12 +222,15 @@ export const insertTenderDetails = async (tender_details) => {
                 tender_details.detail_url
             ]
         );
+        
+        return true;
     }
     catch (err) {
-        console.error("Insert failed for tender details for tenderID:", tender_details.tender_id);
         console.error(err.message);
+        throw err;
     }
 };
+
 
 // get tenders data
 export const getTenders = async ({
@@ -225,139 +251,149 @@ export const getTenders = async ({
     dateType = "",
 }) => {
 
-    const limit = 10;
-    const offset = (page - 1) * limit;
+    try{
+        const limit = 10;
+        const offset = (page - 1) * limit;
 
-    // valid sort fields
-    const validSortFields = ["opening_date", "closing_date", "id"];
+        // valid sort fields
+        const validSortFields = ["opening_date", "closing_date", "id"];
 
-    let finalSortBy = validSortFields.includes(sortBy)
-        ? sortBy
-        : "opening_date";
+        let finalSortBy = validSortFields.includes(sortBy)
+            ? sortBy
+            : "opening_date";
 
-    let finalOrderBy =
-        orderBy === "oldest"
-            ? "ASC"
-            : "DESC";
+        let finalOrderBy =
+            orderBy === "oldest"
+                ? "ASC"
+                : "DESC";
 
-    const conditions = [];
-    const values = [];
+        const conditions = [];
+        const values = [];
 
-    // search query
-    if (q.trim()) {
-        conditions.push(`(
-            tender_id ILIKE $${values.length + 1}
-            OR reference_number ILIKE $${values.length + 1}
-            OR department ILIKE $${values.length + 1}
-            OR state ILIKE $${values.length + 1}
-            OR product_category ILIKE $${values.length + 1}
-            OR title ILIKE $${values.length + 1}
-        )`);
+        // search query
+        if (q.trim()) {
+            conditions.push(`(
+                tender_id ILIKE $${values.length + 1}
+                OR reference_number ILIKE $${values.length + 1}
+                OR department ILIKE $${values.length + 1}
+                OR state ILIKE $${values.length + 1}
+                OR product_category ILIKE $${values.length + 1}
+                OR title ILIKE $${values.length + 1}
+            )`);
 
-        values.push(`%${q.trim()}%`);
+            values.push(`%${q.trim()}%`);
+        }
+
+        // state filter
+        if (state?.length > 0) {
+            conditions.push(`
+                TRIM(state) ILIKE ANY($${values.length + 1})
+            `);
+
+            values.push(state);
+        }
+
+        // department filter
+        if (department?.length > 0) {
+            conditions.push(`
+                TRIM(department) ILIKE ANY($${values.length + 1})
+            `);
+
+            values.push(department);
+        }
+
+        // category filter
+        if (category?.length > 0) {
+            conditions.push(`
+                TRIM(product_category) ILIKE ANY($${values.length + 1})
+            `);
+
+            values.push(category);
+        }
+
+        // min amount
+        if (minAmount !== null) {
+            conditions.push(`
+                tender_value::numeric >= $${values.length + 1}
+            `);
+
+            values.push(minAmount);
+        }
+
+        // max amount
+        if (maxAmount !== null) {
+            conditions.push(`
+                tender_value::numeric <= $${values.length + 1}
+            `);
+
+            values.push(maxAmount);
+        }
+
+        // quick date filters
+        if (dateType === "latest") {
+            finalSortBy = "id";
+            finalOrderBy = "DESC";
+        }
+
+        if (dateType === "opening") {
+            conditions.push(`
+                opening_date >= CURRENT_DATE
+                AND opening_date < CURRENT_DATE + INTERVAL '1 day'
+            `);
+        }
+
+        if (dateType === "closing") {
+            conditions.push(`
+                closing_date >= CURRENT_DATE
+                AND closing_date < CURRENT_DATE + INTERVAL '1 day'
+            `);
+        }
+
+        const whereClause =
+            conditions.length > 0
+                ? `WHERE ${conditions.join(" AND ")}`
+                : "";
+
+        values.push(limit, offset);
+
+        const resQuery = `
+            SELECT *
+            FROM tenders
+            ${whereClause}
+            ORDER BY ${finalSortBy} ${finalOrderBy}
+            LIMIT $${values.length - 1}
+            OFFSET $${values.length}
+        `;
+
+        const countQuery = `
+            SELECT COUNT(*)
+            FROM tenders
+            ${whereClause}
+        `;
+
+        const [res, resCount] = await Promise.all([
+            pool.query(resQuery, values),
+
+            pool.query(
+                countQuery,
+                values.slice(0, values.length - 2)
+            ),
+        ]);
+
+        return {
+            data: res.rows,
+            totalCount: Number(resCount.rows[0].count),
+        };
     }
+    catch (err) {
+        console.error("Failed to fetch tenders:", err.message);
 
-    // state filter
-    if (state?.length > 0) {
-        conditions.push(`
-            TRIM(state) ILIKE ANY($${values.length + 1})
-        `);
-
-        values.push(state);
+        throw new Error(
+            "Unable to load tenders right now. Please refresh the page or try again later."
+        );
     }
-
-    // department filter
-    if (department?.length > 0) {
-        conditions.push(`
-            TRIM(department) ILIKE ANY($${values.length + 1})
-        `);
-
-        values.push(department);
-    }
-
-    // category filter
-    if (category?.length > 0) {
-        conditions.push(`
-            TRIM(product_category) ILIKE ANY($${values.length + 1})
-        `);
-
-        values.push(category);
-    }
-
-    // min amount
-    if (minAmount !== null) {
-        conditions.push(`
-            tender_value::numeric >= $${values.length + 1}
-        `);
-
-        values.push(minAmount);
-    }
-
-    // max amount
-    if (maxAmount !== null) {
-        conditions.push(`
-            tender_value::numeric <= $${values.length + 1}
-        `);
-
-        values.push(maxAmount);
-    }
-
-    // quick date filters
-    if (dateType === "latest") {
-        finalSortBy = "id";
-        finalOrderBy = "DESC";
-    }
-
-    if (dateType === "opening") {
-        conditions.push(`
-            opening_date >= CURRENT_DATE
-            AND opening_date < CURRENT_DATE + INTERVAL '1 day'
-        `);
-    }
-
-    if (dateType === "closing") {
-        conditions.push(`
-            closing_date >= CURRENT_DATE
-            AND closing_date < CURRENT_DATE + INTERVAL '1 day'
-        `);
-    }
-
-    const whereClause =
-        conditions.length > 0
-            ? `WHERE ${conditions.join(" AND ")}`
-            : "";
-
-    values.push(limit, offset);
-
-    const resQuery = `
-        SELECT *
-        FROM tenders
-        ${whereClause}
-        ORDER BY ${finalSortBy} ${finalOrderBy}
-        LIMIT $${values.length - 1}
-        OFFSET $${values.length}
-    `;
-
-    const countQuery = `
-        SELECT COUNT(*)
-        FROM tenders
-        ${whereClause}
-    `;
-
-    const [res, resCount] = await Promise.all([
-        pool.query(resQuery, values),
-
-        pool.query(
-            countQuery,
-            values.slice(0, values.length - 2)
-        ),
-    ]);
-
-    return {
-        data: res.rows,
-        totalCount: Number(resCount.rows[0].count),
-    };
 };
+
 
 // get tender details
 export const getTenderDetails = async (tender_id) => {
@@ -379,6 +415,7 @@ export const getTenderDetails = async (tender_id) => {
     }
 };
 
+
 // tenders info for latest tenders section
 export const getLatestTenders = async () => {
     try {
@@ -396,6 +433,7 @@ export const getLatestTenders = async () => {
         throw new Error("Failed to fetch latest tenders");
     }
 };
+
 
 // tenders whose closing date is today
 export const getClosingTodayTenders = async () => {

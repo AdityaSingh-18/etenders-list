@@ -14,17 +14,17 @@ import { Footer } from "../components/common/Footer";
 import { SearchX, X } from "lucide-react";
 
 export const Tenders = () => {
-
     const [searchParams] = useSearchParams();
     const queryFromUrl = searchParams.get("q") || "";
 
     const tenders = useTenderStore((state) => state.tenders);
-    const searchQuery = useTenderStore((state) => state.searchQuery);
-    const setTenderSearch = useTenderStore((state) => state.setTenderSearch);
-    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
-    const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
-
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
+
+    const searchQuery = useTenderStore((state) => state.searchQuery);
+    const setSearch = useTenderStore((state) => state.setSearch);
+    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+
+    const clearSearchQuery = useTenderStore((state) => state.clearSearchQuery);
     const loading = useTenderStore((state) => state.loading);
 
     useEffect(() => {
@@ -44,7 +44,7 @@ export const Tenders = () => {
 
     const handleClear = () => {
         clearSearchQuery();
-        setTenderSearch("");
+        setSearch("");
         fetchTenders({
             page: 1,
             tenderFilters: defaultTenderFilters,

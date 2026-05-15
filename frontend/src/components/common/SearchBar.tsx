@@ -1,33 +1,23 @@
+import { useNavigate } from "react-router-dom";
 import { defaultTenderFilters, useTenderStore } from "../../store/useTenderStore";
 import { Search } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
 
 export const SearchBar = () => {
     const navigate = useNavigate();
-    const location = useLocation();
-
-    const isHomePage = location.pathname === "/";
-
-    const homeSearch = useTenderStore((state) => state.homeSearch);
-    const tenderSearch = useTenderStore((state) => state.tenderSearch);
-
-    const setHomeSearch = useTenderStore((state) => state.setHomeSearch);
-    const setTenderSearch = useTenderStore((state) => state.setTenderSearch);
-
-    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+    
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
+    
+    const search = useTenderStore((state) => state.search); 
+    const setSearch = useTenderStore((state) => state.setSearch);
+    const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
+    
     const clearFilters = useTenderStore((state) => state.clearFilters);
-
-    const search = isHomePage ? homeSearch : tenderSearch;
-
-    const setSearch = isHomePage ? setHomeSearch : setTenderSearch;
 
     const handleSearch = async () => {
         const query = search.trim();
         if (!query)     return;
 
         clearFilters();
-        setTenderSearch(query);
         setSearchQuery(query);
 
         await fetchTenders({
@@ -36,7 +26,7 @@ export const SearchBar = () => {
             tenderFilters: defaultTenderFilters,
         });
 
-        setHomeSearch("");
+        setSearch("");
         navigate("/tenders");
     };
 

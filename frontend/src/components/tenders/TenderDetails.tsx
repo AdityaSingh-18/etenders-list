@@ -208,18 +208,19 @@ const DescBlock = ({ label, icon: Icon, text }: DescBlockProps) => (
 
 export const TenderDetails = () => {
     const { tender_id } = useParams<{ tender_id: string }>();
+    const naviagte = useNavigate();
+    
     const [details, setDetails] = useState<TenderDetailsType | null>(null);
     const [error, setError] = useState(false);
-
-    const naviagte = useNavigate();
 
     useEffect(() => {
         const fetchDetails = async () => {
             try {
                 const decodedTenderId = decodeURIComponent(tender_id ?? "");
                 const data = await getTenderDetails(decodedTenderId);
-                setDetails(data);
-            } catch (err) {
+                setDetails(data.data);
+            } 
+            catch (err) {
                 console.error("Error fetching details", err);
                 setError(true);
             }
@@ -245,11 +246,13 @@ export const TenderDetails = () => {
 
     return (
         <div className="min-h-screen bg-slate-100">
-            <div className="relative bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-4 py-8">
+            <div className="relative bg-gradient-to-br from-[#0f2550] via-[#1a3a6b] to-[#1e4d8c] px-4 
+                sm:px-8 pt-16 pb-8">
                 <button
                     type="button"
                     onClick={() => naviagte("/tenders")}
-                    className="group absolute right-4 sm:right-8 top-8 text-slate-200 cursor-pointer"
+                    className="group absolute right-3 top-4 sm:right-6 text-slate-200 cursor-pointer 
+                        hover:bg-white/15 rounded-md p-2"
                 >
                     <FaArrowLeftLong size={20} />
                     <Tooltip text="Back" />
@@ -287,7 +290,8 @@ export const TenderDetails = () => {
                         <span>{fmt(details.department)}</span>
                     </div>
 
-                    <div className="flex flex-wrap items-stretch divide-x divide-white/10 border border-white/15 rounded-xl w-fit overflow-hidden bg-white/5 backdrop-blur-sm">
+                    <div className="flex flex-wrap items-stretch divide-x divide-white/10 border 
+                        border-white/15 rounded-xl w-fit overflow-hidden bg-white/5 backdrop-blur-sm">
                         {(
                             [
                                 {

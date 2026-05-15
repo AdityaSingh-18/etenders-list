@@ -21,7 +21,7 @@ const start = async () => {
         await tenderDetailsDB();
         await filterOptionsDB();
         await fastify.listen({ port: 3000, host: "0.0.0.0" });
-        // runJob();
+        runJob();
         fastify.log.info("Server running on http://localhost:3000");
     } 
     catch (err) {

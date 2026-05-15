@@ -156,14 +156,13 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Tender ID
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 
+                                    <div className="group relative flex items-center justify-between gap-3 
                                         rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
-                                        <div className="group relative min-w-0 flex-1">
-                                            <p className="truncate text-xs tracking-wide text-slate-700">
-                                                {tender.tender_id}
-                                            </p>
-                                            <Tooltip text={tender.tender_id} />
-                                        </div>
+                                        <p className="truncate text-xs tracking-wide text-slate-700">
+                                            {tender.tender_id}
+                                        </p>
+
+                                        <Tooltip text={tender.tender_id} />
                                         
                                         <button 
                                             type="button" 
@@ -193,15 +192,13 @@ export const TendersCard = ({ tenders }: TendersCardProps) => {
                                         Reference Number
                                     </p>
 
-                                    <div className="flex items-center justify-between gap-3 
+                                    <div className="group relative flex items-center justify-between gap-3 
                                         rounded-lg border border-slate-200 bg-slate-100 px-2 py-1 md:px-3 md:py-2">
-                                        <div className="group relative min-w-0 flex-1">
-                                            <p className="truncate text-xs tracking-wide text-slate-700">
-                                                {tender.reference_number}
-                                            </p>
-                                            <Tooltip text={tender.reference_number} />
-                                        </div>
+                                        <p className="truncate text-xs tracking-wide text-slate-700">
+                                            {tender.reference_number}
+                                        </p>
 
+                                        <Tooltip text={tender.reference_number} />
 
                                         <button 
                                             type="button" 

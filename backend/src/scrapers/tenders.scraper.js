@@ -42,9 +42,7 @@ export const scrapeTenders = async (tendersInfo) => {
             const tender_details = await scrapeTenderDetails(detailPage, detail_url, source);
             await detailPage.close();
 
-            if (tender_details) {
-                tenders.push(tender_details);
-            }
+            tenders.push(tender_details);
 
             await page.goto(`${url}`, {
                 waitUntil: "networkidle",

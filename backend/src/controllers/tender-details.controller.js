@@ -5,19 +5,36 @@ export const fetchTenderDetails = async (req, reply) => {
         const { tender_id } = req.params;
 
         if (!tender_id) {
-            return reply.status(400).send({ error: "Invalid tender id" });
+            return reply.status(400).send({
+                success: false,
+                message: "Invalid tender ID",
+                data: null,
+            });
         }
 
         const tender = await getTenderDetails(tender_id);
 
         if (!tender) {
-            return reply.status(404).send({ error: "Tender not found" });
+            return reply.status(404).send({
+                success: false,
+                message: "Tender details not found.",
+                data: null,
+            });
         }
 
-        return reply.send(tender);
+        return reply.send({
+            success: true,
+            message: "ok",
+            data: tender,
+        });
     } 
     catch (err) {
         req.log.error(err);
-        return reply.status(500).send({ error: "Failed to fetch tender details" });
+
+        return reply.status(500).send({
+            success: false,
+            message: err.message || "Unable to load tender details right now. Please try again.",
+            data: null,
+        });
     }
 };

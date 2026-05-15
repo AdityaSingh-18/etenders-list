@@ -20,9 +20,9 @@ type TenderStore = {
 
     loading: boolean;
     refresh: boolean;
+    error: string | null;
 
-    homeSearch: string,
-    tenderSearch: string,
+    search: string;
     searchQuery: string;
 
     sortFilters: SortFilters;
@@ -34,20 +34,20 @@ type TenderStore = {
     setCurrentPage: (page: number) => void;
     setTotalPages: (pages: number) => void;
     setTotalCount: (count: number) => void;
-    
+
     setLoading: (value: boolean) => void;
     setRefresh: (value: boolean) => void;
-    
-    setHomeSearch: (query: string) => void,
-    setTenderSearch: (query: string) => void,
+    setError: (value: string | null) => void;
+
+    setSearch: (value: string) => void;
     setSearchQuery: (query: string) => void;
-    
+
     setSortFilters: (filters: SortFilters) => void;
     setTenderFilters: (filters: TenderFilters) => void;
 
-    handleQuickFilter: (value: string) => Promise<void>;
+    handleQuickFilter: (value: QuickFilterType) => Promise<void>;
 
-    setOpenFilter: (value:boolean) => void;
+    setOpenFilter: (value: boolean) => void;
 
     clearSearchQuery: () => void;
     clearFilters: () => void;
@@ -80,11 +80,11 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
     loading: false,
     refresh: false,
+    error: null,
 
-    homeSearch: "",
-    tenderSearch: "",
+    search: "",
     searchQuery: "",
-    
+
     sortFilters: defaultSortFilters,
     tenderFilters: defaultTenderFilters,
     openFilter: false,
@@ -113,18 +113,18 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         set({ refresh: value });
     },
 
-    setHomeSearch: (query) => {
-        set({ homeSearch: query});
+    setError: (value) => {
+        set({ error: value });
     },
 
-    setTenderSearch: (query) => {
-        set({ tenderSearch: query});
+    setSearch: (value) => {
+        set({ search: value });
     },
 
     setSearchQuery: (query) => {
         set({ searchQuery: query });
     },
-    
+
     setSortFilters: (filters) => {
         set({ sortFilters: filters });
     },
@@ -133,7 +133,7 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         set({ tenderFilters: filters });
     },
 
-    handleQuickFilter: async (value: QuickFilterType) => {
+    handleQuickFilter: async (value) => {
         const state = get();
 
         const updatedFilters: TenderFilters = {
@@ -143,6 +143,7 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
 
         set({
             tenderFilters: updatedFilters,
+            currentPage: 1,
         });
 
         await state.fetchTenders({
@@ -153,15 +154,18 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
     },
 
     setOpenFilter: (value) => {
-        set({ openFilter: value})
+        set({ openFilter: value });
     },
 
     clearSearchQuery: () => {
-        set({ searchQuery: "" });
+        set({ searchQuery: "", search: "" });
     },
 
     clearFilters: () => {
-        set({ tenderFilters: defaultTenderFilters });
+        set({
+            tenderFilters: defaultTenderFilters,
+            currentPage: 1,
+        });
     },
 
     fetchTenders: async (options) => {
@@ -170,42 +174,58 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         const refresh = options?.refresh ?? false;
         const page = options?.page ?? state.currentPage;
 
-        const tenderFilters =
-            options?.tenderFilters ?? state.tenderFilters;
-
-        const sortFilters =
-            options?.sortFilters ?? state.sortFilters;
-
-        const searchQuery =
-            options?.searchQuery ?? state.searchQuery;
+        const tenderFilters = options?.tenderFilters ?? state.tenderFilters;
+        const sortFilters = options?.sortFilters ?? state.sortFilters;
+        const searchQuery = options?.searchQuery ?? state.searchQuery;
 
         try {
             if (refresh) {
-                set({ refresh: true });
+                set({ refresh: true, error: null });
             } else {
-                set({ loading: true });
+                set({ loading: true, error: null });
             }
 
-            const data = await getTenders({
+            const response = await getTenders({
                 page,
                 searchQuery,
                 tenderFilters,
                 sortFilters,
             });
 
+            if (!response.success) {
+                set({
+                    tenders: [],
+                    totalCount: 0,
+                    totalPages: 1,
+                    currentPage: page,
+                    error: response.message || "Unable to load tenders.",
+                });
+
+                return;
+            }
+
+            const totalCount = response.totalCount ?? 0;
+
             set({
-                tenders: data.data ?? [],
-                totalCount: data.totalCount ?? 0,
-                totalPages: Math.ceil((data.totalCount ?? 0) / limit),
+                tenders: response.data ?? [],
+                totalCount,
+                totalPages: Math.max(1, Math.ceil(totalCount / limit)),
                 currentPage: page,
+                error: null,
             });
         } 
-        catch {
+        catch (err) {
+            const message =
+                err instanceof Error
+                    ? err.message
+                    : "Unable to load tenders right now.";
+
             set({
                 currentPage: page,
                 tenders: [],
                 totalCount: 0,
                 totalPages: 1,
+                error: message,
             });
         } 
         finally {

@@ -10,6 +10,7 @@ export const fetchStateOptions = async (req, reply) => {
 
         return reply.send({
             success: true,
+            message: "ok",
             data,
         });
     } 
@@ -18,7 +19,8 @@ export const fetchStateOptions = async (req, reply) => {
 
         return reply.status(500).send({
             success: false,
-            message: "Failed to fetch state options",
+            message: err.message || "Unable to load state options right now. Please try again.",
+            data: null,
         });
     }
 };
@@ -29,6 +31,7 @@ export const fetchDepartmentOptions = async (req, reply) => {
 
         return reply.send({
             success: true,
+            message: "ok",
             data,
         });
     } 
@@ -37,7 +40,8 @@ export const fetchDepartmentOptions = async (req, reply) => {
 
         return reply.status(500).send({
             success: false,
-            message: "Failed to fetch department options",
+            message: err.message || "Unable to load department options right now. Please try again.",
+            data: null,
         });
     }
 };
@@ -48,6 +52,7 @@ export const fetchCategoryOptions = async (req, reply) => {
 
         return reply.send({
             success: true,
+            message: "ok",
             data,
         });
     } 
@@ -56,7 +61,8 @@ export const fetchCategoryOptions = async (req, reply) => {
 
         return reply.status(500).send({
             success: false,
-            message: "Failed to fetch category options",
+            message: err.message || "Unable to load category options right now. Please try again.",
+            data: null,
         });
     }
 };

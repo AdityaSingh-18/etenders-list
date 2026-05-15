@@ -55,11 +55,21 @@ export const fetchTenders = async (req, reply) => {
             dateType,
         });
 
-        return reply.send(tenders);
+         return reply.send({
+            success: true,
+            message: "ok",
+            data: tenders.data,
+            totalCount: tenders.totalCount,
+        });
     } 
     catch (err) {
         req.log.error(err);
-        return reply.status(500).send({ error: "Failed to fetch tenders" });
+
+        return reply.status(500).send({
+            success: false,
+            message: err.message || "Unable to load tenders right now. Please refresh the page or try again later.",
+            data: null,
+        });
     }
 };
 
@@ -68,11 +78,20 @@ export const fetchLatestTenders = async (req, reply) => {
     try {
         const tenders = await getLatestTenders();
 
-        return reply.send({ data: tenders});
+        return reply.send({
+            success: true,
+            message: "ok",
+            data: tenders,
+        });
     } 
     catch (err) {
         req.log.error(err);
-        return reply.status(500).send({ error: "Failed to fetch latest tenders" });
+
+        return reply.status(500).send({
+            success: false,
+            message: err.message || "Unable to load latest tenders right now. Please refresh the page.",
+            data: null,
+        });
     }
 };
 
@@ -81,10 +100,19 @@ export const fetchClosingTodayTenders = async (req, reply) => {
     try {
         const tenders = await getClosingTodayTenders();
 
-        return reply.send({ data: tenders });
+         return reply.send({
+            success: true,
+            message: "ok",
+            data: tenders,
+        });
     } 
     catch (err) {
         req.log.error(err);
-        return reply.status(500).send({ error: "Failed to fetch closing today tenders" });
+
+        return reply.status(500).send({
+            success: false,
+            message: err.message || "Unable to load closing today tenders right now. Please refresh the page.",
+            data: null,
+        });
     }
 };

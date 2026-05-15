@@ -60,12 +60,15 @@ export const FilterDialog = ({
                     : [];
 
     return (
-        <div className="fixed inset-0 flex items-center justify-center bg-slate-950/50 px-4">
+        <>
+            <div onClick={onClose} className="fixed inset-0 z-40 bg-slate-950/50" />
+
             <div
                 role="dialog"
                 aria-modal="true"
-                className="relative w-full max-w-2xl rounded-3xl border border-slate-200 bg-white px-4 
-                    py-4 md:px-8"
+                className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 
+                    -translate-y-1/2 rounded-3xl border border-slate-200 bg-white px-4 py-4 shadow-2xl 
+                    md:px-8"
             >
                 <div className="flex items-center justify-between">
                     <div>
@@ -152,6 +155,6 @@ export const FilterDialog = ({
                     </button>
                 </div>
             </div>
-        </div>
+        </>
     );
 };

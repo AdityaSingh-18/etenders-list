@@ -8,13 +8,13 @@ import HeroImage from "../../assets/home/HeroImage.webp";
 export const HeroSection = () => {
     const navigate = useNavigate();
 
+    const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
     const [loadingCategory, setLoadingCategory] = useState<boolean>(false);
 
     const fetchTenders = useTenderStore((state) => state.fetchTenders);
+
     const setSearchQuery = useTenderStore((state) => state.setSearchQuery);
     const clearFilters = useTenderStore((state) => state.clearFilters);
-    
-    const [topCategories, setTopCategories] = useState<FilterOption[]>([]);
 
     useEffect(() => {
         setLoadingCategory(true);
@@ -51,7 +51,7 @@ export const HeroSection = () => {
         <section className="h-screen w-full bg-gradient-to-b from-indigo-50 via-white to-indigo-50 -mt-20 px-4">
             <div className="h-full max-w-6xl mx-auto flex items-center justify-between gap-4">
                 <div className="w-full flex flex-col justify-center text-center">
-                    <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-tight">
+                    <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
                         Discover the Latest{" "}
                         <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
                             bg-clip-text">

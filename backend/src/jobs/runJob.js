@@ -2,26 +2,14 @@ import cron from "node-cron";
 import pLimit from "p-limit";
 import { tenderUrls } from "../config/tenders.config.js";
 import { processTenders } from "../processors/tenders.processor.js";
+import { formatDateTime } from "../utils/formatDateTime.js";
 
-const formatJobTime = () => {
-    return new Date()
-        .toLocaleString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: true,
-        })
-        .toUpperCase();
-};
+const CONCURRENT_JOB_LIMIT = 1;
 
 const executeJobs = async () => {
-
-    console.log("Job started:", formatJobTime());
-
+    console.log("Job started:", formatDateTime());
     try {
-        const limit = pLimit(1);
+        const limit = pLimit(CONCURRENT_JOB_LIMIT);
 
         const jobs = Object.values(tenderUrls).map((tendersInfo) => {
             return limit(() => processTenders(tendersInfo));
@@ -35,7 +23,7 @@ const executeJobs = async () => {
             }
         });
 
-        console.log("Job finished:", formatJobTime());
+        console.log("Job finished:", formatDateTime());
     } 
     catch (err) {
         console.error("Job crashed:", err);

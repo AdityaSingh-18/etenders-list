@@ -1,5 +1,12 @@
 import { api } from "./api";
-import type { GetTendersResponse, SortFilters, Tender, TenderDetailsType, TenderFilters } from "../types/tender";
+import type {
+    ClosingTodayTendersResponse,
+    GetTendersResponse,
+    LatestTendersResponse,
+    SortFilters,
+    TenderDetailsResponse,
+    TenderFilters,
+} from "../types/tender";
 
 type GetTendersParams = {
     page: number;
@@ -13,7 +20,7 @@ export const getTenders = async ({
     searchQuery,
     sortFilters,
     tenderFilters,
-}: GetTendersParams) => {
+}: GetTendersParams): Promise<GetTendersResponse> => {
     const res = await api.get<GetTendersResponse>("/tenders", {
         params: {
             page,
@@ -23,17 +30,20 @@ export const getTenders = async ({
             sortBy: sortFilters.sortBy,
             orderBy: sortFilters.orderBy,
 
-            state: tenderFilters.state.length > 0
-                ? tenderFilters.state.join(",")
-                : undefined,
+            state:
+                tenderFilters.state.length > 0
+                    ? tenderFilters.state.join(",")
+                    : undefined,
 
-            department: tenderFilters.department.length > 0
-                ? tenderFilters.department.join(",")
-                : undefined,
+            department:
+                tenderFilters.department.length > 0
+                    ? tenderFilters.department.join(",")
+                    : undefined,
 
-            category: tenderFilters.category.length > 0
-                ? tenderFilters.category.join(",")
-                : undefined,
+            category:
+                tenderFilters.category.length > 0
+                    ? tenderFilters.category.join(",")
+                    : undefined,
 
             minAmount: tenderFilters.minAmount ?? undefined,
             maxAmount: tenderFilters.maxAmount ?? undefined,
@@ -47,22 +57,20 @@ export const getTenders = async ({
 
 export const getTenderDetails = async (
     tenderId: string
-): Promise<TenderDetailsType> => {
-    const res = await api.get<TenderDetailsType>(
-        `/tenders/${encodeURIComponent(tenderId)}`
-    );
-
-    return res.data;
-}
-
-export const getLatestTenders = async () => {
-    const res = await api.get<{ data: Tender[] }>("/tenders/latest");
+): Promise<TenderDetailsResponse> => {
+    const res = await api.get<TenderDetailsResponse>(`/tenders/${encodeURIComponent(tenderId)}`);
 
     return res.data;
 };
 
-export const getClosingTodayTenders = async () => {
-    const res = await api.get<{ data: Tender[] }>("/tenders/closing-today");
+export const getLatestTenders = async (): Promise<LatestTendersResponse> => {
+    const res = await api.get<LatestTendersResponse>("/tenders/latest");
+
+    return res.data;
+};
+
+export const getClosingTodayTenders = async (): Promise<ClosingTodayTendersResponse> => {
+    const res = await api.get<ClosingTodayTendersResponse>("/tenders/closing-today");
 
     return res.data;
 };

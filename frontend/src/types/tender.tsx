@@ -20,6 +20,12 @@ export type Tender = {
     product_category: string | null;
 };
 
+export type ApiResponse<T> = {
+    success: boolean;
+    message: string;
+    data: T;
+};
+
 export type TenderDetailsType = {
     // General
     organisation: string | null;
@@ -93,6 +99,8 @@ export type TenderDetailsType = {
     detail_url: string | null;
 };
 
+export type TenderDetailsResponse = ApiResponse<TenderDetailsType>;
+
 export type SortFilters = {
     sortBy: "opening_date" | "closing_date";
     orderBy: "latest" | "oldest";
@@ -108,6 +116,12 @@ export type TenderFilters = {
 };
 
 export type GetTendersResponse = {
+    success: boolean;
+    message: string;
     data: Tender[];
     totalCount: number;
 };
+
+export type LatestTendersResponse = ApiResponse<Tender[]>;
+
+export type ClosingTodayTendersResponse = ApiResponse<Tender[]>;

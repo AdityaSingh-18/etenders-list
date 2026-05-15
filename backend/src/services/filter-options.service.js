@@ -1,12 +1,13 @@
 import { pool } from "../db/pool.js";
 
 const insertFilterOption = async (tableName, name) => {
-    if (!name)   return;
+    if (!name)    return;
 
     const value = String(name).trim().toLowerCase();
 
-    if (!value || value === "NA") return;
+    if (!value || value === "NA")    return;
 
+    // if name is unique then insert it in db otherwise increase count
     await pool.query(
         `
         INSERT INTO ${tableName} (name, tender_count)
@@ -26,8 +27,10 @@ export const insertFilterOptions = async (tender_details) => {
 };
 
 const getOptions = async (tableName) => {
+
+    // return highest count option in alphabetical order
     const res = await pool.query(`
-        SELECT id, name, tender_count
+        SELECT *
         FROM ${tableName}
         ORDER BY tender_count DESC, name ASC
     `);

@@ -8,20 +8,32 @@ export const processTenders = async (tendersInfo) => {
     let skipped = 0;
     let failed = 0;
 
-    for (const tenderDetails of tenders) {
-        if (!tenderDetails.title || !tenderDetails.reference_number) {
-            skipped++;
-            continue;
-        }
+    for (const tender of tenders) {
+        const tenderDetails = tender.data;
 
-        try {
-            await insertTenders(tenderDetails);
-            await insertTenderDetails(tenderDetails);
-            inserted++;
-        } 
-        catch (err) {
+        if(tender.status === "failed"){
             failed++;
-            console.error("Insert failed:", tenderDetails.tender_id, err.message);
+        }
+        else if(tender.status === "skipped" || !tenderDetails.title || !tenderDetails.reference_number){
+            skipped++;
+        }
+        else{
+            try{
+                const isInserted = await insertTenders(tenderDetails);
+                const isDetailsInserted = await insertTenderDetails(tenderDetails);
+                if(!isInserted || !isDetailsInserted){
+                    skipped++;
+                }
+                else   inserted++;
+            }
+            catch (err) {
+                skipped++;
+                console.error(
+                    "Insert failed:",
+                    tenderDetails.tender_id || tenderDetails.reference_number,
+                    err.message
+                );
+            }
         }
     }
 
