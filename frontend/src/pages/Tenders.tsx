@@ -65,7 +65,7 @@ export const Tenders = () => {
                         {searchQuery && (
                             <div
                                 className="flex items-start justify-between gap-3 rounded-lg border 
-                                    border-indigo-100 bg-indigo-100 px-4 py-1"
+                                    border-indigo-100 bg-indigo-100 px-4 py-1.5"
                             >
                                 <p className="line-clamp-1 break-words text-sm text-indigo-600">
                                     Showing results for{" "}

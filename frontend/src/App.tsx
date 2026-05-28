@@ -21,7 +21,7 @@ export const App = () => {
                 <Route path="/signin" element={<SignIn />} />
                 <Route path="/signup" element={<SignUp />} />
                 <Route path="/tenders" element={<Tenders />} />
-                <Route path="/tender-details/:tender_id" element={<TenderDetails />} />
+                <Route path="/tenders/:tender_id" element={<TenderDetails />} />
             </Routes>
         </BrowserRouter>
     )

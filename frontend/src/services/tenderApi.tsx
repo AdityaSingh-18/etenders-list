@@ -58,7 +58,7 @@ export const getTenders = async ({
 export const getTenderDetails = async (
     tenderId: string
 ): Promise<TenderDetailsResponse> => {
-    const res = await api.get<TenderDetailsResponse>(`/tenders/${encodeURIComponent(tenderId)}`);
+    const res = await api.get<TenderDetailsResponse>(`/tender-details/${encodeURIComponent(tenderId)}`);
 
     return res.data;
 };

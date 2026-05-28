@@ -181,7 +181,8 @@ export const useTenderStore = create<TenderStore>((set, get) => ({
         try {
             if (refresh) {
                 set({ refresh: true, error: null });
-            } else {
+            } 
+            else {
                 set({ loading: true, error: null });
             }
 
