@@ -19,7 +19,7 @@ export const CTASection = () => {
             <div className="relative z-20 w-full min-h-screen px-4 md:px-12 lg:px-20 py-16 flex 
                 items-center justify-center bg-transparent">
                 <div className="w-full lg:w-[80%] min-h-[60vh] flex px-4 md:px-6 items-center justify-center 
-                    flex-col gap-2 rounded-3xl border border-gray-100/30 bg-black/40 backdrop-blur-xs text-white"
+                    flex-col gap-2 rounded-3xl border border-gray-100/30 bg-black/60 backdrop-blur-xs text-white"
                 >
                     <h2 className="max-w-3xl text-3xl md:text-5xl text-center font-bold">
                         Start Finding Tenders Today

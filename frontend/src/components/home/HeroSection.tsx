@@ -52,10 +52,10 @@ export const HeroSection = () => {
             <div className="h-full max-w-6xl mx-auto flex items-center justify-between gap-12">
                 <div className="w-full max-w-2xl mx-auto flex flex-col justify-center text-center">
                     <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-                        Discover the Latest{" "}
+                        Discover the {" "}
                         <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
                             bg-clip-text">
-                            Tenders
+                            Latest Tenders
                         </span>{" "}
                         Across India
                     </h1>
@@ -105,13 +105,14 @@ export const HeroSection = () => {
                 </div>
 
                 <div className="hidden lg:flex justify-end">
-                    <div className="max-w-xl rounded-3xl p-3 bg-white shadow-xl shadow-slate-300">
+                    <div className="flex justify-center items-center min-w-md max-w-lg min-h-[300px] rounded-3xl p-3 bg-white 
+                        shadow-xl shadow-slate-300">
                         <img
                             src={HeroImage}
                             alt="Tender Image"
                             loading="eager"
                             fetchPriority="high"
-                            className="w-full h-auto rounded-2xl object-cover"
+                            className="h-auto rounded-2xl object-cover"
                         />
                     </div>
                 </div>
