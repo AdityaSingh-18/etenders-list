@@ -55,7 +55,7 @@ export const Footer = () => {
                     <div className="text-4xl font-serif font-bold tracking-tight mb-4">
                         <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text 
                             text-transparent">
-                            Name
+                            TendersHub
                         </span>
                     </div>
                     <p className="leading-relaxed text-slate-200">
@@ -138,7 +138,7 @@ export const Footer = () => {
             <div className="flex flex-col sm:flex-row justify-between font-serif items-center text-sm 
                 text-slate-300 gap-4 px-4 md:px-8 lg:px-12">
                 <p>
-                    © {new Date().getFullYear()} Name. All rights reserved.
+                    © {new Date().getFullYear()} TendersHub. All rights reserved.
                 </p>
 
                 <div className="flex gap-4">

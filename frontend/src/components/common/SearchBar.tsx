@@ -40,9 +40,7 @@ export const SearchBar = () => {
 
     return (
         <>
-            <div className="flex bg-white items-center border border-slate-200 rounded-4xl shadow-lg 
-                px-2 py-1"
-            >
+            <div className="flex bg-white items-center border border-slate-200 rounded-4xl shadow-lg  px-2 py-1">
                 <div className="relative flex-1">
                     <input
                         id="tender-search"

@@ -15,7 +15,7 @@ export const Header = () => {
                     md:px-8 lg:px-16">
                     <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text 
                         text-transparent">
-                        Name
+                        TendersHub
                     </span>
                 </div>
                 

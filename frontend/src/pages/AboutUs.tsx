@@ -29,7 +29,7 @@ export const AboutUs = () => {
 
                         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 
                             md:text-lg">
-                            Name helps businesses, contractors, suppliers, and enterprises discover government 
+                            TendersHub helps businesses, contractors, suppliers, and enterprises discover government 
                             tender opportunities from one easy-to-use platform.
                         </p>
                     </div>
@@ -107,7 +107,7 @@ export const AboutUs = () => {
                         <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 text-[15px] 
                             leading-relaxed text-slate-600 shadow-md shadow-slate-200/70 md:p-8 md:text-base">
                             <p>
-                                We built Name to simplify how businesses and individuals access public procurement 
+                                We built TendersHub to simplify how businesses and individuals access public procurement 
                                 opportunities. Instead of navigating multiple government portals, users can explore 
                                 tender information from one organized platform.
                             </p>
@@ -119,7 +119,7 @@ export const AboutUs = () => {
                             </p>
 
                             <p>
-                                Whether you are a contractor, supplier, startup, or enterprise, Name is designed to 
+                                Whether you are a contractor, supplier, startup, or enterprise, TendersHub is designed to 
                                 help you discover opportunities faster and make more informed decisions.
                             </p>
                         </div>

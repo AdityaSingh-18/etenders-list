@@ -31,7 +31,7 @@ export const SideBar = () => {
                     className="cursor-pointer px-1 text-3xl font-bold tracking-tight"
                 >
                     <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                        Name
+                        TendersHub
                     </span>
                 </button>
 

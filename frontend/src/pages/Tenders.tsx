@@ -115,7 +115,7 @@ export const Tenders = () => {
                                                     </h3>
 
                                                     <p className="mt-2 text-sm leading-relaxed text-slate-500 md:text-base">
-                                                        {error}
+                                                        Please try refreshing or check again after some time
                                                     </p>
                                                 </div>
                                             </div>

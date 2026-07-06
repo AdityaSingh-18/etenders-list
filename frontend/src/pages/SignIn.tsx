@@ -20,7 +20,7 @@ export const SignIn = () => {
                         Sign In to{" "}
                         <span className="text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 
                             bg-clip-text">
-                            Name
+                            TendersHub
                         </span>
                     </h1>
 

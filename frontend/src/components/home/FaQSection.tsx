@@ -3,8 +3,8 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
     {
-        q: "What is Name?",
-        a: "Name helps you find and track tenders from official government portals in one place.",
+        q: "What is TendersHub?",
+        a: "TendersHub helps you find and track tenders from official government portals in one place.",
     },
     {
         q: "How frequently are tenders updated?",
@@ -19,7 +19,7 @@ const faqs = [
         a: "All tenders are sourced directly from trusted government portals to ensure accuracy and reliability.",
     },
     {
-        q: "Do I need an account to use Name?",
+        q: "Do I need an account to use TendersHub?",
         a: "You can browse tenders without an account, but signing up helps you track and manage them easily.",
     },
 ];
@@ -45,7 +45,7 @@ export const FAQSection = () => {
                     </h2>
 
                     <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-500 md:text-lg">
-                        Everything you need to know about using Name.
+                        Everything you need to know about using TendersHub.
                     </p>
                 </div>
 

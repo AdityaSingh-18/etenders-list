@@ -69,7 +69,7 @@ export const HeroSection = () => {
                         <SearchBar /> 
                     </div>
 
-                    <div className="max-w-lg mx-auto flex flex-wrap justify-center justify-center gap-3 mt-4 text-xs">
+                    <div className="max-w-lg mx-auto flex flex-wrap justify-center justify-center gap-3 mt-4 text-[13px]">
                         {loadingCategory 
                             ?
                             <>                                
@@ -92,8 +92,8 @@ export const HeroSection = () => {
                                             key={category.name}
                                             type="button"
                                             onClick={() => onClick(category.name)}
-                                            className="px-3 py-1.5 bg-white rounded-2xl border border-slate-300 capitalize 
-                                            text-slate-600 hover:bg-blue-50 hover:text-blue-500 cursor-pointer transition"
+                                            className="px-3 py-1.5 bg-white rounded-2xl border border-slate-300 capitalize font-medium shadow-md
+                                            text-slate-600 hover:bg-blue-100 hover:border-blue-300 hover:shadow-md hover:shadow-blue-200 hover:text-blue-500 cursor-pointer transition"
                                         >
                                             {category.name}
                                         </button>
